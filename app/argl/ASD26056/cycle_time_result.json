@@ -2,9 +2,9 @@
   "analysis_id": "ASD26056_6422_Wheel_merge_20261023T164731Z",
   "organization_id": "argl",
   "quantity": 100,
-  "t_cycle_per_part_sec": 3723.61,
-  "t_cycle_total_batch_sec": 372361.0,
-  "t_setup_total_batch_sec": 18420.0,
+  "t_cycle_per_part_sec": 3453.01,
+  "t_cycle_total_batch_sec": 345301.0,
+  "t_setup_total_batch_sec": 16080.0,
   "operations": [
     {
       "sequence": 1,
@@ -100,7 +100,7 @@
     },
     {
       "sequence": 3,
-      "name": "Saw Individual Billets",
+      "name": "Cut Billet",
       "machine_family": "bandsaw",
       "in_house": true,
       "setup_time_sec": 480.0,
@@ -225,7 +225,7 @@
           "operation_type": "upset_forge",
           "kind": "forge",
           "method": "formula",
-          "feature_id": null,
+          "feature_id": "F09",
           "inputs": {
             "kind": "forge",
             "billet_weight_kg": 0.69,
@@ -269,7 +269,7 @@
     },
     {
       "sequence": 6,
-      "name": "Form Cup Preform",
+      "name": "Form Cup",
       "machine_family": "forming_press",
       "in_house": true,
       "setup_time_sec": 1200.0,
@@ -284,7 +284,7 @@
           "operation_type": "forge_closed_die",
           "kind": "forge",
           "method": "formula",
-          "feature_id": null,
+          "feature_id": "F09",
           "inputs": {
             "kind": "forge",
             "billet_weight_kg": 0.69,
@@ -328,7 +328,7 @@
     },
     {
       "sequence": 7,
-      "name": "Pierce Ring Preform",
+      "name": "Pierce Preform",
       "machine_family": "pierce_press",
       "in_house": true,
       "setup_time_sec": 900.0,
@@ -343,7 +343,7 @@
           "operation_type": "pierce",
           "kind": "forge",
           "method": "formula",
-          "feature_id": null,
+          "feature_id": "F09",
           "inputs": {
             "kind": "forge",
             "billet_weight_kg": 0.69,
@@ -387,7 +387,7 @@
     },
     {
       "sequence": 8,
-      "name": "Hot Roll Ring Blank",
+      "name": "Hot Ring Roll",
       "machine_family": "ring_rolling_mill",
       "in_house": true,
       "setup_time_sec": 1500.0,
@@ -507,52 +507,17 @@
     },
     {
       "sequence": 11,
-      "name": "Remove Rolling Scale",
-      "machine_family": "shot_blaster",
-      "in_house": true,
-      "setup_time_sec": 600.0,
-      "t_setup_per_piece_sec": 6.0,
-      "t_handling_sec": 18.0,
-      "t_machining_sec": 18.0,
-      "t_op_total_sec": 42.0,
-      "sub_op_results": [
-        {
-          "operation_seq": 11,
-          "sub_op_seq": 1,
-          "operation_type": "shot_blast",
-          "kind": "surface_treat",
-          "method": "static",
-          "feature_id": null,
-          "inputs": {},
-          "sources": {},
-          "t_cut_sec": 18.0,
-          "t_tool_sec": 0.0,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 18.0,
-          "trace": {
-            "minutes_each": 0.3,
-            "count": 1.0
-          },
-          "warnings": [],
-          "missing": [],
-          "cutting_limits": [],
-          "note": null
-        }
-      ]
-    },
-    {
-      "sequence": 12,
-      "name": "CNC Turn \u2014 Establish Q and Bore",
+      "name": "CNC Turn \u2014 Datum Face and Bore",
       "machine_family": "cnc_lathe",
       "in_house": true,
       "setup_time_sec": 1200.0,
       "t_setup_per_piece_sec": 12.0,
       "t_handling_sec": 30.0,
-      "t_machining_sec": 272.03,
-      "t_op_total_sec": 314.03,
+      "t_machining_sec": 282.52,
+      "t_op_total_sec": 324.52,
       "sub_op_results": [
         {
-          "operation_seq": 12,
+          "operation_seq": 11,
           "sub_op_seq": 1,
           "operation_type": "face_turn",
           "kind": "radial_turn",
@@ -601,40 +566,8 @@
           "rpm": 893.8
         },
         {
-          "operation_seq": 12,
+          "operation_seq": 11,
           "sub_op_seq": 2,
-          "operation_type": "rough_turn_od",
-          "kind": "axial_turn",
-          "method": "fallback",
-          "feature_id": "F18",
-          "inputs": {},
-          "sources": {
-            "start_diameter_mm": {
-              "ref": "F18.diameter + 2 x stock.machining_allowance_mm",
-              "kind": "computed"
-            },
-            "finish_diameter_mm": {
-              "ref": "F18.diameter + 2 x config.allowances.finish_stock_per_side_mm",
-              "kind": "computed"
-            }
-          },
-          "t_cut_sec": 60.0,
-          "t_tool_sec": 0.45,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 60.45,
-          "trace": {
-            "fallback_min": 1.0
-          },
-          "warnings": [],
-          "missing": [
-            "F18.length"
-          ],
-          "cutting_limits": [],
-          "note": null
-        },
-        {
-          "operation_seq": 12,
-          "sub_op_seq": 3,
           "operation_type": "rough_bore_id",
           "kind": "axial_turn",
           "method": "fallback",
@@ -665,8 +598,105 @@
           "note": null
         },
         {
-          "operation_seq": 12,
+          "operation_seq": 11,
+          "sub_op_seq": 3,
+          "operation_type": "rough_bore_id",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F15",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
+          "t_tool_sec": 0.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 60.45,
+          "trace": {
+            "fallback_min": 1.0
+          },
+          "warnings": [],
+          "missing": [
+            "F15.length",
+            "F15.diameter"
+          ],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 11,
           "sub_op_seq": 4,
+          "operation_type": "face_turn",
+          "kind": "radial_turn",
+          "method": "formula",
+          "feature_id": "F15",
+          "inputs": {
+            "kind": "radial_turn",
+            "start_diameter_mm": 151.0,
+            "finish_diameter_mm": 99.02,
+            "groove_count": 1,
+            "total_stock_mm": 1.0
+          },
+          "sources": {
+            "start_diameter_mm": {
+              "ref": "rolled ring OD",
+              "kind": "computed"
+            },
+            "finish_diameter_mm": {
+              "ref": "F01.diameter - 2 x config.allowances.bore_finish_stock_per_side_mm",
+              "kind": "computed"
+            },
+            "total_stock_mm": {
+              "ref": "stock.machining_allowance_mm",
+              "kind": "stock"
+            }
+          },
+          "t_cut_sec": 10.04,
+          "t_tool_sec": 0.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 10.49,
+          "trace": {
+            "vc_m_min": 212.0,
+            "position": 0.6,
+            "f_mm_rev": 0.31,
+            "rpm": 539.81,
+            "travel_mm": 25.99,
+            "passes": 1.0,
+            "steps": 1.0,
+            "Vc": 212.0,
+            "fn": 0.31
+          },
+          "warnings": [],
+          "missing": [],
+          "cutting_limits": [],
+          "note": null,
+          "rpm": 539.81
+        },
+        {
+          "operation_seq": 11,
+          "sub_op_seq": 5,
+          "operation_type": "finish_bore_id",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F15",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
+          "t_tool_sec": 0.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 60.45,
+          "trace": {
+            "fallback_min": 1.0
+          },
+          "warnings": [],
+          "missing": [
+            "F15.length",
+            "F15.diameter"
+          ],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 11,
+          "sub_op_seq": 6,
           "operation_type": "finish_bore_id",
           "kind": "axial_turn",
           "method": "fallback",
@@ -697,40 +727,8 @@
           "note": null
         },
         {
-          "operation_seq": 12,
-          "sub_op_seq": 5,
-          "operation_type": "finish_turn_od",
-          "kind": "axial_turn",
-          "method": "fallback",
-          "feature_id": "F18",
-          "inputs": {},
-          "sources": {
-            "start_diameter_mm": {
-              "ref": "F18.diameter + 2 x config.allowances.finish_stock_per_side_mm",
-              "kind": "computed"
-            },
-            "finish_diameter_mm": {
-              "ref": "F18.diameter",
-              "kind": "drawing"
-            }
-          },
-          "t_cut_sec": 60.0,
-          "t_tool_sec": 0.45,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 60.45,
-          "trace": {
-            "fallback_min": 1.0
-          },
-          "warnings": [],
-          "missing": [
-            "F18.length"
-          ],
-          "cutting_limits": [],
-          "note": null
-        },
-        {
-          "operation_seq": 12,
-          "sub_op_seq": 6,
+          "operation_seq": 11,
+          "sub_op_seq": 7,
           "operation_type": "chamfer_turn",
           "kind": "axial_turn",
           "method": "static",
@@ -753,18 +751,18 @@
       ]
     },
     {
-      "sequence": 13,
-      "name": "CNC Turn \u2014 Reverse and Finish Lands",
+      "sequence": 12,
+      "name": "CNC Turn \u2014 Reverse Face and Outside",
       "machine_family": "cnc_lathe",
       "in_house": true,
       "setup_time_sec": 1200.0,
       "t_setup_per_piece_sec": 12.0,
       "t_handling_sec": 30.0,
-      "t_machining_sec": 106.82,
-      "t_op_total_sec": 148.82,
+      "t_machining_sec": 398.73,
+      "t_op_total_sec": 440.73,
       "sub_op_results": [
         {
-          "operation_seq": 13,
+          "operation_seq": 12,
           "sub_op_seq": 1,
           "operation_type": "face_turn",
           "kind": "radial_turn",
@@ -813,106 +811,88 @@
           "rpm": 537.66
         },
         {
-          "operation_seq": 13,
+          "operation_seq": 12,
           "sub_op_seq": 2,
-          "operation_type": "face_turn",
-          "kind": "radial_turn",
-          "method": "formula",
-          "feature_id": "F15",
-          "inputs": {
-            "kind": "radial_turn",
-            "start_diameter_mm": 151.0,
-            "finish_diameter_mm": 100.02,
-            "groove_count": 1,
-            "total_stock_mm": 1.0
-          },
+          "operation_type": "rough_turn_od",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F18",
+          "inputs": {},
           "sources": {
             "start_diameter_mm": {
-              "ref": "rolled ring OD",
+              "ref": "F18.diameter + 2 x stock.machining_allowance_mm",
               "kind": "computed"
             },
             "finish_diameter_mm": {
-              "ref": "F01.diameter",
-              "kind": "drawing"
-            },
-            "total_stock_mm": {
-              "ref": "stock.machining_allowance_mm",
-              "kind": "stock"
+              "ref": "F18.diameter + 2 x config.allowances.finish_stock_per_side_mm",
+              "kind": "computed"
             }
           },
-          "t_cut_sec": 9.89,
+          "t_cut_sec": 60.0,
           "t_tool_sec": 0.45,
           "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 10.34,
+          "t_sub_total_sec": 60.45,
           "trace": {
-            "vc_m_min": 212.0,
-            "position": 0.6,
-            "f_mm_rev": 0.31,
-            "rpm": 537.66,
-            "travel_mm": 25.49,
-            "passes": 1.0,
-            "steps": 1.0,
-            "Vc": 212.0,
-            "fn": 0.31
+            "fallback_min": 1.0
           },
           "warnings": [],
-          "missing": [],
+          "missing": [
+            "F18.length"
+          ],
           "cutting_limits": [],
-          "note": null,
-          "rpm": 537.66
+          "note": null
         },
         {
-          "operation_seq": 13,
+          "operation_seq": 12,
           "sub_op_seq": 3,
-          "operation_type": "face_turn",
-          "kind": "radial_turn",
-          "method": "formula",
-          "feature_id": "F17",
-          "inputs": {
-            "kind": "radial_turn",
-            "start_diameter_mm": 151.0,
-            "finish_diameter_mm": 100.02,
-            "groove_count": 1,
-            "total_stock_mm": 1.0
-          },
-          "sources": {
-            "start_diameter_mm": {
-              "ref": "rolled ring OD",
-              "kind": "computed"
-            },
-            "finish_diameter_mm": {
-              "ref": "F01.diameter",
-              "kind": "drawing"
-            },
-            "total_stock_mm": {
-              "ref": "stock.machining_allowance_mm",
-              "kind": "stock"
-            }
-          },
-          "t_cut_sec": 9.89,
+          "operation_type": "rough_turn_od",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F16",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
           "t_tool_sec": 0.45,
           "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 10.34,
+          "t_sub_total_sec": 60.45,
           "trace": {
-            "vc_m_min": 212.0,
-            "position": 0.6,
-            "f_mm_rev": 0.31,
-            "rpm": 537.66,
-            "travel_mm": 25.49,
-            "passes": 1.0,
-            "steps": 1.0,
-            "Vc": 212.0,
-            "fn": 0.31
+            "fallback_min": 1.0
           },
           "warnings": [],
-          "missing": [],
+          "missing": [
+            "F16.length",
+            "F16.diameter"
+          ],
           "cutting_limits": [],
-          "note": null,
-          "rpm": 537.66
+          "note": null
         },
         {
-          "operation_seq": 13,
+          "operation_seq": 12,
           "sub_op_seq": 4,
+          "operation_type": "rough_turn_od",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F17",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
+          "t_tool_sec": 0.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 60.45,
+          "trace": {
+            "fallback_min": 1.0
+          },
+          "warnings": [],
+          "missing": [
+            "F17.length",
+            "F17.diameter"
+          ],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 12,
+          "sub_op_seq": 5,
           "operation_type": "face_turn",
           "kind": "radial_turn",
           "method": "formula",
@@ -960,8 +940,105 @@
           "rpm": 537.66
         },
         {
-          "operation_seq": 13,
-          "sub_op_seq": 5,
+          "operation_seq": 12,
+          "sub_op_seq": 6,
+          "operation_type": "finish_turn_od",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F16",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
+          "t_tool_sec": 0.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 60.45,
+          "trace": {
+            "fallback_min": 1.0
+          },
+          "warnings": [],
+          "missing": [
+            "F16.length",
+            "F16.diameter"
+          ],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 12,
+          "sub_op_seq": 7,
+          "operation_type": "face_turn",
+          "kind": "radial_turn",
+          "method": "formula",
+          "feature_id": "F17",
+          "inputs": {
+            "kind": "radial_turn",
+            "start_diameter_mm": 151.0,
+            "finish_diameter_mm": 100.02,
+            "groove_count": 1,
+            "total_stock_mm": 1.0
+          },
+          "sources": {
+            "start_diameter_mm": {
+              "ref": "rolled ring OD",
+              "kind": "computed"
+            },
+            "finish_diameter_mm": {
+              "ref": "F01.diameter",
+              "kind": "drawing"
+            },
+            "total_stock_mm": {
+              "ref": "stock.machining_allowance_mm",
+              "kind": "stock"
+            }
+          },
+          "t_cut_sec": 9.89,
+          "t_tool_sec": 0.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 10.34,
+          "trace": {
+            "vc_m_min": 212.0,
+            "position": 0.6,
+            "f_mm_rev": 0.31,
+            "rpm": 537.66,
+            "travel_mm": 25.49,
+            "passes": 1.0,
+            "steps": 1.0,
+            "Vc": 212.0,
+            "fn": 0.31
+          },
+          "warnings": [],
+          "missing": [],
+          "cutting_limits": [],
+          "note": null,
+          "rpm": 537.66
+        },
+        {
+          "operation_seq": 12,
+          "sub_op_seq": 8,
+          "operation_type": "finish_turn_od",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F17",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
+          "t_tool_sec": 0.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 60.45,
+          "trace": {
+            "fallback_min": 1.0
+          },
+          "warnings": [],
+          "missing": [
+            "F17.length",
+            "F17.diameter"
+          ],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 12,
+          "sub_op_seq": 9,
           "operation_type": "finish_turn_od",
           "kind": "axial_turn",
           "method": "fallback",
@@ -969,8 +1046,8 @@
           "inputs": {},
           "sources": {
             "start_diameter_mm": {
-              "ref": "F18.diameter",
-              "kind": "drawing"
+              "ref": "F18.diameter + 2 x config.allowances.finish_stock_per_side_mm",
+              "kind": "computed"
             },
             "finish_diameter_mm": {
               "ref": "F18.diameter",
@@ -984,9 +1061,7 @@
           "trace": {
             "fallback_min": 1.0
           },
-          "warnings": [
-            "F18: finish_turn_od from \u00d8149 to \u00d8149 removes nothing"
-          ],
+          "warnings": [],
           "missing": [
             "F18.length"
           ],
@@ -996,114 +1071,7 @@
       ]
     },
     {
-      "sequence": 14,
-      "name": "Hob External Tooth Form",
-      "machine_family": "gear_hobber",
-      "in_house": true,
-      "setup_time_sec": 2700.0,
-      "t_setup_per_piece_sec": 27.0,
-      "t_handling_sec": 48.0,
-      "t_machining_sec": 1231.8,
-      "t_op_total_sec": 1306.8,
-      "sub_op_results": [
-        {
-          "operation_seq": 14,
-          "sub_op_seq": 1,
-          "operation_type": "hob_teeth",
-          "kind": "gear_hob",
-          "method": "fallback",
-          "feature_id": "F02",
-          "inputs": {},
-          "sources": {
-            "number_of_teeth": {
-              "ref": "F02.count",
-              "kind": "drawing"
-            },
-            "helix_angle_deg": {
-              "ref": "spur (no helix angle given)",
-              "kind": "assumed"
-            },
-            "face_width_mm": {
-              "ref": "F02.face_width",
-              "kind": "drawing"
-            },
-            "hob_diameter_mm": {
-              "ref": "config.gear.hob.diameter_mm",
-              "kind": "config"
-            },
-            "hob_starts": {
-              "ref": "config.gear.hob.starts",
-              "kind": "config"
-            },
-            "number_of_cuts": {
-              "ref": "config.gear.hob.cuts",
-              "kind": "config"
-            }
-          },
-          "t_cut_sec": 600.0,
-          "t_tool_sec": 31.8,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 631.8,
-          "trace": {
-            "fallback_min": 10.0
-          },
-          "warnings": [
-            "F02: no gear data table linked; gear values from the feature only"
-          ],
-          "missing": [
-            "F02 module"
-          ],
-          "cutting_limits": [],
-          "note": null
-        },
-        {
-          "operation_seq": 14,
-          "sub_op_seq": 1,
-          "operation_type": "hob_teeth",
-          "kind": "gear_hob",
-          "method": "fallback",
-          "feature_id": "F12",
-          "inputs": {},
-          "sources": {
-            "helix_angle_deg": {
-              "ref": "spur (no helix angle given)",
-              "kind": "assumed"
-            },
-            "hob_diameter_mm": {
-              "ref": "config.gear.hob.diameter_mm",
-              "kind": "config"
-            },
-            "hob_starts": {
-              "ref": "config.gear.hob.starts",
-              "kind": "config"
-            },
-            "number_of_cuts": {
-              "ref": "config.gear.hob.cuts",
-              "kind": "config"
-            }
-          },
-          "t_cut_sec": 600.0,
-          "t_tool_sec": 0.0,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 600.0,
-          "trace": {
-            "fallback_min": 10.0
-          },
-          "warnings": [
-            "F12: no gear data table linked; gear values from the feature only"
-          ],
-          "missing": [
-            "F12 tooth count",
-            "F12 module",
-            "F12.face_width"
-          ],
-          "cutting_limits": [],
-          "note": null
-        }
-      ]
-    },
-    {
-      "sequence": 15,
+      "sequence": 13,
       "name": "VMC \u2014 Axial Holes and Index Slot",
       "machine_family": "vmc_3axis",
       "in_house": true,
@@ -1114,7 +1082,7 @@
       "t_op_total_sec": 265.26,
       "sub_op_results": [
         {
-          "operation_seq": 15,
+          "operation_seq": 13,
           "sub_op_seq": 1,
           "operation_type": "spot_drill",
           "kind": "point_drill",
@@ -1136,7 +1104,7 @@
           "note": null
         },
         {
-          "operation_seq": 15,
+          "operation_seq": 13,
           "sub_op_seq": 2,
           "operation_type": "drill",
           "kind": "point_drill",
@@ -1170,7 +1138,7 @@
           "note": null
         },
         {
-          "operation_seq": 15,
+          "operation_seq": 13,
           "sub_op_seq": 3,
           "operation_type": "drill",
           "kind": "point_drill",
@@ -1221,7 +1189,7 @@
           "rpm": 862.09
         },
         {
-          "operation_seq": 15,
+          "operation_seq": 13,
           "sub_op_seq": 3,
           "operation_type": "drill",
           "kind": "point_drill",
@@ -1272,7 +1240,7 @@
           "rpm": 862.09
         },
         {
-          "operation_seq": 15,
+          "operation_seq": 13,
           "sub_op_seq": 4,
           "operation_type": "slot_mill",
           "kind": "contour_mill",
@@ -1307,8 +1275,8 @@
       ]
     },
     {
-      "sequence": 16,
-      "name": "VMC \u2014 Cross-Axis Oval Slot",
+      "sequence": 14,
+      "name": "VMC \u2014 Transverse Oval Opening",
       "machine_family": "vmc_3axis",
       "in_house": true,
       "setup_time_sec": 1500.0,
@@ -1318,7 +1286,7 @@
       "t_op_total_sec": 188.3,
       "sub_op_results": [
         {
-          "operation_seq": 16,
+          "operation_seq": 14,
           "sub_op_seq": 1,
           "operation_type": "slot_mill",
           "kind": "contour_mill",
@@ -1356,113 +1324,115 @@
       ]
     },
     {
-      "sequence": 17,
-      "name": "Selective Deburr \u2014 Side A",
-      "machine_family": "rotary_deburring_machine",
+      "sequence": 15,
+      "name": "Hob External Tooth Form",
+      "machine_family": "gear_hobber",
       "in_house": true,
-      "setup_time_sec": 600.0,
-      "t_setup_per_piece_sec": 6.0,
-      "t_handling_sec": 24.0,
-      "t_machining_sec": 60.0,
-      "t_op_total_sec": 90.0,
+      "setup_time_sec": 2700.0,
+      "t_setup_per_piece_sec": 27.0,
+      "t_handling_sec": 48.0,
+      "t_machining_sec": 1231.8,
+      "t_op_total_sec": 1306.8,
       "sub_op_results": [
         {
-          "operation_seq": 17,
+          "operation_seq": 15,
           "sub_op_seq": 1,
-          "operation_type": "deburr",
-          "kind": "manual",
-          "method": "static",
-          "feature_id": null,
+          "operation_type": "hob_teeth",
+          "kind": "gear_hob",
+          "method": "fallback",
+          "feature_id": "F02",
           "inputs": {},
-          "sources": {},
-          "t_cut_sec": 60.0,
+          "sources": {
+            "number_of_teeth": {
+              "ref": "F02.count",
+              "kind": "drawing"
+            },
+            "helix_angle_deg": {
+              "ref": "spur (no helix angle given)",
+              "kind": "assumed"
+            },
+            "face_width_mm": {
+              "ref": "F02.face_width",
+              "kind": "drawing"
+            },
+            "hob_diameter_mm": {
+              "ref": "config.gear.hob.diameter_mm",
+              "kind": "config"
+            },
+            "hob_starts": {
+              "ref": "config.gear.hob.starts",
+              "kind": "config"
+            },
+            "number_of_cuts": {
+              "ref": "config.gear.hob.cuts",
+              "kind": "config"
+            }
+          },
+          "t_cut_sec": 600.0,
+          "t_tool_sec": 31.8,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 631.8,
+          "trace": {
+            "fallback_min": 10.0
+          },
+          "warnings": [
+            "F02: no gear data table linked; gear values from the feature only"
+          ],
+          "missing": [
+            "F02 module"
+          ],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 15,
+          "sub_op_seq": 1,
+          "operation_type": "hob_teeth",
+          "kind": "gear_hob",
+          "method": "fallback",
+          "feature_id": "F12",
+          "inputs": {},
+          "sources": {
+            "helix_angle_deg": {
+              "ref": "spur (no helix angle given)",
+              "kind": "assumed"
+            },
+            "hob_diameter_mm": {
+              "ref": "config.gear.hob.diameter_mm",
+              "kind": "config"
+            },
+            "hob_starts": {
+              "ref": "config.gear.hob.starts",
+              "kind": "config"
+            },
+            "number_of_cuts": {
+              "ref": "config.gear.hob.cuts",
+              "kind": "config"
+            }
+          },
+          "t_cut_sec": 600.0,
           "t_tool_sec": 0.0,
           "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 60.0,
+          "t_sub_total_sec": 600.0,
           "trace": {
-            "minutes_each": 1.0,
-            "count": 1.0
+            "fallback_min": 10.0
           },
-          "warnings": [],
-          "missing": [],
+          "warnings": [
+            "F12: no gear data table linked; gear values from the feature only"
+          ],
+          "missing": [
+            "F12 tooth count",
+            "F12 module",
+            "F12.face_width"
+          ],
           "cutting_limits": [],
           "note": null
         }
       ]
     },
     {
-      "sequence": 18,
-      "name": "Selective Deburr \u2014 Side B",
-      "machine_family": "rotary_deburring_machine",
-      "in_house": true,
-      "setup_time_sec": 600.0,
-      "t_setup_per_piece_sec": 6.0,
-      "t_handling_sec": 24.0,
-      "t_machining_sec": 60.0,
-      "t_op_total_sec": 90.0,
-      "sub_op_results": [
-        {
-          "operation_seq": 18,
-          "sub_op_seq": 1,
-          "operation_type": "deburr",
-          "kind": "manual",
-          "method": "static",
-          "feature_id": null,
-          "inputs": {},
-          "sources": {},
-          "t_cut_sec": 60.0,
-          "t_tool_sec": 0.0,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 60.0,
-          "trace": {
-            "minutes_each": 1.0,
-            "count": 1.0
-          },
-          "warnings": [],
-          "missing": [],
-          "cutting_limits": [],
-          "note": null
-        }
-      ]
-    },
-    {
-      "sequence": 19,
-      "name": "Wash and Dry",
-      "machine_family": "washing_machine",
-      "in_house": true,
-      "setup_time_sec": 480.0,
-      "t_setup_per_piece_sec": 4.8,
-      "t_handling_sec": 18.0,
-      "t_machining_sec": 12.0,
-      "t_op_total_sec": 34.8,
-      "sub_op_results": [
-        {
-          "operation_seq": 19,
-          "sub_op_seq": 1,
-          "operation_type": "clean_degrease",
-          "kind": "manual",
-          "method": "static",
-          "feature_id": null,
-          "inputs": {},
-          "sources": {},
-          "t_cut_sec": 12.0,
-          "t_tool_sec": 0.0,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 12.0,
-          "trace": {
-            "minutes_each": 0.2,
-            "count": 1.0
-          },
-          "warnings": [],
-          "missing": [],
-          "cutting_limits": [],
-          "note": null
-        }
-      ]
-    },
-    {
-      "sequence": 20,
-      "name": "Laser Mark Serialized DMC",
+      "sequence": 16,
+      "name": "Laser Mark DMC",
       "machine_family": "laser_marker",
       "in_house": true,
       "setup_time_sec": 480.0,
@@ -1472,12 +1442,12 @@
       "t_op_total_sec": 52.8,
       "sub_op_results": [
         {
-          "operation_seq": 20,
+          "operation_seq": 16,
           "sub_op_seq": 1,
           "operation_type": "mark_stamp",
           "kind": "manual",
           "method": "static",
-          "feature_id": null,
+          "feature_id": "F09",
           "inputs": {},
           "sources": {},
           "t_cut_sec": 30.0,
@@ -1496,19 +1466,41 @@
       ]
     },
     {
-      "sequence": 21,
-      "name": "Final Dimensional and Tooth Inspection",
-      "machine_family": "inspection",
+      "sequence": 17,
+      "name": "Controlled Deburr and Tooth Integrity Check",
+      "machine_family": "rotary_deburring_machine",
       "in_house": true,
-      "setup_time_sec": 180.0,
-      "t_setup_per_piece_sec": 1.8,
-      "t_handling_sec": 15.0,
-      "t_machining_sec": 450.0,
-      "t_op_total_sec": 466.8,
+      "setup_time_sec": 600.0,
+      "t_setup_per_piece_sec": 6.0,
+      "t_handling_sec": 24.0,
+      "t_machining_sec": 150.0,
+      "t_op_total_sec": 180.0,
       "sub_op_results": [
         {
-          "operation_seq": 21,
+          "operation_seq": 17,
           "sub_op_seq": 1,
+          "operation_type": "deburr",
+          "kind": "manual",
+          "method": "static",
+          "feature_id": "F01,F02,F03,F04,F05,F06,F07,F13,F14,F15,F16,F17,F18",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
+          "t_tool_sec": 0.0,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 60.0,
+          "trace": {
+            "minutes_each": 1.0,
+            "count": 1.0
+          },
+          "warnings": [],
+          "missing": [],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 17,
+          "sub_op_seq": 2,
           "operation_type": "manual_inspect",
           "kind": "inspection",
           "method": "static",
@@ -1521,63 +1513,6 @@
           "t_sub_total_sec": 90.0,
           "trace": {
             "minutes_each": 1.5,
-            "count": 1.0
-          },
-          "warnings": [],
-          "missing": [],
-          "cutting_limits": [],
-          "note": null
-        },
-        {
-          "operation_seq": 21,
-          "sub_op_seq": 2,
-          "operation_type": "gear_check",
-          "kind": "inspection",
-          "method": "static",
-          "feature_id": null,
-          "inputs": {},
-          "sources": {},
-          "t_cut_sec": 360.0,
-          "t_tool_sec": 0.0,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 360.0,
-          "trace": {
-            "minutes_each": 6.0,
-            "count": 1.0
-          },
-          "warnings": [],
-          "missing": [],
-          "cutting_limits": [],
-          "note": null
-        }
-      ]
-    },
-    {
-      "sequence": 22,
-      "name": "Preserve and Pack",
-      "machine_family": "oiling_packing",
-      "in_house": true,
-      "setup_time_sec": 480.0,
-      "t_setup_per_piece_sec": 4.8,
-      "t_handling_sec": 24.0,
-      "t_machining_sec": 24.0,
-      "t_op_total_sec": 52.8,
-      "sub_op_results": [
-        {
-          "operation_seq": 22,
-          "sub_op_seq": 1,
-          "operation_type": "apply_rust_preventive",
-          "kind": "manual",
-          "method": "static",
-          "feature_id": null,
-          "inputs": {},
-          "sources": {},
-          "t_cut_sec": 24.0,
-          "t_tool_sec": 0.0,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 24.0,
-          "trace": {
-            "minutes_each": 0.4,
             "count": 1.0
           },
           "warnings": [],

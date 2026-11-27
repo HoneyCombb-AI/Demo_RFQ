@@ -16,7 +16,7 @@
       "sequence": 1,
       "name": "Receive and Inspect Bar",
       "machine_family": "inspection",
-      "setup_note": "Receive hot-rolled round bar with heat traceability and verify its certificate, diameter and incoming hardness against the approved material specification. Material grade and delivery condition require confirmation.",
+      "setup_note": "Receive hot-rolled round bar against its material certificate and heat identification. Check diameter, condition and incoming hardness before releasing the material.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -37,7 +37,7 @@
       "sequence": 2,
       "name": "Store and Issue Bar",
       "machine_family": "inspection",
-      "setup_note": "Store accepted bar in the identified material rack and issue it by heat number for the 100-piece order. Preserve identification through billet cutting.",
+      "setup_note": "Store accepted bar segregated by grade and heat. Verify heat traceability when issuing material for the 100-piece order.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -51,9 +51,9 @@
     },
     {
       "sequence": 3,
-      "name": "Saw Individual Billets",
+      "name": "Cut Individual Billets",
       "machine_family": "bandsaw",
-      "setup_note": "Clamp the bar against the billet-length stop and cut one billet for each ring. The provisional billet size must be released against the forging volume and tooling plan before cutting the order.",
+      "setup_note": "Clamp the bar against the billet-length stop and cut one billet for each ring. The proposed billet dimensions require blank-control-plan approval before cutting the order.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -69,7 +69,7 @@
       "sequence": 4,
       "name": "Heat Billet",
       "machine_family": "billet_heater",
-      "setup_note": "Feed individual billets through the induction billet heater using the approved forging-temperature window for the confirmed grade. Maintain one-billet-to-one-ring traceability.",
+      "setup_note": "Load each billet into the induction billet heater using the approved material-specific forging program. Transfer the hot billet directly to upsetting.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -85,7 +85,7 @@
       "sequence": 5,
       "name": "Upset Billet",
       "machine_family": "upset_press",
-      "setup_note": "Center the hot billet between the upsetting dies and upset it to the approved preform. Transfer promptly to the forming press.",
+      "setup_note": "Center the hot billet between the upsetting dies and upset it to the approved preform. Maintain one billet per ring.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -101,7 +101,7 @@
       "sequence": 6,
       "name": "Form Cup Preform",
       "machine_family": "forming_press",
-      "setup_note": "Locate the upset preform concentrically in the forming die and form the cup required for piercing. Use the released blank-tooling definition rather than finished-part dimensions.",
+      "setup_note": "Locate the hot upset preform in the forming dies and form the cup for piercing. Use the approved ring-blank tooling rather than finished-part dimensions.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -117,7 +117,7 @@
       "sequence": 7,
       "name": "Pierce Preform",
       "machine_family": "pierce_press",
-      "setup_note": "Locate the formed cup in the piercing die and remove its central slug. Segregate the slug as scrap; it is not a second ring.",
+      "setup_note": "Locate the formed cup concentrically in the piercing die and pierce the center. Segregate the piercing slug as scrap.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -133,7 +133,7 @@
       "sequence": 8,
       "name": "Hot Ring Roll",
       "machine_family": "ring_rolling_mill",
-      "setup_note": "Load the pierced preform over the mandrel and hot-roll one complete ring blank with machining stock on the finished surfaces. Control blank diameter and axial width in this operation without separate sizing or parting.",
+      "setup_note": "Load the pierced preform over the rolling mandrel and roll one ring blank with machining stock on the required surfaces. Do not divide a rolled ring into multiple sleeves.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -149,7 +149,7 @@
       "sequence": 9,
       "name": "Inspect Rolled Blank",
       "machine_family": "inspection",
-      "setup_note": "Support the cooled ring without distortion and inspect blank dimensions, soundness and available machining stock. Verify that its condition remains suitable for soft machining.",
+      "setup_note": "Support the cooled ring without distortion and inspect blank dimensions, machining stock and visible forging defects. Maintain billet-to-ring heat traceability.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -165,7 +165,7 @@
       "sequence": 10,
       "name": "Release Blank to Machining",
       "machine_family": "inspection",
-      "setup_note": "Check blank acceptance and heat identification at the machining handoff. Release the ring made in the preceding operations, not a purchased ring.",
+      "setup_note": "Verify the accepted blank identification and release it to the machining traveler. This is an internal transfer, not an outside purchase or subcontract operation.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -179,13 +179,11 @@
     },
     {
       "sequence": 11,
-      "name": "CNC Turn \u2014 First Side",
+      "name": "CNC Turn \u2014 First Side and Locating Bore",
       "machine_family": "cnc_lathe",
-      "setup_note": "Grip the cooled blank on an unmachined OD band in low-distortion ring jaws and face F40 before establishing the provisional datum-A bore. Machine the accessible groove datum surfaces before the shoulders referenced to E and N, leaving qualified hard-finishing stock where required.",
+      "setup_note": "Hold the rolled OD in broad soft jaws with the first side exposed; face F40 and establish the provisional datum-A bore axis. Machine only the modeled axial bore zones, preserving all material needed for the smaller-diameter internal tooth lands.",
       "datum_references": [
-        "A",
-        "E",
-        "N"
+        "A"
       ],
       "material_machinability": "medium",
       "in_house": true,
@@ -199,15 +197,16 @@
         },
         {
           "sequence": 2,
-          "operation_type": "rough_bore_id",
+          "operation_type": "finish_turn_od",
           "target_feature_ids": [
-            "F18",
-            "F20"
+            "F01",
+            "F07",
+            "F36"
           ]
         },
         {
           "sequence": 3,
-          "operation_type": "finish_bore_id",
+          "operation_type": "rough_bore_id",
           "target_feature_ids": [
             "F18",
             "F20"
@@ -215,24 +214,122 @@
         },
         {
           "sequence": 4,
+          "operation_type": "finish_bore_id",
+          "target_feature_ids": [
+            "F18",
+            "F20"
+          ]
+        },
+        {
+          "sequence": 5,
           "operation_type": "rough_bore_id",
           "target_feature_ids": [
             "F34"
           ]
         },
         {
-          "sequence": 5,
+          "sequence": 6,
           "operation_type": "finish_bore_id",
           "target_feature_ids": [
             "F34"
           ]
         },
         {
-          "sequence": 6,
+          "sequence": 7,
           "operation_type": "bore_taper",
           "target_feature_ids": [
             "F22",
             "F06"
+          ]
+        },
+        {
+          "sequence": 8,
+          "operation_type": "face_turn",
+          "target_feature_ids": [
+            "F27"
+          ]
+        },
+        {
+          "sequence": 9,
+          "operation_type": "groove_id",
+          "target_feature_ids": [
+            "F11"
+          ]
+        },
+        {
+          "sequence": 10,
+          "operation_type": "chamfer_turn",
+          "target_feature_ids": [
+            "F05"
+          ]
+        },
+        {
+          "sequence": 11,
+          "operation_type": "chamfer_turn",
+          "target_feature_ids": [
+            "F16"
+          ]
+        },
+        {
+          "sequence": 12,
+          "operation_type": "chamfer_turn",
+          "target_feature_ids": [
+            "F41"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 12,
+      "name": "CNC Turn \u2014 Reverse-Side Bores",
+      "machine_family": "cnc_lathe",
+      "setup_note": "Reverse into bored soft jaws on the machined first-side flange and locate axially from F40. Indicate the established bore axis before machining the opposite internal steps and shoulders.",
+      "datum_references": [
+        "A"
+      ],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "rough_bore_id",
+          "target_feature_ids": [
+            "F21"
+          ]
+        },
+        {
+          "sequence": 2,
+          "operation_type": "finish_bore_id",
+          "target_feature_ids": [
+            "F21"
+          ]
+        },
+        {
+          "sequence": 3,
+          "operation_type": "rough_bore_id",
+          "target_feature_ids": [
+            "F35"
+          ]
+        },
+        {
+          "sequence": 4,
+          "operation_type": "finish_bore_id",
+          "target_feature_ids": [
+            "F35"
+          ]
+        },
+        {
+          "sequence": 5,
+          "operation_type": "bore_taper",
+          "target_feature_ids": [
+            "F23"
+          ]
+        },
+        {
+          "sequence": 6,
+          "operation_type": "face_turn",
+          "target_feature_ids": [
+            "F28"
           ]
         },
         {
@@ -244,106 +341,20 @@
         },
         {
           "sequence": 8,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F01",
-            "F07",
-            "F36"
-          ]
-        },
-        {
-          "sequence": 9,
-          "operation_type": "groove_od",
-          "target_feature_ids": [
-            "F03",
-            "F24",
-            "F25",
-            "F26"
-          ]
-        },
-        {
-          "sequence": 10,
-          "operation_type": "rough_turn_od",
-          "target_feature_ids": [
-            "F17"
-          ]
-        },
-        {
-          "sequence": 11,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F17"
-          ]
-        },
-        {
-          "sequence": 12,
-          "operation_type": "rough_turn_od",
-          "target_feature_ids": [
-            "F29",
-            "F31"
-          ]
-        },
-        {
-          "sequence": 13,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F29",
-            "F31"
-          ]
-        },
-        {
-          "sequence": 14,
-          "operation_type": "rough_turn_od",
-          "target_feature_ids": [
-            "F04",
-            "F30"
-          ]
-        },
-        {
-          "sequence": 15,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F04",
-            "F30"
-          ]
-        },
-        {
-          "sequence": 16,
-          "operation_type": "turn_taper",
-          "target_feature_ids": [
-            "F37"
-          ]
-        },
-        {
-          "sequence": 17,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F27"
-          ]
-        },
-        {
-          "sequence": 18,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F08"
-          ]
-        },
-        {
-          "sequence": 19,
           "operation_type": "chamfer_turn",
           "target_feature_ids": [
             "F05"
           ]
         },
         {
-          "sequence": 20,
+          "sequence": 9,
           "operation_type": "chamfer_turn",
           "target_feature_ids": [
             "F16"
           ]
         },
         {
-          "sequence": 21,
+          "sequence": 10,
           "operation_type": "chamfer_turn",
           "target_feature_ids": [
             "F41"
@@ -352,10 +363,10 @@
       ]
     },
     {
-      "sequence": 12,
-      "name": "CNC Turn \u2014 Reverse Side",
+      "sequence": 13,
+      "name": "CNC Turn \u2014 Groove Datums and External Profile",
       "machine_family": "cnc_lathe",
-      "setup_note": "Reverse into bored ring jaws on the machined outer flange, seat against F40 and indicate the provisional datum-A bore. Face to overall width and complete the reverse-side diameters, groove occurrence, taper and shoulder without distorting the thin ring.",
+      "setup_note": "Locate on a low-distortion expanding arbor using the machined bore axis and F40 axial stop, leaving the external profile accessible. Establish the groove-sidewall datum surfaces before finishing the OD features controlled from E and N.",
       "datum_references": [
         "A",
         "E",
@@ -366,144 +377,128 @@
       "sub_operations": [
         {
           "sequence": 1,
-          "operation_type": "face_turn",
-          "target_feature_ids": []
-        },
-        {
-          "sequence": 2,
-          "operation_type": "rough_bore_id",
-          "target_feature_ids": [
-            "F21"
-          ]
-        },
-        {
-          "sequence": 3,
-          "operation_type": "finish_bore_id",
-          "target_feature_ids": [
-            "F21"
-          ]
-        },
-        {
-          "sequence": 4,
-          "operation_type": "rough_bore_id",
-          "target_feature_ids": [
-            "F35"
-          ]
-        },
-        {
-          "sequence": 5,
-          "operation_type": "finish_bore_id",
-          "target_feature_ids": [
-            "F35"
-          ]
-        },
-        {
-          "sequence": 6,
-          "operation_type": "bore_taper",
-          "target_feature_ids": [
-            "F23"
-          ]
-        },
-        {
-          "sequence": 7,
-          "operation_type": "groove_id",
-          "target_feature_ids": [
-            "F11"
-          ]
-        },
-        {
-          "sequence": 8,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F33"
-          ]
-        },
-        {
-          "sequence": 9,
           "operation_type": "groove_od",
           "target_feature_ids": [
             "F03"
           ]
         },
         {
+          "sequence": 2,
+          "operation_type": "groove_od",
+          "target_feature_ids": [
+            "F24"
+          ]
+        },
+        {
+          "sequence": 3,
+          "operation_type": "face_turn",
+          "target_feature_ids": [
+            "F25"
+          ]
+        },
+        {
+          "sequence": 4,
+          "operation_type": "face_turn",
+          "target_feature_ids": [
+            "F26"
+          ]
+        },
+        {
+          "sequence": 5,
+          "operation_type": "finish_turn_od",
+          "target_feature_ids": [
+            "F33"
+          ]
+        },
+        {
+          "sequence": 6,
+          "operation_type": "rough_turn_od",
+          "target_feature_ids": [
+            "F17",
+            "F19"
+          ]
+        },
+        {
+          "sequence": 7,
+          "operation_type": "finish_turn_od",
+          "target_feature_ids": [
+            "F17",
+            "F19"
+          ]
+        },
+        {
+          "sequence": 8,
+          "operation_type": "rough_turn_od",
+          "target_feature_ids": [
+            "F29",
+            "F31",
+            "F39"
+          ]
+        },
+        {
+          "sequence": 9,
+          "operation_type": "finish_turn_od",
+          "target_feature_ids": [
+            "F29",
+            "F31",
+            "F39"
+          ]
+        },
+        {
           "sequence": 10,
           "operation_type": "rough_turn_od",
           "target_feature_ids": [
-            "F19"
+            "F04",
+            "F09",
+            "F30",
+            "F32"
           ]
         },
         {
           "sequence": 11,
           "operation_type": "finish_turn_od",
           "target_feature_ids": [
-            "F19"
+            "F04",
+            "F09",
+            "F30",
+            "F32"
           ]
         },
         {
           "sequence": 12,
-          "operation_type": "rough_turn_od",
+          "operation_type": "turn_taper",
           "target_feature_ids": [
-            "F39"
+            "F37"
           ]
         },
         {
           "sequence": 13,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F39"
-          ]
-        },
-        {
-          "sequence": 14,
-          "operation_type": "rough_turn_od",
-          "target_feature_ids": [
-            "F09",
-            "F32"
-          ]
-        },
-        {
-          "sequence": 15,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F09",
-            "F32"
-          ]
-        },
-        {
-          "sequence": 16,
           "operation_type": "turn_taper",
           "target_feature_ids": [
             "F38"
           ]
         },
         {
-          "sequence": 17,
-          "operation_type": "face_turn",
+          "sequence": 14,
+          "operation_type": "chamfer_turn",
           "target_feature_ids": [
-            "F28"
+            "F08"
           ]
         },
         {
-          "sequence": 18,
+          "sequence": 15,
           "operation_type": "chamfer_turn",
           "target_feature_ids": [
-            "F05"
-          ]
-        },
-        {
-          "sequence": 19,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F16"
+            "F10"
           ]
         }
       ]
     },
     {
-      "sequence": 13,
-      "name": "Shape Internal Splines \u2014 Left and Middle",
+      "sequence": 14,
+      "name": "Shape Internal Clutch Teeth",
       "machine_family": "gear_shaper",
-      "setup_note": "Hold the soft ring externally in a dedicated ring fixture, indicate datum A and seat axially on the machined reference face. Shape the left and middle internal bands with their required angular relationship; cutter overtravel through the reliefs must be verified from the released model.",
+      "setup_note": "Locate the soft sleeve from its turned bore axis and confirmed axial datum in a supported fixture. Shape the internal tooth rows with the specified relative indexing, using model-verified cutter stroke and withdrawal clearances.",
       "datum_references": [
         "A",
         "E",
@@ -525,75 +520,42 @@
           "sequence": 2,
           "operation_type": "shape_teeth",
           "target_feature_ids": [
-            "F13"
+            "F13",
+            "F42"
           ]
-        }
-      ]
-    },
-    {
-      "sequence": 14,
-      "name": "Shape Internal Splines \u2014 Right",
-      "machine_family": "gear_shaper",
-      "setup_note": "Reverse the ring in the external fixture and re-establish datum A and the specified tooth indexing from the first shaping setup. Shape the right internal band with clear cutter runout and without recutting an incompatible adjacent profile.",
-      "datum_references": [
-        "A",
-        "E",
-        "N"
-      ],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
+        },
         {
-          "sequence": 1,
+          "sequence": 3,
           "operation_type": "shape_teeth",
           "target_feature_ids": [
             "F02",
-            "F14"
+            "F14",
+            "F42"
           ]
         }
       ]
     },
     {
       "sequence": 15,
-      "name": "Chamfer Right Spline Entry",
-      "machine_family": "entry_chamfer_machine",
-      "setup_note": "Locate the soft ring concentrically in the tooth-chamfer fixture with the right spline entry accessible. Produce only F10, provisionally interpreted as the lead shared with F14.",
-      "datum_references": [
-        "A"
-      ],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "teeth_chamfer",
-          "target_feature_ids": [
-            "F10"
-          ]
-        }
-      ]
-    },
-    {
-      "sequence": 16,
-      "name": "Pre-Hardening Deburr",
-      "machine_family": "rotary_deburring_machine",
-      "setup_note": "Support the soft ring in the deburring fixture and remove loose machining and shaping burrs. Preserve tooth leads and explicitly dimensioned edges without introducing an unspecified general edge break.",
+      "name": "Identification Marking",
+      "machine_family": "laser_marker",
+      "setup_note": "Locate the soft sleeve in a repeatable nest and apply the drawing-required identification at the approved location. Verify that the selected marking method and pre-hardening position comply with STD 5051,16 MET 2-6-E-3.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
       "sub_operations": [
         {
           "sequence": 1,
-          "operation_type": "deburr",
+          "operation_type": "mark_stamp",
           "target_feature_ids": []
         }
       ]
     },
     {
-      "sequence": 17,
+      "sequence": 16,
       "name": "Wash Before Hardening",
       "machine_family": "washing_machine",
-      "setup_note": "Load the soft rings in a supported wash basket and remove cutting fluids, chips and abrasive residue before induction hardening. Split the order into validated basket loads.",
+      "setup_note": "Rack the machined sleeves so the internal teeth and grooves drain freely, then remove machining contamination before induction hardening. Split the 100-piece order into validated washer loads as required.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -606,14 +568,14 @@
       ]
     },
     {
-      "sequence": 18,
+      "sequence": 17,
       "name": "Induction Harden",
       "machine_family": "induction_hardening_machine",
-      "setup_note": "Locate each clean ring in a low-distortion concentric fixture and apply the qualified induction-hardening cycle. Hardening coverage and the case/core acceptance requirements must be released against STD 1094,1 before processing.",
+      "setup_note": "Locate the clean sleeve concentrically in the approved induction fixture and harden using a qualified pattern complying with STD 1094,1. Release this operation only after material suitability and the permitted induction process are confirmed.",
       "datum_references": [
         "A"
       ],
-      "material_machinability": "hardened",
+      "material_machinability": "medium",
       "in_house": true,
       "sub_operations": [
         {
@@ -624,10 +586,10 @@
       ]
     },
     {
-      "sequence": 19,
-      "name": "Temper",
+      "sequence": 18,
+      "name": "Temper Hardened Sleeves",
       "machine_family": "tempering_furnace",
-      "setup_note": "Transfer hardened rings promptly to supported furnace racks and temper using the qualified cycle while retaining the specified final surface hardness. Split the 100-piece order into qualified furnace loads unless capacity and uniformity validation permit one load.",
+      "setup_note": "Transfer the hardened sleeves promptly to supported furnace fixtures and temper to the qualified specification while retaining the required surface hardness. Batch the order only within the validated furnace load capacity; divide the 100 pieces if necessary.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -640,12 +602,14 @@
       ]
     },
     {
-      "sequence": 20,
+      "sequence": 19,
       "name": "Hard Rebore \u2014 First Side",
       "machine_family": "cnc_lathe",
-      "setup_note": "Hold the hardened ring in low-pressure external ring jaws, support it axially and indicate the transferred datum-A axis before cutting. Finish only the smooth first-side bore lands, preserving the shaped teeth and required residual hardened depth.",
+      "setup_note": "Hold the tempered sleeve in low-distortion soft jaws on the opposite flange and indicate the datum-A axis. Finish the first-side bore zones and left groove wall, preserving the specified hardened layer and achieving Ra 0.6 on F25.",
       "datum_references": [
-        "A"
+        "A",
+        "E",
+        "N"
       ],
       "material_machinability": "hardened",
       "in_house": true,
@@ -664,16 +628,33 @@
           "target_feature_ids": [
             "F34"
           ]
+        },
+        {
+          "sequence": 3,
+          "operation_type": "bore_taper",
+          "target_feature_ids": [
+            "F22",
+            "F06"
+          ]
+        },
+        {
+          "sequence": 4,
+          "operation_type": "face_turn",
+          "target_feature_ids": [
+            "F25"
+          ]
         }
       ]
     },
     {
-      "sequence": 21,
+      "sequence": 20,
       "name": "Hard Rebore \u2014 Reverse Side",
       "machine_family": "cnc_lathe",
-      "setup_note": "Reverse in the external ring jaws and indicate the finished datum-A bore from the preceding setup. Finish the remaining smooth bore lands without contacting the internal spline bands.",
+      "setup_note": "Reverse into supported soft jaws and re-establish the bore axis and axial datum relationship. Finish the opposite bore zones and right groove wall to the final groove geometry and Ra 0.6 on F26.",
       "datum_references": [
-        "A"
+        "A",
+        "E",
+        "N"
       ],
       "material_machinability": "hardened",
       "in_house": true,
@@ -691,39 +672,28 @@
           "target_feature_ids": [
             "F35"
           ]
-        }
-      ]
-    },
-    {
-      "sequence": 22,
-      "name": "Profile Grind Annular Groove",
-      "machine_family": "cylindrical_grinder",
-      "setup_note": "Mount the hardened ring on a low-expansion mandrel located by the finished datum-A bore and the approved axial reference. Profile-grind the accessible groove occurrences, including the F24 root and F25/F26 walls, to restore groove geometry and achieve Ra 0.6 on the walls.",
-      "datum_references": [
-        "A",
-        "E",
-        "N"
-      ],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
+        },
         {
-          "sequence": 1,
-          "operation_type": "profile_grind",
+          "sequence": 3,
+          "operation_type": "bore_taper",
           "target_feature_ids": [
-            "F03",
-            "F24",
-            "F25",
+            "F23"
+          ]
+        },
+        {
+          "sequence": 4,
+          "operation_type": "face_turn",
+          "target_feature_ids": [
             "F26"
           ]
         }
       ]
     },
     {
-      "sequence": 23,
-      "name": "Post-Rebore Deburr",
+      "sequence": 21,
+      "name": "Rotary Deburr",
       "machine_family": "rotary_deburring_machine",
-      "setup_note": "Support the hard-finished ring and remove burrs remaining from rebore and groove finishing. Protect the ground groove walls, tooth geometry and specified small chamfers.",
+      "setup_note": "Support the hardened sleeve without loading the thin flanges and remove machining burrs from the rebored edges and tooth intersections. Preserve the specified chamfers, radii and tooth geometry rather than applying an unspecified general edge break.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -736,26 +706,10 @@
       ]
     },
     {
-      "sequence": 24,
-      "name": "Laser Mark",
-      "machine_family": "laser_marker",
-      "setup_note": "Locate the finished ring in the marking nest and apply the identification required by STD 5051,16 MET 2-6-E-3 at the approved location. Keep the mark away from working tooth and ground contact surfaces.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "mark_stamp",
-          "target_feature_ids": []
-        }
-      ]
-    },
-    {
-      "sequence": 25,
+      "sequence": 22,
       "name": "End-of-Line Inspection",
       "machine_family": "inspection",
-      "setup_note": "Locate the finished ring using the approved A/E/N datum scheme and inspect dimensions, runout, groove profiles, wall finish and tooth engagement. Verify surface hardness of 58\u201363 HRC and review the qualified case-depth and KHR acceptance records required by STD 1094,1.",
+      "setup_note": "Locate the finished sleeve from the confirmed datum system and verify dimensions, runout, profiles, groove-wall roughness and internal tooth function. Check hardness, marking legibility and the applicable cleanliness acceptance requirements.",
       "datum_references": [
         "A",
         "E",
@@ -782,10 +736,10 @@
       ]
     },
     {
-      "sequence": 26,
-      "name": "Magnetic Particle Inspect",
+      "sequence": 23,
+      "name": "Magnetic Particle Inspection and Demagnetize",
       "machine_family": "mpi_bench",
-      "setup_note": "Support the accepted hardened ring in the MPI fixture and inspect for cracking using the qualified ring procedure. Demagnetize before releasing the part to final washing.",
+      "setup_note": "Support the accepted hardened sleeve on the MPI bench and perform the crack inspection required by the induction route. Demagnetize afterward as part of this same setup; no separate residual-magnetism operation is added.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -803,26 +757,10 @@
       ]
     },
     {
-      "sequence": 27,
-      "name": "Final Clean and Dry",
-      "machine_family": "washing_machine",
-      "setup_note": "Wash and dry the demagnetized rings in clean supported baskets to remove inspection media and residual particles. Apply the customer cleanliness acceptance method using the stated wetted area of 445 cm\u00b2 once its limits are supplied.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "clean_degrease",
-          "target_feature_ids": []
-        }
-      ]
-    },
-    {
-      "sequence": 28,
-      "name": "Preserve and Pack",
+      "sequence": 24,
+      "name": "Rust Preventive and Pack",
       "machine_family": "oiling_packing",
-      "setup_note": "Handle the clean, dry rings in the packing station and apply an approved cleanliness-compatible rust preventive. Pack individually or in separated trays to protect the spline leads and ground groove surfaces while retaining heat traceability.",
+      "setup_note": "Apply the approved rust preventive to accepted sleeves and pack with separators protecting the tooth leads and finished groove walls. Preserve heat, inspection and part-identification traceability through shipment.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -838,30 +776,23 @@
   "clarifications": [
     {
       "clarification_id": "C01",
-      "question": "What material grade is specified for this part?",
+      "question": "What is the specified material grade and delivery condition for ASD26088_8561?",
       "blocks": [
         1,
-        3,
         4,
-        11,
-        12,
-        18,
-        19
+        17
       ],
-      "suggested_default": "Quote provisionally as a forgeable hardenable steel; do not purchase material or release hardening until the grade is confirmed.",
+      "suggested_default": "For preliminary planning only, assume a forgeable steel supplied in a soft condition with medium machinability; do not purchase or heat-treat material until confirmed.",
       "priority": "high"
     },
     {
       "clarification_id": "C02",
-      "question": "What delivery condition is required for the starting bar?",
+      "question": "Is induction hardening followed by tempering approved for this part under STD 1094,1?",
       "blocks": [
-        1,
-        4,
-        9,
-        11,
-        12
+        17,
+        18
       ],
-      "suggested_default": "Assume a soft machinable condition and a qualified post-rolling cooling practice that retains soft machinability.",
+      "suggested_default": "Use the in-house induction-and-temper route explicitly permitted by the drawing, subject to qualification against all stated hardness and DC requirements.",
       "priority": "high"
     },
     {
@@ -869,20 +800,15 @@
       "question": "Can you supply the released digital shape model referenced by STD 101-0001?",
       "blocks": [
         3,
-        5,
-        6,
-        7,
         8,
         11,
         12,
         13,
         14,
-        15,
-        20,
-        21,
-        22
+        19,
+        20
       ],
-      "suggested_default": "Use the extracted geometry only for provisional routing; approve billet volume, groove geometry, missing diameters, ramps and axial dimensions from the released model before production.",
+      "suggested_default": "Use the routing-view dimensions only for preliminary planning; do not release blank tooling or CNC programs while axial geometry, groove dimensions and assumed diameters remain unresolved.",
       "priority": "high"
     },
     {
@@ -893,213 +819,136 @@
         12,
         13,
         14,
-        15,
-        18,
+        19,
         20,
-        21,
-        22,
-        25
+        22
       ],
-      "suggested_default": "Provisionally use the axis of the smooth F18 bore, transferred through concentric locating surfaces.",
+      "suggested_default": "Provisionally use the axis of the cylindrical locating bore represented by F18, subject to confirmation from the released drawing.",
       "priority": "high"
     },
     {
       "clarification_id": "C05",
-      "question": "Which specific surface of F03 establishes datum E?",
+      "question": "Which physical surface establishes datum E?",
       "blocks": [
-        11,
-        12,
         13,
         14,
-        22,
-        25
+        19,
+        20,
+        22
       ],
-      "suggested_default": "Provisionally interpret E as the left groove wall represented by F25.",
+      "suggested_default": "Provisionally interpret E as the left groove sidewall F25 rather than the entire groove F03.",
       "priority": "high"
     },
     {
       "clarification_id": "C06",
-      "question": "Which specific surface of F03 establishes datum N?",
+      "question": "Which physical surface establishes datum N?",
       "blocks": [
-        11,
-        12,
         13,
         14,
-        22,
-        25
+        19,
+        20,
+        22
       ],
-      "suggested_default": "Provisionally interpret N as the opposite groove wall represented by F26.",
+      "suggested_default": "Provisionally interpret N as the right groove sidewall F26 rather than the entire groove F03.",
       "priority": "high"
     },
     {
       "clarification_id": "C07",
-      "question": "Are the COL:B/C spline rings F12, F13 and F14 all internal tooth bands?",
+      "question": "What is the approved tooth-form definition for the COL:B and COL:C internal rows?",
       "blocks": [
-        11,
-        12,
-        13,
         14,
-        15
+        22
       ],
-      "suggested_default": "Treat all three as internal sleeve tooth bands and shape them; do not hob any band unless an external tooth location is confirmed.",
+      "suggested_default": "Treat all rows as shaped internal clutch teeth; do not infer a standard involute form or interpret the F02 count of two as the tooth count.",
       "priority": "high"
     },
     {
       "clarification_id": "C08",
-      "question": "What released cutter-profile definition governs the internal spline tooth form?",
+      "question": "What is the required hardening coverage pattern on the sleeve?",
       "blocks": [
-        13,
-        14,
-        15,
-        25
+        17,
+        19,
+        20
       ],
-      "suggested_default": "Use dedicated internal-shaping tooling made to the released drawing/model tooth form; do not assume a standard involute profile.",
+      "suggested_default": "Develop the induction pattern around the functional internal tooth rows, with the final coverage and permissible post-hardening removal approved before production.",
       "priority": "high"
     },
     {
       "clarification_id": "C09",
-      "question": "Does the drawing's 28-teeth note apply to every axial spline band represented by F02 and F12\u2013F14?",
+      "question": "Where must the identification marking specified by STD 5051,16 MET 2-6-E-3 be placed?",
       "blocks": [
-        13,
-        14,
-        15,
-        25
-      ],
-      "suggested_default": "Assume 28 circumferential teeth per band and interpret the extracted F02 count of 2 as repeated axial occurrences rather than tooth count.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C10",
-      "question": "Does the released tooth geometry provide sufficient cutter overtravel to shape the middle band through an adjacent band?",
-      "blocks": [
-        13,
-        14
-      ],
-      "suggested_default": "Plan relieved internal-shaping tooling and independently controlled axial cutting ranges, subject to a tooling-access review.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C11",
-      "question": "Can you supply the applicable revision of STD 1094,1?",
-      "blocks": [
-        18,
-        19,
-        20,
-        21,
-        22,
-        25
-      ],
-      "suggested_default": "Provisionally interpret DC as a hardened-depth requirement in millimetres and KHR as the specified core-hardness requirement; qualify the induction route against the actual standard before release.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C12",
-      "question": "Which surfaces are included in the required hardening coverage?",
-      "blocks": [
-        18,
-        19,
-        20,
-        21,
-        22,
-        25
-      ],
-      "suggested_default": "Do not release the induction tooling until its coverage and subsequent hard-finishing allowances are approved.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C13",
-      "question": "Is F10 the tooth-entry chamfer on the right spline ring F14?",
-      "blocks": [
-        12,
         15
       ],
-      "suggested_default": "Produce F10 after shaping on the entry-chamfer machine; if it is only a turned shoulder edge, move it to the reverse-side lathe setup.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C14",
-      "question": "Where must the marking required by STD 5051,16 MET 2-6-E-3 be placed?",
-      "blocks": [
-        24
-      ],
-      "suggested_default": "Reserve a nonfunctional face area, subject to customer approval, and avoid working tooth and ground contact surfaces.",
+      "suggested_default": "Reserve an accessible nonfunctional surface, but do not mark parts until the location is approved.",
       "priority": "medium"
     },
     {
-      "clarification_id": "C15",
-      "question": "What cleanliness acceptance limit applies to the stated 445 cm\u00b2 wetted surface?",
+      "clarification_id": "C10",
+      "question": "What cleanliness acceptance specification applies to the stated wetted area of 445 cm\u00b2?",
       "blocks": [
-        27,
-        28
+        22,
+        24
       ],
-      "suggested_default": "Use validated final washing and protected packing, without inventing a particle-count or residual-mass acceptance limit.",
+      "suggested_default": "Use normal controlled shop cleanliness for estimating only; the wetted area alone does not define a production acceptance limit.",
       "priority": "medium"
     }
   ],
   "assumptions": [
     {
       "assumption_id": "A01",
-      "text": "The material callout, supplied hardness and delivery condition are absent. Soft operations are provisionally classified medium, assuming a forgeable hardenable steel that remains machinable after controlled cooling from ring rolling."
+      "text": "The material callout is absent. Medium machinability is a provisional soft-steel classification, not a material selection; incoming hardness remains unspecified."
     },
     {
       "assumption_id": "A02",
-      "text": "The provisional starting billet is \u00d880 \u00d7 50 mm, estimated from the \u00d8156 \u00d7 15.58 mm annular envelope, the approximately \u00d8117.3 minimum tooth-tip opening, 1.5 mm machining stock and allowance for piercing and forging losses. This is a stock estimate, not an approved blank control plan; the 80 mm diameter is not asserted to be mandated for this drawing."
+      "text": "The drawing explicitly permits induction heating for hardening, so the internal-gear and induction-treatment sheets are joined after hot ring rolling. Carbonitriding, carburizing and nitriding are not substituted."
     },
     {
       "assumption_id": "A03",
-      "text": "One billet produces one hot-rolled ring. All hot-ring sequence steps are retained, including storage, blank inspection and machining handoff; no bought ring, cold rolling, coiling, welding, separate sizing or multi-part ring parting is used."
+      "text": "The proposed 80 mm diameter by 50 mm billet is preliminary stock sizing for one ring, allowing machining stock and forging losses. It is not an approved blank-control-plan dimension and must be validated against the released model and forging yield before cutting."
     },
     {
       "assumption_id": "A04",
-      "text": "Datum A is provisionally the F18 smooth-bore axis, while E and N are provisionally opposing F03 groove walls represented by F25 and F26. These assignments require confirmation before datum-dependent machining or inspection."
+      "text": "The listed cylindrical features are treated as distinct axial zones unless the released model identifies duplicate representations. The 126.3 mm and 130 mm bore zones must not be bored through the 117.3 mm internal tooth lands."
     },
     {
       "assumption_id": "A05",
-      "text": "F12\u2013F14 are provisionally interpreted as internal sleeve tooth bands associated with F02, and F42 as a flank generated by the same internal shaping process. F02 is treated as an aggregate spline designation across repeated bands rather than an additional independent tooth-cutting cycle."
+      "text": "For provisional workholding, A is the F18 bore axis, E is groove wall F25, and N is groove wall F26. The supplied datum mapping to F03 is insufficient for production release."
     },
     {
       "assumption_id": "A06",
-      "text": "The external-gear sequence was retrieved to assess the ambiguous spline-ring locations but is not applied because no external tooth ring is positively identified. Its locating-surface turning is already represented; external hobbing and external entry chamfering are omitted under the all-internal interpretation, and its DIN class 9 default is not imposed on the unspecified sleeve spline."
+      "text": "F02 is provisionally treated as an aggregate representation of the two outer COL:C tooth rows F12 and F14; F13 is the middle COL:B row. F42 is produced by the shaping cuts, not by face turning."
     },
     {
       "assumption_id": "A07",
-      "text": "The 28-teeth drawing note is provisionally applied circumferentially to the spline bands. Tooth profile, indexing between bands and shaping-tool clearance must come from the released definition rather than an invented module or pressure angle."
+      "text": "The internal-gear sheet's conditional tooth-chamfer step is omitted because no chamfer is unambiguously identified as an internal-tooth lead. F05 and F16 are retained as turned-bore chamfers under their supplied host F22; F08 and F10 are turned OD-edge chamfers. Reassign these steps if the released model identifies tooth-specific leads."
     },
     {
       "assumption_id": "A08",
-      "text": "F03 is provisionally an external annular groove system, with F24 its \u00d8130 root and F25/F26 its walls. Its two reported occurrences are accessed across the two soft-turning setups and finished with a profiled wheel; this topology requires model confirmation."
+      "text": "The internal-gear sheet's conditional tooth-grinding step is omitted because the drawing does not require ground teeth. The pre-loaded external-gear sheet is inapplicable to the identified internal forms."
     },
     {
       "assumption_id": "A09",
-      "text": "F10 is provisionally the explicitly shown right spline-entry lead shared with F14. Other identified chamfers are turned using their own edge IDs; no additional tooth leads or general edge-break sizes are introduced."
+      "text": "F11 has its own internal form-cutting sub-operations because its specified radius exceeds the incidental-radius threshold. F06 is formed incidentally with its host taper; reference alternative F15 is not treated as an additional mandatory edge."
     },
     {
       "assumption_id": "A10",
-      "text": "The conditional internal-tooth grinding step is omitted because no ground-tooth requirement is supplied, and the induction sequence prohibits adding tooth grinding. The post-hardening profile-grinding operation finishes only the annular groove, including its Ra 0.6 walls, not tooth flanks."
+      "text": "The two rebore setups also finish the specified groove sidewalls by hard facing to achieve final Ra 0.6 after heat treatment. Feasibility depends on model-confirmed access, permitted hardened-layer removal and validated hard-turning capability."
     },
     {
       "assumption_id": "A11",
-      "text": "Reverse-side facing is retained to establish the stated overall width even though no separate rear-face feature ID is provided; that facing sub-operation therefore has an empty target list. Same-diameter feature IDs are grouped only where accessible in the same setup, and different diameters remain separate."
+      "text": "Identification marking is included between the internal-machining and heat-treatment sheets because the drawing explicitly names that process. Laser marking and its pre-hardening position are provisional interpretations of the unavailable marking standard; no geometric feature target is assigned because the routing view contains no marking feature."
     },
     {
       "assumption_id": "A12",
-      "text": "The F06 small fillets are incidental to the associated turned contour, while the larger F11 entry radii receive dedicated internal forming cuts. F15 is identified as a reference rounded-corner alternative and is not added on top of the selected edge geometry."
+      "text": "The induction operation is classified by its soft entering state. Tempering and every subsequent operation remain classified as hardened; the required final surface-hardness range is 58\u201363 HRC, and scalar hardness fields remain null rather than inventing a nominal value."
     },
     {
       "assumption_id": "A13",
-      "text": "Induction hardening is selected because the drawing explicitly permits it. The entire induction sequence is retained in order, with two rebore setups for opposite access; all subsequent operations remain classified hardened because tempering must retain the specified 58\u201363 HRC surface condition."
+      "text": "No separate demagnetization sheet is added: the drawing gives no residual-magnetism limit, and the retrieved induction sheet already includes demagnetization after MPI. MPI is retained from that sheet, not inferred from a demagnetization requirement."
     },
     {
       "assumption_id": "A14",
-      "text": "No single actual post-treatment HRC value is known, so hardness fields remain null rather than substituting a midpoint for the specified range. Hard-finishing stock must be qualified to preserve the required residual hardened depth."
-    },
-    {
-      "assumption_id": "A15",
-      "text": "Post-temper rebore applies only to smooth bore lands, not internal tooth tips or flanks. Unspecified dimensions and dimensions marked assumed in the routing view are provisional pending the released digital model."
-    },
-    {
-      "assumption_id": "A16",
-      "text": "Case-depth and KHR compliance will be supported by the qualified STD 1094,1 verification plan and reviewed at final inspection. Any required destructive metallurgical verification must be added when that standard is supplied; no unrequested production-part sectioning is assumed."
+      "text": "All unconditional steps of the hot-ring-roll and induction-treatment sheets are retained. No separate normalizing, blasting, sizing, tooth grinding or final washing stage is inserted without a supporting sheet or drawing-named process."
     }
   ]
 }

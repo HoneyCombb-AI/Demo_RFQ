@@ -16,7 +16,7 @@
       "sequence": 1,
       "name": "Receive and Inspect Bar",
       "machine_family": "inspection",
-      "setup_note": "Receive hot-rolled round bar against the purchase specification and heat certificate. Check identification, diameter, condition and incoming hardness before acceptance.",
+      "setup_note": "Receive hot-rolled round bar and verify identification, certification, diameter and incoming hardness. Retain heat traceability for the 100-piece order.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -37,7 +37,7 @@
       "sequence": 2,
       "name": "Store and Issue Bar",
       "machine_family": "inspection",
-      "setup_note": "Store accepted bar segregated by grade and heat. Verify heat identity when issuing material for the 100-piece order.",
+      "setup_note": "Store accepted bar by material identity and heat number. Verify traceability when issuing it to billet cutting.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -51,9 +51,9 @@
     },
     {
       "sequence": 3,
-      "name": "Saw Individual Billets",
+      "name": "Cut Billet",
       "machine_family": "bandsaw",
-      "setup_note": "Clamp the issued bar against the approved billet-length stop and cut one billet for each ring. The provisional billet size requires blank-control-plan approval before cutting.",
+      "setup_note": "Clamp the bar against the billet-length stop and cut one billet for each wheel. Maintain heat identification through the cutting lot.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -69,7 +69,7 @@
       "sequence": 4,
       "name": "Heat Billet",
       "machine_family": "billet_heater",
-      "setup_note": "Feed each billet through the induction billet heater and transfer it hot directly to upsetting. Process billets individually rather than batch-holding the entire order.",
+      "setup_note": "Load individual billets into the induction heater and transfer each heated billet directly to upsetting. Process the order as a controlled production stream rather than one furnace batch.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -85,7 +85,7 @@
       "sequence": 5,
       "name": "Upset Billet",
       "machine_family": "upset_press",
-      "setup_note": "Center the hot billet between the upsetting dies and produce the approved preform for one ring.",
+      "setup_note": "Center the hot billet between the upsetting tools and form the preform for one ring.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -93,15 +93,17 @@
         {
           "sequence": 1,
           "operation_type": "upset_forge",
-          "target_feature_ids": []
+          "target_feature_ids": [
+            "F09"
+          ]
         }
       ]
     },
     {
       "sequence": 6,
-      "name": "Form Cup Preform",
+      "name": "Form Cup",
       "machine_family": "forming_press",
-      "setup_note": "Locate the hot upset preform in the forming dies and form the cup required for piercing.",
+      "setup_note": "Locate the hot upset preform in the forming die and form the cup required for piercing.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -109,15 +111,17 @@
         {
           "sequence": 1,
           "operation_type": "forge_closed_die",
-          "target_feature_ids": []
+          "target_feature_ids": [
+            "F09"
+          ]
         }
       ]
     },
     {
       "sequence": 7,
-      "name": "Pierce Ring Preform",
+      "name": "Pierce Preform",
       "machine_family": "pierce_press",
-      "setup_note": "Support and center the hot formed cup in the piercing die. Remove the central slug as scrap, leaving one annular preform.",
+      "setup_note": "Center the formed cup in the piercing tooling and remove the central slug. Segregate the slug as scrap; it is not a second ring.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -125,15 +129,17 @@
         {
           "sequence": 1,
           "operation_type": "pierce",
-          "target_feature_ids": []
+          "target_feature_ids": [
+            "F09"
+          ]
         }
       ]
     },
     {
       "sequence": 8,
-      "name": "Hot Roll Ring Blank",
+      "name": "Hot Ring Roll",
       "machine_family": "ring_rolling_mill",
-      "setup_note": "Load the pierced hot preform over the rolling mandrel and roll one machining blank to the approved blank dimensions. Do not split the rolled ring into multiple parts or add a separate sizing operation.",
+      "setup_note": "Load the pierced hot preform over the mandrel and roll one complete ring blank with machining stock on its bore, outside and faces. Do not split the rolled blank into multiple wheels.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -151,7 +157,7 @@
       "sequence": 9,
       "name": "Inspect Rolled Blank",
       "machine_family": "inspection",
-      "setup_note": "Inspect the cooled rolled ring against the approved blank control plan for dimensions, form, surface defects and machining stock.",
+      "setup_note": "Inspect the cooled ring blank for rolling defects and sufficient machining stock around the complete circumference and both faces.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -167,7 +173,7 @@
       "sequence": 10,
       "name": "Release Blank to Machining",
       "machine_family": "inspection",
-      "setup_note": "Verify blank acceptance and heat traceability before internal despatch to machining. This transfer releases the ring just rolled in-house, not a purchased ring.",
+      "setup_note": "Verify blank acceptance and heat identification, then release the internally rolled ring to the machining route.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -181,25 +187,9 @@
     },
     {
       "sequence": 11,
-      "name": "Remove Rolling Scale",
-      "machine_family": "shot_blaster",
-      "setup_note": "Support the cooled blanks to avoid distortion and remove scale before precision workholding. Split the order into practical blast loads without damaging the thin rings.",
-      "datum_references": [],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "shot_blast",
-          "target_feature_ids": []
-        }
-      ]
-    },
-    {
-      "sequence": 12,
-      "name": "CNC Turn \u2014 Establish Q and Bore",
+      "name": "CNC Turn \u2014 Datum Face and Bore",
       "machine_family": "cnc_lathe",
-      "setup_note": "Hold the blank in shallow, full-circumference soft jaws with rear support and low clamping force. Establish face Q, finish the bore and exposed OD concentrically, and cut F08 at its confirmed circular boundary while leaving the rear grip band for reversal.",
+      "setup_note": "Grip the rolled outside in bored soft jaws with distributed axial support, leaving side B accessible. Establish datum Q first, then machine the central bore, provisionally bore-side inner step and face-edge chamfer without releasing the part.",
       "datum_references": [
         "Q"
       ],
@@ -215,34 +205,41 @@
         },
         {
           "sequence": 2,
-          "operation_type": "rough_turn_od",
-          "target_feature_ids": [
-            "F18"
-          ]
-        },
-        {
-          "sequence": 3,
           "operation_type": "rough_bore_id",
           "target_feature_ids": [
             "F01"
           ]
         },
         {
+          "sequence": 3,
+          "operation_type": "rough_bore_id",
+          "target_feature_ids": [
+            "F15"
+          ]
+        },
+        {
           "sequence": 4,
+          "operation_type": "face_turn",
+          "target_feature_ids": [
+            "F15"
+          ]
+        },
+        {
+          "sequence": 5,
+          "operation_type": "finish_bore_id",
+          "target_feature_ids": [
+            "F15"
+          ]
+        },
+        {
+          "sequence": 6,
           "operation_type": "finish_bore_id",
           "target_feature_ids": [
             "F01"
           ]
         },
         {
-          "sequence": 5,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F18"
-          ]
-        },
-        {
-          "sequence": 6,
+          "sequence": 7,
           "operation_type": "chamfer_turn",
           "target_feature_ids": [
             "F08"
@@ -251,10 +248,10 @@
       ]
     },
     {
-      "sequence": 13,
-      "name": "CNC Turn \u2014 Reverse and Finish Lands",
+      "sequence": 12,
+      "name": "CNC Turn \u2014 Reverse Face and Outside",
       "machine_family": "cnc_lathe",
-      "setup_note": "Locate on the finished F01 bore using a low-force expanding mandrel and seat Q against a broad axial support. Finish side A, the provisionally assigned annular lands and the remaining OD grip band without distorting the thin wheel.",
+      "setup_note": "Locate datum Q against a broad backing plate and grip the finished bore using a low-pressure expanding mandrel. Machine side A and the outside steps with distributed support to limit distortion of the thin wheel.",
       "datum_references": [
         "Q"
       ],
@@ -270,27 +267,55 @@
         },
         {
           "sequence": 2,
-          "operation_type": "face_turn",
+          "operation_type": "rough_turn_od",
           "target_feature_ids": [
-            "F15"
+            "F18"
           ]
         },
         {
           "sequence": 3,
-          "operation_type": "face_turn",
+          "operation_type": "rough_turn_od",
+          "target_feature_ids": [
+            "F16"
+          ]
+        },
+        {
+          "sequence": 4,
+          "operation_type": "rough_turn_od",
           "target_feature_ids": [
             "F17"
           ]
         },
         {
-          "sequence": 4,
+          "sequence": 5,
           "operation_type": "face_turn",
           "target_feature_ids": [
             "F16"
           ]
         },
         {
-          "sequence": 5,
+          "sequence": 6,
+          "operation_type": "finish_turn_od",
+          "target_feature_ids": [
+            "F16"
+          ]
+        },
+        {
+          "sequence": 7,
+          "operation_type": "face_turn",
+          "target_feature_ids": [
+            "F17"
+          ]
+        },
+        {
+          "sequence": 8,
+          "operation_type": "finish_turn_od",
+          "target_feature_ids": [
+            "F17"
+          ]
+        },
+        {
+          "sequence": 9,
           "operation_type": "finish_turn_od",
           "target_feature_ids": [
             "F18"
@@ -299,31 +324,10 @@
       ]
     },
     {
-      "sequence": 14,
-      "name": "Hob External Tooth Form",
-      "machine_family": "gear_hobber",
-      "setup_note": "Locate on F01 and seat against Q using a supported arbor, with angular registration taken from the customer-approved datum scheme. Hob only after the tooth profile and indexing pattern are resolved, generating F12 with the approved hob form if its assumed root location is confirmed.",
-      "datum_references": [
-        "Q"
-      ],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "hob_teeth",
-          "target_feature_ids": [
-            "F02",
-            "F12"
-          ]
-        }
-      ]
-    },
-    {
-      "sequence": 15,
+      "sequence": 13,
       "name": "VMC \u2014 Axial Holes and Index Slot",
       "machine_family": "vmc_3axis",
-      "setup_note": "Seat Q on a relieved support nest, locate concentrically from F01 and clock to the approved P-Q scheme. Support the thin flanges beneath the axial cuts and provide breakthrough clearance.",
+      "setup_note": "Seat datum Q on a relieved support fixture and provisionally center on the finished bore, with backing beneath drilling breakthrough. Establish angular orientation from the customer-confirmed datum scheme before machining the axial pattern.",
       "datum_references": [
         "Q"
       ],
@@ -364,10 +368,10 @@
       ]
     },
     {
-      "sequence": 16,
-      "name": "VMC \u2014 Cross-Axis Oval Slot",
+      "sequence": 14,
+      "name": "VMC \u2014 Transverse Oval Opening",
       "machine_family": "vmc_3axis",
-      "setup_note": "Reorient the wheel in an upright supported fixture so the tool approaches F06 across the part axis. Pick up F01, Q and the approved angular reference, with clearance through the complete local wall.",
+      "setup_note": "Reorient the wheel in a supported angle fixture so the stated transverse direction of F06 is accessible to the spindle. Transfer location from datum Q, the finished bore and the confirmed angular reference.",
       "datum_references": [
         "Q"
       ],
@@ -384,74 +388,10 @@
       ]
     },
     {
-      "sequence": 17,
-      "name": "Selective Deburr \u2014 Side A",
-      "machine_family": "rotary_deburring_machine",
-      "setup_note": "Support the wheel with side A exposed and selectively remove accessible face, hole, slot and tooth-end burrs. Keep unspecified edge breaks at 0.1 maximum and do not roll or round the designed tooth profile.",
-      "datum_references": [],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "deburr",
-          "target_feature_ids": []
-        }
-      ]
-    },
-    {
-      "sequence": 18,
-      "name": "Selective Deburr \u2014 Side B",
-      "machine_family": "rotary_deburring_machine",
-      "setup_note": "Reverse onto protected supports to expose side B and the remaining breakthrough edges. Remove residual burrs without altering F08, F12 or the tooth cutting profile.",
-      "datum_references": [],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "deburr",
-          "target_feature_ids": []
-        }
-      ]
-    },
-    {
-      "sequence": 19,
-      "name": "Wash and Dry",
-      "machine_family": "washing_machine",
-      "setup_note": "Wash supported parts to remove chips, abrasive residue and machining fluids, then dry thoroughly. Batch the order only within validated basket capacity and prevent nesting or tooth damage.",
-      "datum_references": [],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "clean_degrease",
-          "target_feature_ids": []
-        }
-      ]
-    },
-    {
-      "sequence": 20,
-      "name": "Laser Mark Serialized DMC",
-      "machine_family": "laser_marker",
-      "setup_note": "Locate the clean wheel in a protected nest with the approved marking area exposed. Apply the approved DMC template containing part number, supplier number, manufacturing date and unique serial number.",
-      "datum_references": [],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "mark_stamp",
-          "target_feature_ids": []
-        }
-      ]
-    },
-    {
-      "sequence": 21,
-      "name": "Final Dimensional and Tooth Inspection",
-      "machine_family": "inspection",
-      "setup_note": "Inspect the unclamped wheel against the approved datum scheme, dimensional requirements and surface specifications. Check tooth integrity on every piece, verify tooth form and indexing against the approved definition, and confirm DMC content and readability.",
+      "sequence": 15,
+      "name": "Hob External Tooth Form",
+      "machine_family": "gear_hobber",
+      "setup_note": "Locate on the finished bore and datum Q using a supported mandrel fixture, and clock to the confirmed tooth-to-feature relationship. Use a hob approved for the actual tooth profile, including its specified root fillet; release cutting only after the tooth definition and indexing discrepancy are resolved.",
       "datum_references": [
         "Q"
       ],
@@ -460,28 +400,63 @@
       "sub_operations": [
         {
           "sequence": 1,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        },
-        {
-          "sequence": 2,
-          "operation_type": "gear_check",
-          "target_feature_ids": []
+          "operation_type": "hob_teeth",
+          "target_feature_ids": [
+            "F02",
+            "F12"
+          ]
         }
       ]
     },
     {
-      "sequence": 22,
-      "name": "Preserve and Pack",
-      "machine_family": "oiling_packing",
-      "setup_note": "Apply temporary rust preventive to accepted parts without obscuring the DMC. Pack with separators that protect the thin wheel, tooth profiles and inspected faces.",
+      "sequence": 16,
+      "name": "Laser Mark DMC",
+      "machine_family": "laser_marker",
+      "setup_note": "Support the wheel on a nonfunctional surface and present the approved marking land to the laser. Mark the DMC containing part number, supplier number, manufacturing date and individual serial number.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
       "sub_operations": [
         {
           "sequence": 1,
-          "operation_type": "apply_rust_preventive",
+          "operation_type": "mark_stamp",
+          "target_feature_ids": [
+            "F09"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 17,
+      "name": "Controlled Deburr and Tooth Integrity Check",
+      "machine_family": "rotary_deburring_machine",
+      "setup_note": "Retain the wheel in a supported fixture and selectively remove burrs with edge breaks no greater than 0.1 mm, protecting the DMC and functional tooth profiles from rounding. With the machine stopped and the wheel retained, perform the drawing-required integrity check on every tooth of every wheel.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "deburr",
+          "target_feature_ids": [
+            "F01",
+            "F02",
+            "F03",
+            "F04",
+            "F05",
+            "F06",
+            "F07",
+            "F13",
+            "F14",
+            "F15",
+            "F16",
+            "F17",
+            "F18"
+          ]
+        },
+        {
+          "sequence": 2,
+          "operation_type": "manual_inspect",
           "target_feature_ids": []
         }
       ]
@@ -490,221 +465,168 @@
   "clarifications": [
     {
       "clarification_id": "C01",
-      "question": "What is the approved hot-ring-rolling blank control plan for ASD26056?",
+      "question": "Which physical feature establishes datum P in the P\u2013Q position callouts?",
       "blocks": [
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9
+        13,
+        14,
+        15
       ],
-      "suggested_default": "Provisionally use one \u00d880 \u00d7 25 mm billet per ring with 1 mm machining allowance on finished surfaces; validate blank volume and piercing/scale losses before release.",
+      "suggested_default": "Use F01 only as a provisional centering reference; do not release positional machining until datum P is identified.",
       "priority": "high"
     },
     {
       "clarification_id": "C02",
-      "question": "What is the approved complete indexing pattern for F02, given the stated 58 teeth and 6\u00b0 angular pitch?",
+      "question": "Can you supply the complete tooth-profile definition for F02 for hob design and inspection?",
       "blocks": [
-        14,
         15,
-        16,
-        21
+        17
       ],
+      "suggested_default": "Retain external hobbing as the planned process, but hold cutter selection and tooth cutting; do not infer an involute form or module.",
       "priority": "high"
     },
     {
       "clarification_id": "C03",
-      "question": "What is the approved manufacture-ready tooth profile for F02?",
+      "question": "Does F02 have 58 teeth on a 60-position, 6-degree index with two intentionally missing teeth?",
       "blocks": [
-        14,
-        21
+        15
       ],
+      "suggested_default": "Do not replace the stated 6-degree pitch with 360/58 or assume missing-tooth locations; hold indexing release.",
       "priority": "high"
     },
     {
       "clarification_id": "C04",
-      "question": "Which physical feature establishes datum P?",
+      "question": "Can you supply the dimensioned cross-section defining F15?",
       "blocks": [
-        14,
-        15,
-        16,
-        21
+        11
       ],
+      "suggested_default": "Treat F15 provisionally as a side-B annular bore shoulder with a cylindrical wall and an axial face.",
       "priority": "high"
     },
     {
       "clarification_id": "C05",
-      "question": "Please provide the basic-coordinate dimension table locating F03\u2013F07 in the P-Q datum scheme.",
+      "question": "Can you supply the dimensioned cross-section defining F16?",
       "blocks": [
-        15,
-        16,
-        21
+        12
       ],
+      "suggested_default": "Treat F16 provisionally as an axisymmetric outside shoulder accessible in the reverse turning setup.",
       "priority": "high"
     },
     {
       "clarification_id": "C06",
-      "question": "Is the required diameter of F05 12 \u00b10.2 mm?",
+      "question": "Can you supply the dimensioned cross-section defining F17?",
       "blocks": [
-        15
+        12,
+        13
+      ],
+      "suggested_default": "Treat F17 provisionally as an axisymmetric outside shoulder accessible in the reverse turning setup.",
+      "priority": "high"
+    },
+    {
+      "clarification_id": "C07",
+      "question": "Is the diameter of F05 also 12 \u00b10.2 mm?",
+      "blocks": [
+        13
       ],
       "suggested_default": "Use 12 \u00b10.2 mm, matching F04.",
       "priority": "medium"
     },
     {
-      "clarification_id": "C07",
-      "question": "What is the required end-to-end length of F07?",
-      "blocks": [
-        15
-      ],
-      "priority": "high"
-    },
-    {
       "clarification_id": "C08",
-      "question": "What is the required axial cut depth of F07?",
+      "question": "Is F06 a radial-through opening across the wheel wall rather than an axial-through opening across the faces?",
       "blocks": [
-        15
+        14
       ],
-      "suggested_default": "Treat F07 as through the complete local wheel section.",
+      "suggested_default": "Follow the supplied across-part-axis classification and retain the separate transverse-access setup.",
       "priority": "high"
     },
     {
       "clarification_id": "C09",
-      "question": "What is the local through-cut wall depth for F06?",
+      "question": "What is the required depth of index slot F07?",
       "blocks": [
-        16
+        13
       ],
-      "suggested_default": "Cut through the full local radial wall from the outer surface toward the bore; the stated 6.5 mm is the oval length, not the cutting depth.",
+      "suggested_default": "Retain slot milling, but hold its depth definition rather than assuming a through-slot.",
       "priority": "high"
     },
     {
       "clarification_id": "C10",
-      "question": "What is the dimensioned cross-section defining F15?",
+      "question": "Which edge of F13 carries the 1.5 mm \u00d7 45-degree chamfer F08?",
       "blocks": [
-        13,
-        16
+        11,
+        12
       ],
-      "suggested_default": "Provisionally interpret F15 as an annular side-A land produced by facing; do not infer an additional bore diameter.",
+      "suggested_default": "Treat it provisionally as the side-B bore edge, not a tooth-entry chamfer.",
       "priority": "high"
     },
     {
       "clarification_id": "C11",
-      "question": "What is the dimensioned cross-section defining F16?",
+      "question": "Can you supply the basic-coordinate drawing locating the holes and slots relative to the tooth pattern?",
       "blocks": [
         13,
-        16
+        14,
+        15
       ],
-      "suggested_default": "Provisionally interpret F16 as an annular side-A flange land produced by facing.",
+      "suggested_default": "Retain the proposed setup sequence, but do not infer feature locations from the envelope dimensions.",
       "priority": "high"
     },
     {
       "clarification_id": "C12",
-      "question": "What is the dimensioned cross-section defining F17?",
+      "question": "Where is the approved DMC marking location?",
       "blocks": [
-        13,
-        15,
         16
       ],
-      "suggested_default": "Provisionally interpret F17 as an annular side-A flange land produced by facing.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C13",
-      "question": "Which boundary of F13 carries the F08 1.5 \u00d7 45\u00b0 chamfer?",
-      "blocks": [
-        12
-      ],
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C14",
-      "question": "Where on the tooth form does the F12 R0.5 fillet apply?",
-      "blocks": [
-        14,
-        17,
-        18
-      ],
-      "suggested_default": "Treat F12 as a designed tooth-root fillet generated by the hob, not as permission to round tooth cutting edges.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C15",
-      "question": "Which datum axis controls the 0.1 mm concentricity requirement on F18?",
-      "blocks": [
-        13,
-        21
-      ],
-      "suggested_default": "Use the finished F01 bore axis.",
-      "priority": "medium"
-    },
-    {
-      "clarification_id": "C16",
-      "question": "Which surface region is approved for the serialized DMC?",
-      "blocks": [
-        20
-      ],
-      "suggested_default": "Use a nonfunctional region of F14 clear of contact areas, holes, slots and tooth profiles.",
+      "suggested_default": "Use an accessible plain body land clear of teeth, datum contact areas and machined openings, subject to customer approval.",
       "priority": "medium"
     }
   ],
   "assumptions": [
     {
       "assumption_id": "A01",
-      "text": "The dominant body is a concentric annular wheel despite the complex frame label; axial holes and the cross-axis slot make the process family hybrid."
+      "text": "The wheel is classified as hybrid with rotational base geometry because its annular turned body also requires off-axis drilling and slot milling, despite the supplied complex frame classification."
     },
     {
       "assumption_id": "A02",
-      "text": "\u00d880 \u00d7 25 mm is a provisional one-ring billet size allowing for the enclosing machining envelope and provisional piercing/scale losses. It is not derived directly from the stated 0.196 kg finished mass and requires approval under C01."
+      "text": "The 80 mm diameter \u00d7 25 mm billet is a provisional volume-based starting selection, not an approved ASD26056 blank-control dimension. It allows for a nominal rolled envelope of approximately 151 mm OD, 98 mm ID and 8.5 mm thickness plus hot-working losses; confirm billet yield and minimum rollable section before production."
     },
     {
       "assumption_id": "A03",
-      "text": "F15\u2013F17 are provisionally treated as distinct annular axial lands accessible from side A. No undisclosed cylindrical diameters are invented; approved sections may require separate diameter-specific turning or boring sub-operations."
+      "text": "All ten hot-ring-rolling steps are retained in their published order. One billet produces one ring; no purchased ring, cold rolling, welding, separate sizing or multi-wheel parting is used."
     },
     {
       "assumption_id": "A04",
-      "text": "F08 is provisionally a lathe-accessible circular face-boundary chamfer, not a tooth-entry chamfer. The conditional external entry-chamfer operation is therefore omitted pending confirmation of its location."
+      "text": "F15 is provisionally an internal annular shoulder on side B; F16 and F17 are provisionally outside annular shoulders accessible from side A. Each shoulder face and cylindrical wall has a separate sub-operation, and different diameters are not combined."
     },
     {
       "assumption_id": "A05",
-      "text": "F12 is provisionally a designed tooth-root fillet physically generated by the hobbing tool; it is not an edge-rounding operation."
+      "text": "F01 is provisionally suitable for low-pressure expanding-mandrel workholding. Datum P is not assigned to it without confirmation, and datum Q is established before subsequent datum-controlled machining."
     },
     {
       "assumption_id": "A06",
-      "text": "DIN class 9 is the external-route planning default until an approved tooth specification supersedes it; no involute module, pressure angle or missing-tooth pattern is inferred."
+      "text": "The external tooth form is provisionally hob-generatable with suitable tooling. The specified F12 root fillet is generated by that tooling, not by rounding the finished tooth profile; no module, pressure angle or missing-tooth arrangement is inferred."
     },
     {
       "assumption_id": "A07",
-      "text": "No hardening or normalizing treatment is specified, so the material remains medium machinability throughout this route; billet heating and hot forming are not treated as hardening."
+      "text": "The external sheet's entry-chamfer step is omitted because no tooth-entry chamfer is identified. F08 remains a separately turned face-edge chamfer pending confirmation of its exact location."
     },
     {
       "assumption_id": "A08",
-      "text": "The preloaded internal-gear sequence is inapplicable to peripheral external F02: internal shaping, internal tooth-entry chamfering and internal tooth grinding are omitted. Its common locating-surface turning is covered by operations 12\u201313."
+      "text": "The preloaded internal-gear sequence is inapplicable because F02 is peripheral external teeth. Its turning, shaping, tooth-chamfering and grinding steps are not overlaid on this route."
     },
     {
       "assumption_id": "A09",
-      "text": "F05 is provisionally drilled to 12 \u00b10.2 mm, matching the supplied assumed size and adjacent F04."
+      "text": "The preloaded demagnetizing step is omitted because the drawing states no residual-magnetism limit. No heat treatment, tooth grinding, magnetic-particle inspection, washing or preservation stage is added without an applicable sheet or drawing requirement."
     },
     {
       "assumption_id": "A10",
-      "text": "F06 is provisionally machined radially across the main axis in a separate upright VMC setup; its oval length is not used as its through-cut depth."
+      "text": "DIN class 9 is the external route's provisional shop quality reference, not a replacement for the drawing's tooth-profile and pitch requirements. Tooth manufacture and acceptance remain blocked by the incomplete tooth definition."
     },
     {
       "assumption_id": "A11",
-      "text": "F07 is provisionally treated as an axial through-slot, subject to confirmation of its length and depth."
+      "text": "Supplemental milling operations physically produce features unavailable from the retrieved turning and hobbing steps. Drawing-required DMC marking targets the wheel body, and controlled deburring targets the cut-feature edges; the required 100% tooth-integrity inspection is performed within the retained final deburring setup rather than adding an unsupported standalone inspection stage."
     },
     {
       "assumption_id": "A12",
-      "text": "The finished F01 bore axis is the provisional manufacturing reference for F18 concentricity, without assigning the undefined datum P to F01."
-    },
-    {
-      "assumption_id": "A13",
-      "text": "The explicitly dimensioned F08 chamfer and F12 fillet are design geometry; the general 0.1 maximum edge-break requirement applies to otherwise unspecified edges and does not authorize tooth-profile rounding."
-    },
-    {
-      "assumption_id": "A14",
-      "text": "Shot blasting is added between blank release and machining to remove hot-rolling scale before precision workholding."
+      "text": "The supplied medium machinability class is retained throughout because no hardening process is specified. The stated 0.196 kg finished weight is not used to size the billet because the incomplete stepped section prevents an independent finished-mass check."
     }
   ]
 }

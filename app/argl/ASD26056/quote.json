@@ -11,17 +11,17 @@
     "raw_bar_dia_mm": 80.0
   },
   "direct_cost": {
-    "machining_cost_inr": 350.25,
+    "machining_cost_inr": 378.29,
     "material_cost_inr": 51.82,
-    "direct_cost_subtotal_inr": 402.07
+    "direct_cost_subtotal_inr": 430.11
   },
   "overheads_and_surcharges": {
-    "tooling_inr": 17.17,
-    "inspection_inr": 82.11
+    "tooling_inr": 18.57,
+    "inspection_inr": 44.12
   },
   "pricing_summary": {
-    "subtotal_before_margin_inr": 402.07,
-    "final_ex_works_price_inr": 522.41
+    "subtotal_before_margin_inr": 430.11,
+    "final_ex_works_price_inr": 513.86
   },
   "machining_operations": [
     {
@@ -44,7 +44,7 @@
     },
     {
       "sequence": 3,
-      "operation_name": "Saw Individual Billets",
+      "operation_name": "Cut Billet",
       "machine_family": "bandsaw",
       "cycle_time_sec": 104.2,
       "hourly_rate_inr": 200.0,
@@ -71,7 +71,7 @@
     },
     {
       "sequence": 6,
-      "operation_name": "Form Cup Preform",
+      "operation_name": "Form Cup",
       "machine_family": "forming_press",
       "cycle_time_sec": 24.0,
       "hourly_rate_inr": 450.0,
@@ -80,7 +80,7 @@
     },
     {
       "sequence": 7,
-      "operation_name": "Pierce Ring Preform",
+      "operation_name": "Pierce Preform",
       "machine_family": "pierce_press",
       "cycle_time_sec": 24.0,
       "hourly_rate_inr": 400.0,
@@ -89,7 +89,7 @@
     },
     {
       "sequence": 8,
-      "operation_name": "Hot Roll Ring Blank",
+      "operation_name": "Hot Ring Roll",
       "machine_family": "ring_rolling_mill",
       "cycle_time_sec": 51.6,
       "hourly_rate_inr": 500.0,
@@ -116,42 +116,24 @@
     },
     {
       "sequence": 11,
-      "operation_name": "Remove Rolling Scale",
-      "machine_family": "shot_blaster",
-      "cycle_time_sec": 36.0,
-      "hourly_rate_inr": 200.0,
-      "cost_per_piece_raw": 2.3529411764705883,
-      "cost_per_piece_inr": 2.35
+      "operation_name": "CNC Turn \u2014 Datum Face and Bore",
+      "machine_family": "cnc_lathe",
+      "cycle_time_sec": 312.52,
+      "hourly_rate_inr": 350.0,
+      "cost_per_piece_raw": 35.74575163398693,
+      "cost_per_piece_inr": 35.75
     },
     {
       "sequence": 12,
-      "operation_name": "CNC Turn \u2014 Establish Q and Bore",
+      "operation_name": "CNC Turn \u2014 Reverse Face and Outside",
       "machine_family": "cnc_lathe",
-      "cycle_time_sec": 302.03,
+      "cycle_time_sec": 428.73,
       "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 34.54591503267974,
-      "cost_per_piece_inr": 34.55
+      "cost_per_piece_raw": 49.03774509803922,
+      "cost_per_piece_inr": 49.04
     },
     {
       "sequence": 13,
-      "operation_name": "CNC Turn \u2014 Reverse and Finish Lands",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 136.82,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 15.649346405228759,
-      "cost_per_piece_inr": 15.65
-    },
-    {
-      "sequence": 14,
-      "operation_name": "Hob External Tooth Form",
-      "machine_family": "gear_hobber",
-      "cycle_time_sec": 1279.8,
-      "hourly_rate_inr": 500.0,
-      "cost_per_piece_raw": 209.11764705882354,
-      "cost_per_piece_inr": 209.12
-    },
-    {
-      "sequence": 15,
       "operation_name": "VMC \u2014 Axial Holes and Index Slot",
       "machine_family": "vmc_3axis",
       "cycle_time_sec": 250.26,
@@ -160,8 +142,8 @@
       "cost_per_piece_inr": 36.8
     },
     {
-      "sequence": 16,
-      "operation_name": "VMC \u2014 Cross-Axis Oval Slot",
+      "sequence": 14,
+      "operation_name": "VMC \u2014 Transverse Oval Opening",
       "machine_family": "vmc_3axis",
       "cycle_time_sec": 173.3,
       "hourly_rate_inr": 450.0,
@@ -169,35 +151,17 @@
       "cost_per_piece_inr": 25.49
     },
     {
-      "sequence": 17,
-      "operation_name": "Selective Deburr \u2014 Side A",
-      "machine_family": "rotary_deburring_machine",
-      "cycle_time_sec": 84.0,
-      "hourly_rate_inr": 200.0,
-      "cost_per_piece_raw": 5.4901960784313735,
-      "cost_per_piece_inr": 5.49
+      "sequence": 15,
+      "operation_name": "Hob External Tooth Form",
+      "machine_family": "gear_hobber",
+      "cycle_time_sec": 1279.8,
+      "hourly_rate_inr": 500.0,
+      "cost_per_piece_raw": 209.11764705882354,
+      "cost_per_piece_inr": 209.12
     },
     {
-      "sequence": 18,
-      "operation_name": "Selective Deburr \u2014 Side B",
-      "machine_family": "rotary_deburring_machine",
-      "cycle_time_sec": 84.0,
-      "hourly_rate_inr": 200.0,
-      "cost_per_piece_raw": 5.4901960784313735,
-      "cost_per_piece_inr": 5.49
-    },
-    {
-      "sequence": 19,
-      "operation_name": "Wash and Dry",
-      "machine_family": "washing_machine",
-      "cycle_time_sec": 30.0,
-      "hourly_rate_inr": 180.0,
-      "cost_per_piece_raw": 1.7647058823529411,
-      "cost_per_piece_inr": 1.76
-    },
-    {
-      "sequence": 20,
-      "operation_name": "Laser Mark Serialized DMC",
+      "sequence": 16,
+      "operation_name": "Laser Mark DMC",
       "machine_family": "laser_marker",
       "cycle_time_sec": 48.0,
       "hourly_rate_inr": 250.0,
@@ -205,22 +169,13 @@
       "cost_per_piece_inr": 3.92
     },
     {
-      "sequence": 21,
-      "operation_name": "Final Dimensional and Tooth Inspection",
-      "machine_family": "inspection",
-      "cycle_time_sec": 465.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 37.99019607843138,
-      "cost_per_piece_inr": 37.99
-    },
-    {
-      "sequence": 22,
-      "operation_name": "Preserve and Pack",
-      "machine_family": "oiling_packing",
-      "cycle_time_sec": 48.0,
-      "hourly_rate_inr": 180.0,
-      "cost_per_piece_raw": 2.8235294117647065,
-      "cost_per_piece_inr": 2.82
+      "sequence": 17,
+      "operation_name": "Controlled Deburr and Tooth Integrity Check",
+      "machine_family": "rotary_deburring_machine",
+      "cycle_time_sec": 174.0,
+      "hourly_rate_inr": 200.0,
+      "cost_per_piece_raw": 11.372549019607844,
+      "cost_per_piece_inr": 11.37
     }
   ]
 }
