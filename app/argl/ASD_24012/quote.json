@@ -5,28 +5,29 @@
   "quantity": 100,
   "quote_status": "complete",
   "weights": {
-    "gross_weight_kg": 1.703,
+    "gross_weight_kg": 2.066,
     "net_weight_kg": 0.87,
-    "scrap_weight_kg": 0.833
+    "scrap_weight_kg": 1.196,
+    "raw_bar_dia_mm": 80.0
   },
   "direct_cost": {
-    "machining_cost_inr": 1324.63,
-    "material_cost_inr": 161.78,
+    "machining_cost_inr": 1005.34,
+    "material_cost_inr": 196.27,
     "heat_treatment_cost_inr": 69.6,
-    "direct_cost_subtotal_inr": 1556.01
+    "direct_cost_subtotal_inr": 1271.21
   },
   "overheads_and_surcharges": {
-    "tooling_inr": 66.23,
-    "inspection_inr": 107.84
+    "tooling_inr": 49.93,
+    "inspection_inr": 44.12
   },
   "pricing_summary": {
-    "subtotal_before_margin_inr": 1556.01,
-    "final_ex_works_price_inr": 1730.08
+    "subtotal_before_margin_inr": 1271.21,
+    "final_ex_works_price_inr": 1391.05
   },
   "machining_operations": [
     {
       "sequence": 1,
-      "operation_name": "Incoming Ring Inspection",
+      "operation_name": "Receive and Inspect Bar",
       "machine_family": "inspection",
       "cycle_time_sec": 225.0,
       "hourly_rate_inr": 250.0,
@@ -35,70 +36,115 @@
     },
     {
       "sequence": 2,
-      "operation_name": "Soft Rough Turning \u2013 First Side",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 249.62,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 28.551307189542488,
-      "cost_per_piece_inr": 28.55
+      "operation_name": "Store and Issue Bar",
+      "machine_family": "inspection",
+      "cycle_time_sec": 105.0,
+      "hourly_rate_inr": 250.0,
+      "cost_per_piece_raw": 8.57843137254902,
+      "cost_per_piece_inr": 8.58
     },
     {
       "sequence": 3,
-      "operation_name": "Soft Rough Turning \u2013 Second Side",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 597.95,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 68.39297385620915,
-      "cost_per_piece_inr": 68.39
+      "operation_name": "Cut Billet",
+      "machine_family": "bandsaw",
+      "cycle_time_sec": 104.2,
+      "hourly_rate_inr": 200.0,
+      "cost_per_piece_raw": 6.81045751633987,
+      "cost_per_piece_inr": 6.81
     },
     {
       "sequence": 4,
-      "operation_name": "Soft ID and Datum-Face Turning",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 273.06,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 31.232352941176472,
-      "cost_per_piece_inr": 31.23
+      "operation_name": "Heat Billet",
+      "machine_family": "billet_heater",
+      "cycle_time_sec": 31.72,
+      "hourly_rate_inr": 400.0,
+      "cost_per_piece_raw": 4.14640522875817,
+      "cost_per_piece_inr": 4.15
     },
     {
       "sequence": 5,
-      "operation_name": "Soft OD and Remaining Face Turning",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 606.23,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 69.34003267973857,
-      "cost_per_piece_inr": 69.34
+      "operation_name": "Upset Billet",
+      "machine_family": "upset_press",
+      "cycle_time_sec": 24.0,
+      "hourly_rate_inr": 450.0,
+      "cost_per_piece_raw": 3.5294117647058822,
+      "cost_per_piece_inr": 3.53
     },
     {
       "sequence": 6,
-      "operation_name": "Rough Peripheral and Cam Patterns",
-      "machine_family": "vmc_3axis",
-      "cycle_time_sec": 413.9,
+      "operation_name": "Form Cup",
+      "machine_family": "forming_press",
+      "cycle_time_sec": 24.0,
       "hourly_rate_inr": 450.0,
-      "cost_per_piece_raw": 60.86764705882353,
-      "cost_per_piece_inr": 60.87
+      "cost_per_piece_raw": 3.5294117647058822,
+      "cost_per_piece_inr": 3.53
     },
     {
       "sequence": 7,
-      "operation_name": "External Tooth-Form Hobbing",
-      "machine_family": "gear_hobber",
-      "cycle_time_sec": 1281.6,
-      "hourly_rate_inr": 500.0,
-      "cost_per_piece_raw": 209.41176470588235,
-      "cost_per_piece_inr": 209.41
+      "operation_name": "Pierce Cup",
+      "machine_family": "pierce_press",
+      "cycle_time_sec": 24.0,
+      "hourly_rate_inr": 400.0,
+      "cost_per_piece_raw": 3.1372549019607847,
+      "cost_per_piece_inr": 3.14
     },
     {
       "sequence": 8,
-      "operation_name": "Tooth Lead Chamfer \u2013 First Side",
-      "machine_family": "entry_chamfer_machine",
-      "cycle_time_sec": 144.0,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 16.47058823529412,
-      "cost_per_piece_inr": 16.47
+      "operation_name": "Hot Ring Roll",
+      "machine_family": "ring_rolling_mill",
+      "cycle_time_sec": 70.0,
+      "hourly_rate_inr": 500.0,
+      "cost_per_piece_raw": 11.437908496732028,
+      "cost_per_piece_inr": 11.44
     },
     {
       "sequence": 9,
-      "operation_name": "Tooth Lead Chamfer \u2013 Reverse Side",
+      "operation_name": "Inspect Rolled Blank",
+      "machine_family": "inspection",
+      "cycle_time_sec": 105.0,
+      "hourly_rate_inr": 250.0,
+      "cost_per_piece_raw": 8.57843137254902,
+      "cost_per_piece_inr": 8.58
+    },
+    {
+      "sequence": 10,
+      "operation_name": "Release Blank to Machining",
+      "machine_family": "inspection",
+      "cycle_time_sec": 105.0,
+      "hourly_rate_inr": 250.0,
+      "cost_per_piece_raw": 8.57843137254902,
+      "cost_per_piece_inr": 8.58
+    },
+    {
+      "sequence": 11,
+      "operation_name": "CNC Turn \u2014 Establish Datum A",
+      "machine_family": "cnc_lathe",
+      "cycle_time_sec": 888.72,
+      "hourly_rate_inr": 350.0,
+      "cost_per_piece_raw": 101.65098039215687,
+      "cost_per_piece_inr": 101.65
+    },
+    {
+      "sequence": 12,
+      "operation_name": "CNC Turn \u2014 Reverse Side",
+      "machine_family": "cnc_lathe",
+      "cycle_time_sec": 477.95,
+      "hourly_rate_inr": 350.0,
+      "cost_per_piece_raw": 54.66748366013072,
+      "cost_per_piece_inr": 54.67
+    },
+    {
+      "sequence": 13,
+      "operation_name": "Shape Internal Form \u2014 Establish B",
+      "machine_family": "gear_shaper",
+      "cycle_time_sec": 979.8,
+      "hourly_rate_inr": 500.0,
+      "cost_per_piece_raw": 160.0980392156863,
+      "cost_per_piece_inr": 160.1
+    },
+    {
+      "sequence": 14,
+      "operation_name": "Internal Lead Chamfer \u2014 First Side",
       "machine_family": "entry_chamfer_machine",
       "cycle_time_sec": 144.0,
       "hourly_rate_inr": 350.0,
@@ -106,26 +152,35 @@
       "cost_per_piece_inr": 16.47
     },
     {
-      "sequence": 10,
-      "operation_name": "Datum-Related Soft Profile Finishing",
+      "sequence": 15,
+      "operation_name": "Internal Lead Chamfer \u2014 Reverse Side",
+      "machine_family": "entry_chamfer_machine",
+      "cycle_time_sec": 144.0,
+      "hourly_rate_inr": 350.0,
+      "cost_per_piece_raw": 16.47058823529412,
+      "cost_per_piece_inr": 16.47
+    },
+    {
+      "sequence": 16,
+      "operation_name": "Hob External Teeth",
+      "machine_family": "gear_hobber",
+      "cycle_time_sec": 3079.8,
+      "hourly_rate_inr": 500.0,
+      "cost_per_piece_raw": 503.2352941176471,
+      "cost_per_piece_inr": 503.24
+    },
+    {
+      "sequence": 17,
+      "operation_name": "Mill Lug, Notches, and Cam Preforms",
       "machine_family": "vmc_3axis",
-      "cycle_time_sec": 654.2,
+      "cycle_time_sec": 774.5,
       "hourly_rate_inr": 450.0,
-      "cost_per_piece_raw": 96.20588235294119,
-      "cost_per_piece_inr": 96.21
+      "cost_per_piece_raw": 113.89705882352942,
+      "cost_per_piece_inr": 113.9
     },
     {
-      "sequence": 11,
-      "operation_name": "Pre-Hardening Rotary Deburr",
-      "machine_family": "rotary_deburring_machine",
-      "cycle_time_sec": 84.0,
-      "hourly_rate_inr": 200.0,
-      "cost_per_piece_raw": 5.4901960784313735,
-      "cost_per_piece_inr": 5.49
-    },
-    {
-      "sequence": 12,
-      "operation_name": "Outside Carbonitriding and Tempering",
+      "sequence": 19,
+      "operation_name": "Outside Temper",
       "machine_family": "outside_vendor",
       "cycle_time_sec": 0.0,
       "hourly_rate_inr": 0.0,
@@ -133,35 +188,8 @@
       "cost_per_piece_inr": null
     },
     {
-      "sequence": 13,
-      "operation_name": "Heat-Treatment Receiving Inspection",
-      "machine_family": "inspection",
-      "cycle_time_sec": 225.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 18.38235294117647,
-      "cost_per_piece_inr": 18.38
-    },
-    {
-      "sequence": 14,
-      "operation_name": "OD and ID Ovality Correction",
-      "machine_family": "ovality_correction",
-      "cycle_time_sec": 180.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 14.705882352941178,
-      "cost_per_piece_inr": 14.71
-    },
-    {
-      "sequence": 15,
-      "operation_name": "Hard Turning \u2013 Datum Face and Bores",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 251.36,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 28.750326797385625,
-      "cost_per_piece_inr": 28.75
-    },
-    {
-      "sequence": 16,
-      "operation_name": "Hardened Cam Profile Grinding",
+      "sequence": 20,
+      "operation_name": "Finish Grind Cam Profiles",
       "machine_family": "cylindrical_grinder",
       "cycle_time_sec": 215.8,
       "hourly_rate_inr": 350.0,
@@ -169,26 +197,8 @@
       "cost_per_piece_inr": 24.68
     },
     {
-      "sequence": 17,
-      "operation_name": "Hard Turning \u2013 Remaining Diameters and Face",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 517.73,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 59.217483660130725,
-      "cost_per_piece_inr": 59.22
-    },
-    {
-      "sequence": 18,
-      "operation_name": "External Tooth-Form Grinding",
-      "machine_family": "gear_grinder",
-      "cycle_time_sec": 1923.6,
-      "hourly_rate_inr": 900.0,
-      "cost_per_piece_raw": 565.7647058823529,
-      "cost_per_piece_inr": 565.76
-    },
-    {
-      "sequence": 19,
-      "operation_name": "Laser Traceability Marking",
+      "sequence": 21,
+      "operation_name": "Laser Date and Serial Mark",
       "machine_family": "laser_marker",
       "cycle_time_sec": 48.0,
       "hourly_rate_inr": 250.0,
@@ -196,67 +206,13 @@
       "cost_per_piece_inr": 3.92
     },
     {
-      "sequence": 20,
-      "operation_name": "Final Dimensional and Profile Inspection",
-      "machine_family": "inspection",
-      "cycle_time_sec": 465.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 37.99019607843138,
-      "cost_per_piece_inr": 37.99
-    },
-    {
-      "sequence": 21,
-      "operation_name": "Magnetic Particle Inspection and Demagnetizing",
-      "machine_family": "mpi_bench",
-      "cycle_time_sec": 252.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 20.58823529411765,
-      "cost_per_piece_inr": 20.59
-    },
-    {
       "sequence": 22,
-      "operation_name": "Safe-Launch Inspection",
-      "machine_family": "inspection",
-      "cycle_time_sec": 105.0,
+      "operation_name": "Demagnetize",
+      "machine_family": "mpi_bench",
+      "cycle_time_sec": 42.0,
       "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 8.57843137254902,
-      "cost_per_piece_inr": 8.58
-    },
-    {
-      "sequence": 23,
-      "operation_name": "Final Washing",
-      "machine_family": "washing_machine",
-      "cycle_time_sec": 30.0,
-      "hourly_rate_inr": 180.0,
-      "cost_per_piece_raw": 1.7647058823529411,
-      "cost_per_piece_inr": 1.76
-    },
-    {
-      "sequence": 24,
-      "operation_name": "Cleanliness Acceptance",
-      "machine_family": "inspection",
-      "cycle_time_sec": 105.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 8.57843137254902,
-      "cost_per_piece_inr": 8.58
-    },
-    {
-      "sequence": 25,
-      "operation_name": "Rust Prevention and Packing",
-      "machine_family": "oiling_packing",
-      "cycle_time_sec": 48.0,
-      "hourly_rate_inr": 180.0,
-      "cost_per_piece_raw": 2.8235294117647065,
-      "cost_per_piece_inr": 2.82
-    },
-    {
-      "sequence": 26,
-      "operation_name": "Dock Audit and Dispatch Release",
-      "machine_family": "inspection",
-      "cycle_time_sec": 195.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 15.93137254901961,
-      "cost_per_piece_inr": 15.93
+      "cost_per_piece_raw": 3.431372549019608,
+      "cost_per_piece_inr": 3.43
     }
   ]
 }

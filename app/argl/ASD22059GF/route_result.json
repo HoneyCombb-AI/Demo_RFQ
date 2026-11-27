@@ -5,22 +5,189 @@
   "part_family": "turned",
   "base_geometry": "rotational",
   "stock": {
-    "form": "ring_rolled_blank",
-    "diameter_mm": 225.1,
-    "bore_diameter_mm": 181.55,
-    "width_mm": 33.18,
-    "machining_allowance_mm": 2.0,
-    "shape": "ring"
+    "form": "hot_rolled_round_bar",
+    "diameter_mm": 80.0,
+    "length_mm": 110.0,
+    "machining_allowance_mm": 1.5,
+    "shape": "round_bar"
   },
   "operations": [
     {
       "sequence": 1,
+      "name": "Raw Material Receiving and Inspection",
+      "machine_family": "inspection",
+      "setup_note": "Receive hot-rolled mill bar and verify material certification, heat identity, diameter and supplied hardness against the purchase specification.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspect",
+          "target_feature_ids": []
+        },
+        {
+          "sequence": 2,
+          "operation_type": "hardness_test",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 2,
+      "name": "Raw Material Storage and Issue",
+      "machine_family": "inspection",
+      "setup_note": "Store the bar segregated by grade and heat; verify identification when issuing material for the 100-piece order.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspect",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 3,
+      "name": "Billet Cutting",
+      "machine_family": "bandsaw",
+      "setup_note": "Clamp the bar in the saw vise and cut one billet for each ring using the approved billet length; retain heat traceability.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "saw_cut",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 4,
+      "name": "Billet Heating",
+      "machine_family": "billet_heater",
+      "setup_note": "Load each billet into the induction heater and heat using the qualified hot-ring-rolling cycle before immediate transfer to upsetting.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "heat_billet",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 5,
+      "name": "Hot Upsetting",
+      "machine_family": "upset_press",
+      "setup_note": "Center the heated billet between the upsetting tools and produce the preform for the forming press.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "upset_forge",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 6,
+      "name": "Hot Cup Forming",
+      "machine_family": "forming_press",
+      "setup_note": "Locate the hot upset preform in the forming die and form the cup required for piercing.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "forge_closed_die",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 7,
+      "name": "Hot Piercing",
+      "machine_family": "pierce_press",
+      "setup_note": "Locate the formed cup in the piercing tool and remove the central slug to produce the ring-rolling preform; segregate the slug as scrap.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "pierce",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 8,
+      "name": "Hot Ring Rolling",
+      "machine_family": "ring_rolling_mill",
+      "setup_note": "Load the pierced preform onto the ring mill and roll one ring blank with machining allowance on the required surfaces.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "ring_roll",
+          "target_feature_ids": [
+            "F13"
+          ]
+        }
+      ]
+    },
+    {
+      "sequence": 9,
+      "name": "Rolled Blank Inspection",
+      "machine_family": "inspection",
+      "setup_note": "Support the cooled ring without distortion and inspect blank dimensions, condition and available machining allowance against the approved blank plan.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspect",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 10,
+      "name": "Blank Release to Machining",
+      "machine_family": "inspection",
+      "setup_note": "Verify accepted blank status and heat traceability before internal despatch to machining; this is the ring just rolled, not a purchased ring.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspect",
+          "target_feature_ids": []
+        }
+      ]
+    },
+    {
+      "sequence": 11,
       "name": "CNC Turn \u2014 BS Side and Locating Surfaces",
       "machine_family": "cnc_lathe",
-      "setup_note": "Grip the bought ring-rolled blank on a sacrificial nBS-end band using low-distortion jaws; incoming hardness is 300 HV10. Establish provisional datum A on F04 and datum B on F01, leaving grinding stock on these surfaces while machining the accessible BS-side profile.",
+      "setup_note": "Grip the nBS end of the qualified soft ring blank in bored soft jaws with axial support, establish provisional datum A on F04 and datum B on F01, and machine the accessible BS profile using the approved datum-C definition. Leave controlled grinding stock on F04 and F01; the two successive groove cuts address the two F05 instances separately.",
       "datum_references": [
         "A",
-        "B"
+        "B",
+        "C"
       ],
       "material_machinability": "medium",
       "in_house": true,
@@ -49,45 +216,41 @@
         },
         {
           "sequence": 4,
-          "operation_type": "rough_bore_id",
+          "operation_type": "rough_turn_od",
           "target_feature_ids": [
-            "F02"
+            "F09"
           ]
         },
         {
           "sequence": 5,
-          "operation_type": "finish_bore_id",
+          "operation_type": "finish_turn_od",
           "target_feature_ids": [
-            "F02"
+            "F09"
           ]
         },
         {
           "sequence": 6,
           "operation_type": "rough_turn_od",
           "target_feature_ids": [
-            "F09"
+            "F08"
           ]
         },
         {
           "sequence": 7,
           "operation_type": "finish_turn_od",
           "target_feature_ids": [
-            "F09"
+            "F08"
           ]
         },
         {
           "sequence": 8,
-          "operation_type": "rough_turn_od",
-          "target_feature_ids": [
-            "F08"
-          ]
+          "operation_type": "rough_bore_id",
+          "target_feature_ids": []
         },
         {
           "sequence": 9,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F08"
-          ]
+          "operation_type": "finish_bore_id",
+          "target_feature_ids": []
         },
         {
           "sequence": 10,
@@ -134,10 +297,10 @@
       ]
     },
     {
-      "sequence": 2,
+      "sequence": 12,
       "name": "CNC Turn \u2014 nBS Side",
       "machine_family": "cnc_lathe",
-      "setup_note": "Reverse into relieved, low-pressure soft jaws on the preground F01 land and seat against provisional datum A. Remove the sacrificial gripping band, face F03 with final grinding stock retained, and machine its accessible chamfer.",
+      "setup_note": "Reverse the ring into low-distortion soft jaws located on the machined OD and seat provisional datum A against an axial stop. Face F03 leaving controlled grinding stock and cut the nBS chamfer F14.",
       "datum_references": [
         "A",
         "B"
@@ -162,10 +325,10 @@
       ]
     },
     {
-      "sequence": 3,
+      "sequence": 13,
       "name": "Shape Internal Helical Gear",
       "machine_family": "gear_shaper",
-      "setup_note": "Locate the turned tooth-tip bore and seat the preground datum-A face in a low-distortion fixture. Use an internal shaping cutter and a qualified left-hand 14-degree helical guide, with the cutting allowance compensated for the qualified nitriding process.",
+      "setup_note": "Locate on provisional datum A and center from datum B in a low-distortion fixture with cutter overtravel clearance. Shape the internal left-hand helical teeth using the approved gear table and matching helical guide; angular phasing to the external profile is unrestricted.",
       "datum_references": [
         "A",
         "B"
@@ -183,10 +346,10 @@
       ]
     },
     {
-      "sequence": 4,
+      "sequence": 14,
       "name": "Pre-Nitriding Gear and Edge Deburr",
       "machine_family": "rotary_deburring_machine",
-      "setup_note": "Support the soft-machined ring without distorting the datum surfaces. Deburr the tooth ends to the specified BS/nBS requirements without rolling material onto the flanks, then remove remaining machining burrs.",
+      "setup_note": "Support the soft ring without distorting the rim and deburr the tooth ends circumferentially and all machined edges. Meet the BS I edge requirement and remove positive material from the nBS II flanks without altering the tooth profile.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -194,25 +357,19 @@
         {
           "sequence": 1,
           "operation_type": "deburr",
-          "target_feature_ids": [
-            "F02"
-          ]
-        },
-        {
-          "sequence": 2,
-          "operation_type": "deburr",
           "target_feature_ids": []
         }
       ]
     },
     {
-      "sequence": 5,
+      "sequence": 15,
       "name": "Pre-Nitriding Dimensional and Gear Inspection",
       "machine_family": "inspection",
-      "setup_note": "Locate on the provisional A/B references and verify the turned profile, remaining grinding stock, tooth geometry, and burr condition. Release for nitriding only after confirming that the shaped gear and qualified nitriding compensation can meet the final DIN 3961 class 5 and waviness requirements.",
+      "setup_note": "Locate from the provisional datum system and verify the turned profile, grinding allowances, gear geometry and pre-treatment condition. Confirm acceptable core-material condition before release to nitriding and retain the required batch records.",
       "datum_references": [
         "A",
-        "B"
+        "B",
+        "C"
       ],
       "material_machinability": "medium",
       "in_house": true,
@@ -230,10 +387,10 @@
       ]
     },
     {
-      "sequence": 6,
+      "sequence": 16,
       "name": "Pre-Nitriding Wash",
       "machine_family": "washing_machine",
-      "setup_note": "Rack the soft-machined rings with access to the internal teeth and grooves. Remove cutting fluids and residues before nitriding.",
+      "setup_note": "Rack the inspected soft rings to expose the teeth and grooves, then wash and dry to the nitriding vendor's preparation standard. Process the order in validated washer loads.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
@@ -246,10 +403,10 @@
       ]
     },
     {
-      "sequence": 7,
+      "sequence": 17,
       "name": "Outside Controlled Nitriding",
       "machine_family": "outside_vendor",
-      "setup_note": "Rack the rings to expose the internal teeth and root region for the specified nitriding treatment, including hardness, NHD, compound-layer, porosity, and ISO 6336-5 MQ requirements. Split the 100-piece order into qualified furnace loads unless the vendor validates a single load, maintaining load and coupon traceability.",
+      "setup_note": "Rack the clean rings with distortion control and nitride to the specified surface hardness, NHD, compound-layer and porosity requirements using the approved surface-treatment scope. Rings enter in the qualified soft/core condition and leave surface-hardened; split the 100-piece order into validated vendor furnace loads while maintaining traceability.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": false,
@@ -263,10 +420,10 @@
       ]
     },
     {
-      "sequence": 8,
+      "sequence": 18,
       "name": "Outside Metallurgical Acceptance",
       "machine_family": "outside_vendor",
-      "setup_note": "Evaluate traceable, customer-approved representative specimens from each qualified nitriding load at the metallographic and microhardness station. Verify surface and core hardness, NHD 400, compound-layer thickness, and porous-layer fraction before releasing the load.",
+      "setup_note": "Use representative specimens traceable to each nitriding load for surface and core hardness verification and metallographic acceptance of NHD, compound-layer thickness and porosity. Apply the approved sampling plan and ISO 6336-5 quality MQ requirements.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": false,
@@ -285,10 +442,10 @@
       ]
     },
     {
-      "sequence": 9,
+      "sequence": 19,
       "name": "Finish Grind Datum A and OD Datum B",
       "machine_family": "cylindrical_grinder",
-      "setup_note": "Locate the nitrided ring on a qualified, non-marring internal gear mandrel with an axial stop on the preground nBS face. Grind protected F04 and F01 in one clamping to establish final A/B references while preserving the specified edge forms and nitrided teeth.",
+      "setup_note": "Locate the nitrided ring on the nBS face and hold the non-datum rim in a low-distortion fixture that leaves F04 and F01 accessible. Grind datum face A and OD datum B in the same clamping while respecting the approved retained-case requirements.",
       "datum_references": [
         "A",
         "B"
@@ -313,10 +470,10 @@
       ]
     },
     {
-      "sequence": 10,
+      "sequence": 20,
       "name": "Finish Grind nBS Face",
       "machine_family": "cylindrical_grinder",
-      "setup_note": "Reverse onto finished datum A and locate from finished datum B using protected, low-distortion workholding. Grind F03 to the specified body length and parallelism without contacting the nitrided gear flanks.",
+      "setup_note": "Reverse the hardened ring, seat finished datum A on a clean axial locator and center from finished datum B with low clamping force. Grind F03 to the specified axial size and parallelism without contacting the tooth flanks.",
       "datum_references": [
         "A",
         "B"
@@ -334,10 +491,10 @@
       ]
     },
     {
-      "sequence": 11,
+      "sequence": 21,
       "name": "Post-Grinding Edge Deburr",
       "machine_family": "rotary_deburring_machine",
-      "setup_note": "Support the finished ring on protected contact surfaces and remove only burrs raised at the ground, non-nitrided edges. Do not brush or recut the nitrided tooth flanks or alter the specified chamfers.",
+      "setup_note": "Support the hardened ring on protected surfaces and remove only burrs raised by face and OD grinding. Preserve the specified chamfers and nitrided tooth flanks.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -350,10 +507,10 @@
       ]
     },
     {
-      "sequence": 12,
+      "sequence": 22,
       "name": "Laser DMC Marking",
       "machine_family": "laser_marker",
-      "setup_note": "Fixture the ring with F12 accessible on its designated planar surface. Laser the DMC to ES 000292 entirely within that surface, clear of radii and chamfers, and link it to the manufacturing and furnace-load records.",
+      "setup_note": "Locate the hardened ring in a protected nest with the F12 planar marking zone exposed. Laser the DMC to ES 000292 entirely within the plane surface, clear of radii and chamfers.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -368,13 +525,14 @@
       ]
     },
     {
-      "sequence": 13,
+      "sequence": 23,
       "name": "Final Dimensional and Gear Acceptance",
       "machine_family": "inspection",
-      "setup_note": "Locate on final A/B references and verify dimensions, form, runout, face relationships, edge condition, and marking against the clarified drawing. Perform the specified five-tooth profile/flank-line program and waviness checks, retaining the required batch and serial-number documentation.",
+      "setup_note": "Inspect the hardened ring using the released datum definitions, including OD size and form, face geometry, grooves, edge condition and DMC. Verify DIN class 5 gear acceptance, the specified five-tooth and additional tooth-1 measurements, waviness requirements and measurement-level documentation.",
       "datum_references": [
         "A",
-        "B"
+        "B",
+        "C"
       ],
       "material_machinability": "hardened",
       "in_house": true,
@@ -392,10 +550,10 @@
       ]
     },
     {
-      "sequence": 14,
+      "sequence": 24,
       "name": "Demagnetize",
       "machine_family": "mpi_bench",
-      "setup_note": "Pass the finished ring through the demagnetizing station after grinding and inspection. Verify residual magnetism does not exceed 4 A/cm to S 243010; magnetic-particle inspection is not added because it is not specified.",
+      "setup_note": "Pass the accepted hardened ring through the demagnetizing cycle and verify residual magnetism does not exceed 4 A/cm to S 243010. Do not perform magnetic-particle inspection unless separately authorized.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -408,10 +566,10 @@
       ]
     },
     {
-      "sequence": 15,
+      "sequence": 25,
       "name": "Final Precision Wash and Dry",
       "machine_family": "washing_machine",
-      "setup_note": "Rack accepted rings without damaging the finished surfaces and wash all teeth, grooves, and faces after final machining and metrology. Dry fully and transfer under controlled clean handling for cleanliness release and VCI packing.",
+      "setup_note": "Rack the demagnetized rings to drain the teeth and grooves, then precision wash and dry using a process qualified for SKK 3A. Split the order into validated washer loads and maintain clean handling through packing.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -424,10 +582,10 @@
       ]
     },
     {
-      "sequence": 16,
+      "sequence": 26,
       "name": "Dry Corrosion Protection and VCI Pack",
       "machine_family": "oiling_packing",
-      "setup_note": "Handle released, dry rings with clean protective handling and package in VCI film to S 132299. Maintain a dry part surface and preserve serial, batch, and inspection-document traceability.",
+      "setup_note": "Handle only clean, dry rings and apply the approved dry-surface corrosion-protection system to S 132299 without leaving a wet oil film. Pack in VCI film and preserve identification and acceptance-document traceability.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
@@ -443,184 +601,165 @@
   "clarifications": [
     {
       "clarification_id": "C01",
-      "question": "Which physical surfaces establish datums A, B, and C, given that the extracted datum map assigns all three to F01?",
+      "question": "May gear_data_table be treated as the controlling definition of F02 instead of the conflicting feature-level tooth diameters?",
       "blocks": [
-        1,
-        2,
-        3,
-        9,
-        10,
-        13
+        11,
+        13,
+        15,
+        23
       ],
-      "suggested_default": "Use F04 as datum A and the F01 cylindrical axis as datum B; leave datum C unresolved rather than inventing a tertiary locator.",
+      "suggested_default": "Use the component specification provisionally: tip diameter 185.55 +0.20 mm and root diameter 194.20 +0.30 mm; treat diameter 194.1 in the nitriding note as a hardness-test location, not the tooth-tip diameter.",
       "priority": "high"
     },
     {
       "clarification_id": "C02",
-      "question": "Is the controlling F02 tooth-tip diameter 185.55 +0.20 mm from the gear table or 194.1 mm from the feature record?",
+      "question": "Which physical feature establishes datum C?",
       "blocks": [
-        1,
-        3,
-        5,
-        7,
-        13
+        11,
+        15,
+        23
       ],
-      "suggested_default": "Use the gear-table value of 185.55 +0.20 mm for bore preparation and stock selection; treat diameter 194.1 as a hardness-evaluation location pending confirmation.",
+      "suggested_default": "No physical datum-C feature can be identified reliably; retain C-dependent requirements as unresolved.",
       "priority": "high"
     },
     {
       "clarification_id": "C03",
-      "question": "Which F02 root-diameter tolerance governs: 194.20 +0.30 mm from the gear table or 194.2 \u00b10.5 mm from the feature record?",
+      "question": "What finite runout tolerance is intended by the 0 mm runout callout on F01?",
       "blocks": [
-        3,
-        5,
-        7,
-        13
+        19,
+        23
       ],
-      "suggested_default": "Use 194.20 +0.30 mm from the gear table.",
       "priority": "high"
     },
     {
       "clarification_id": "C04",
-      "question": "Are the two F05 features full circumferential OD grooves or interrupted transverse features?",
+      "question": "What is the specified root diameter of groove feature F05?",
       "blocks": [
-        1
+        11,
+        15,
+        23
       ],
-      "suggested_default": "Treat them as two circumferential grooves produced by radial OD grooving.",
       "priority": "high"
     },
     {
       "clarification_id": "C05",
-      "question": "What is the required radial depth or bottom diameter of F05?",
+      "question": "What leg length or equivalent size defines the 35-degree chamfer F07?",
       "blocks": [
-        1
+        11,
+        15,
+        23
       ],
       "priority": "high"
     },
     {
       "clarification_id": "C06",
-      "question": "What are the axial locations of the two F05 grooves relative to datum A?",
+      "question": "Where is annular face F11 located axially relative to datum A?",
       "blocks": [
-        1
+        11,
+        15,
+        23
       ],
+      "suggested_default": "Treat F11 as a BS-accessible annular shoulder, with its final axial location pending the released section drawing.",
       "priority": "high"
     },
     {
       "clarification_id": "C07",
-      "question": "What is the required leg length or axial extent of the F07 35-degree chamfer?",
+      "question": "What billet cut length is approved by the blank control plan for ASD22059GR?",
       "blocks": [
-        1
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
       ],
+      "suggested_default": "Provisionally use an 80 mm diameter by 110 mm long billet, subject to blank-volume, piercing-loss and rolling-yield validation.",
       "priority": "high"
     },
     {
       "clarification_id": "C08",
-      "question": "Which surfaces are required to be nitrided?",
+      "question": "What post-rolling core-conditioning heat-treatment cycle, if any, is required before machining?",
       "blocks": [
-        7,
-        9,
-        10
+        11,
+        17
       ],
-      "suggested_default": "Nitride F02, including its root region, and mask non-gear surfaces so final OD and face grinding cannot remove a required case.",
+      "suggested_default": "Add no uncalled heat-treatment cycle; release only a qualified rolled blank whose core condition will meet the specified 300\u2013400 HV10 after nitriding.",
       "priority": "high"
     },
     {
       "clarification_id": "C09",
-      "question": "What is the intended numerical tolerance for the F01 runout callout extracted as 0 mm?",
+      "question": "Which surfaces must retain the specified nitrided case after final grinding?",
       "blocks": [
-        9,
-        13
+        11,
+        12,
+        17,
+        19,
+        20
       ],
-      "suggested_default": "Treat 0 mm as an extraction error requiring drawing confirmation, not as an achievable acceptance limit.",
+      "suggested_default": "Preserve the full specified nitrided condition on the tooth surfaces and named hardness-test locations; obtain approval for grinding stock on F01, F03 and F04.",
       "priority": "high"
     },
     {
       "clarification_id": "C10",
-      "question": "Is a ground internal tooth finish explicitly required for F02?",
+      "question": "What cleanliness verification sampling plan applies to this 100-piece order?",
       "blocks": [
-        3,
-        7,
-        13
+        25,
+        26
       ],
-      "suggested_default": "No tooth grinding; qualify shaping and nitriding to meet DIN 3961 class 5 and the specified waviness requirements without removing the nitrided flank layer.",
-      "priority": "high"
+      "suggested_default": "Use the approved SKK 3A washer qualification and production cleanliness-control records; do not add a standalone cleanliness laboratory operation.",
+      "priority": "medium"
     },
     {
       "clarification_id": "C11",
-      "question": "Is the F01 diameter-221.1 feature a continuous annular land or a set of discrete projecting tabs?",
+      "question": "What are the axial locations of the two F05 groove instances relative to datum A?",
       "blocks": [
-        1,
-        9
+        11,
+        15,
+        23
       ],
-      "suggested_default": "Treat F01 as the continuous cylindrical land described in the routing view; discrete tabs would require reclassification and an additional milling setup.",
       "priority": "high"
-    },
-    {
-      "clarification_id": "C12",
-      "question": "Which axial plane locates F11 relative to datum A?",
-      "blocks": [
-        1
-      ],
-      "suggested_default": "Treat F11 as accessible from the BS-side setup, with its axial station taken from the confirmed drawing section before programming.",
-      "priority": "medium"
     }
   ],
   "assumptions": [
     {
       "assumption_id": "A01",
-      "text": "Select a bought ring-rolled blank in the specified 300 HV10 incoming condition. This nitriding-grade ring is not identified as a bought annealed case-hardening ring, so the carbonitriding route does not apply."
+      "text": "The 80 mm diameter by 110 mm billet is a provisional envelope-based selection allowing for machining, piercing and hot-working losses, not a released blank-control-plan value. Neither the stated 1.69 kg mass nor the partial computed 8.67719 kg mass is treated as a reliable billet-sizing basis."
     },
     {
       "assumption_id": "A02",
-      "text": "Provisional stock dimensions provide 2 mm radial allowance on OD and bore and 2 mm on each axial envelope face. The bore calculation uses the gear-table tooth-tip diameter; the stated and partial computed masses are inconsistent and are not used for stock sizing."
+      "text": "Datum A is interpreted as BS face F04 and datum B as the cylindrical OD F01, consistent with the named features and grinding sequence. The routing-view assignment of planar datums A and C to turned_od feature F01 is not treated as a complete datum definition."
     },
     {
       "assumption_id": "A03",
-      "text": "The ring-blank forming sequence is inapplicable because the ring is bought already rolled. Cold rolling, ring coiling, welding, normalizing, blasting, and cold sizing are therefore excluded; the external-gear and induction sequences are also inapplicable."
+      "text": "F11, both F05 groove instances and chamfers F06, F07 and F15 are provisionally accessible from the BS turning setup; F14 belongs to the nBS setup. F06's negative leg value is interpreted provisionally as 0.65 mm of material removal, pending drawing confirmation."
     },
     {
       "assumption_id": "A04",
-      "text": "Provisionally establish A on F04 and B on F01. Datum C and its dependent acceptance requirements remain unresolved until C01 is answered."
+      "text": "The gear-preparation bore has no separate feature ID, so its rough- and finish-boring sub-operations intentionally have empty target lists. F02 is physically generated by shaping; ring rolling targets the overall body F13 rather than claiming to finish its machined surfaces."
     },
     {
       "assumption_id": "A05",
-      "text": "Assume the BS-side stepped profile, F11, and both F05 grooves are accessible in the first turning setup while an expendable nBS-end band remains for gripping. Confirm the section geometry before fixture design and programming."
+      "text": "The R1 edge F10 is produced incidentally during F01 shoulder turning and needs no separate form operation. The 1.5 mm stock allowance concerns the rolled blank; it is not the post-nitriding grinding allowance."
     },
     {
       "assumption_id": "A06",
-      "text": "The F02 boring steps create the internal tooth-tip cylinder and shaper locating bore, not an invented separate bore feature. The internal-gear sequence's bore-and-face preparation and shaping steps are retained."
+      "text": "The rolled blank is assumed to have a qualified machinable core condition before turning. No normalizing or quench-and-temper operation is invented solely from the final core-hardness requirement; any required conditioning cycle must be added after clarification."
     },
     {
       "assumption_id": "A07",
-      "text": "Omit the internal-gear sequence's dedicated tooth-chamfer step because no dimensioned tooth-entry lead is identified on F02. The specified tooth-end deburring remains mandatory; F06, F07, F14, and F15 are treated as separately identified turned edges."
+      "text": "The gear shaper is assumed to have suitable tooling and helical guidance for the specified internal left-hand gear. DIN class 5 and waviness capability must be demonstrated through shaping and controlled nitriding; tooth-flank grinding is deliberately excluded by the authoritative route."
     },
     {
       "assumption_id": "A08",
-      "text": "Omit the internal-gear sequence's conditional tooth-grinding step because DIN class 5 alone is not an explicit ground-tooth requirement. Proceed only after qualifying helical shaping, nitriding growth, and final waviness capability; an inability to qualify requires route revision."
+      "text": "All ten hot-ring-rolling steps and all sixteen internal-nitrided-ring steps are retained in order. Blank despatch is an internal release to machining; no purchased ring, cold rolling, flash-butt welding, separate sizing, induction hardening or carbonitriding is substituted."
     },
     {
       "assumption_id": "A09",
-      "text": "Final grinding of F01, F03, and F04 is provisional pending C08. Do not grind a surface the customer requires to keep a nitrided case."
+      "text": "Current customer standards, the EG edge definition and the measurement-level sampling plan must be available before production release. Cleanliness is handled through qualified final washing and the approved verification plan, without adding a standalone cleanliness laboratory step."
     },
     {
       "assumption_id": "A10",
-      "text": "Retain controlled finish-grinding stock on F01, F03, and F04 during soft turning. Grind F01 and F04 together after nitriding, then reverse to grind F03; preserve the pre-machined fillet and chamfers."
-    },
-    {
-      "assumption_id": "A11",
-      "text": "Produce the F10 radius of 1 mm incidentally with the adjacent turning tool. Interpret the negative F06 chamfer leg as material removal of magnitude 0.65 mm, subject to confirmation against the source drawing."
-    },
-    {
-      "assumption_id": "A12",
-      "text": "Nitriding and metallurgical acceptance require qualified outside vendors because those processes are not in-house. Furnace loading and representative specimens require a customer-approved plan."
-    },
-    {
-      "assumption_id": "A13",
-      "text": "Do not numerically convert the supplied core or surface Vickers hardness values to HRC. All operations after nitriding are classified as hardened."
-    },
-    {
-      "assumption_id": "A14",
-      "text": "Final preservation uses dry VCI protection rather than an assumed oil film."
+      "text": "Hardness values remain in their specified HV scales; no unsupported HRC conversion is assigned. All operations following nitriding are classified as hardened because of the nitrided surface, despite the softer core."
     }
   ]
 }

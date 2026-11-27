@@ -5,45 +5,136 @@
   "quantity": 100,
   "quote_status": "complete",
   "weights": {
-    "gross_weight_kg": 3.623,
+    "gross_weight_kg": 3.352,
     "net_weight_kg": 1.69,
-    "scrap_weight_kg": 1.933
+    "scrap_weight_kg": 1.662,
+    "raw_bar_dia_mm": 80.0
   },
   "direct_cost": {
-    "machining_cost_inr": 393.97,
-    "material_cost_inr": 398.53,
+    "machining_cost_inr": 385.87,
+    "material_cost_inr": 368.72,
     "heat_treatment_cost_inr": 135.2,
-    "direct_cost_subtotal_inr": 927.7
+    "direct_cost_subtotal_inr": 889.79
   },
   "overheads_and_surcharges": {
-    "tooling_inr": 19.7,
-    "inspection_inr": 75.98
+    "tooling_inr": 18.95,
+    "inspection_inr": 120.1
   },
   "pricing_summary": {
-    "subtotal_before_margin_inr": 927.7,
-    "final_ex_works_price_inr": 1063.38
+    "subtotal_before_margin_inr": 889.79,
+    "final_ex_works_price_inr": 1097.93
   },
   "machining_operations": [
     {
       "sequence": 1,
-      "operation_name": "CNC Turn \u2014 BS Side and Locating Surfaces",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 610.28,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 69.80326797385621,
-      "cost_per_piece_inr": 69.8
+      "operation_name": "Raw Material Receiving and Inspection",
+      "machine_family": "inspection",
+      "cycle_time_sec": 225.0,
+      "hourly_rate_inr": 250.0,
+      "cost_per_piece_raw": 18.38235294117647,
+      "cost_per_piece_inr": 18.38
     },
     {
       "sequence": 2,
-      "operation_name": "CNC Turn \u2014 nBS Side",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 74.14,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 8.480065359477123,
-      "cost_per_piece_inr": 8.48
+      "operation_name": "Raw Material Storage and Issue",
+      "machine_family": "inspection",
+      "cycle_time_sec": 105.0,
+      "hourly_rate_inr": 250.0,
+      "cost_per_piece_raw": 8.57843137254902,
+      "cost_per_piece_inr": 8.58
     },
     {
       "sequence": 3,
+      "operation_name": "Billet Cutting",
+      "machine_family": "bandsaw",
+      "cycle_time_sec": 104.2,
+      "hourly_rate_inr": 200.0,
+      "cost_per_piece_raw": 6.81045751633987,
+      "cost_per_piece_inr": 6.81
+    },
+    {
+      "sequence": 4,
+      "operation_name": "Billet Heating",
+      "machine_family": "billet_heater",
+      "cycle_time_sec": 44.0,
+      "hourly_rate_inr": 400.0,
+      "cost_per_piece_raw": 5.7516339869281055,
+      "cost_per_piece_inr": 5.75
+    },
+    {
+      "sequence": 5,
+      "operation_name": "Hot Upsetting",
+      "machine_family": "upset_press",
+      "cycle_time_sec": 24.0,
+      "hourly_rate_inr": 450.0,
+      "cost_per_piece_raw": 3.5294117647058822,
+      "cost_per_piece_inr": 3.53
+    },
+    {
+      "sequence": 6,
+      "operation_name": "Hot Cup Forming",
+      "machine_family": "forming_press",
+      "cycle_time_sec": 24.0,
+      "hourly_rate_inr": 450.0,
+      "cost_per_piece_raw": 3.5294117647058822,
+      "cost_per_piece_inr": 3.53
+    },
+    {
+      "sequence": 7,
+      "operation_name": "Hot Piercing",
+      "machine_family": "pierce_press",
+      "cycle_time_sec": 24.0,
+      "hourly_rate_inr": 400.0,
+      "cost_per_piece_raw": 3.1372549019607847,
+      "cost_per_piece_inr": 3.14
+    },
+    {
+      "sequence": 8,
+      "operation_name": "Hot Ring Rolling",
+      "machine_family": "ring_rolling_mill",
+      "cycle_time_sec": 80.44,
+      "hourly_rate_inr": 500.0,
+      "cost_per_piece_raw": 13.143790849673204,
+      "cost_per_piece_inr": 13.14
+    },
+    {
+      "sequence": 9,
+      "operation_name": "Rolled Blank Inspection",
+      "machine_family": "inspection",
+      "cycle_time_sec": 105.0,
+      "hourly_rate_inr": 250.0,
+      "cost_per_piece_raw": 8.57843137254902,
+      "cost_per_piece_inr": 8.58
+    },
+    {
+      "sequence": 10,
+      "operation_name": "Blank Release to Machining",
+      "machine_family": "inspection",
+      "cycle_time_sec": 105.0,
+      "hourly_rate_inr": 250.0,
+      "cost_per_piece_raw": 8.57843137254902,
+      "cost_per_piece_inr": 8.58
+    },
+    {
+      "sequence": 11,
+      "operation_name": "CNC Turn \u2014 BS Side and Locating Surfaces",
+      "machine_family": "cnc_lathe",
+      "cycle_time_sec": 513.25,
+      "hourly_rate_inr": 350.0,
+      "cost_per_piece_raw": 58.705065359477125,
+      "cost_per_piece_inr": 58.71
+    },
+    {
+      "sequence": 12,
+      "operation_name": "CNC Turn \u2014 nBS Side",
+      "machine_family": "cnc_lathe",
+      "cycle_time_sec": 75.1,
+      "hourly_rate_inr": 350.0,
+      "cost_per_piece_raw": 8.58986928104575,
+      "cost_per_piece_inr": 8.59
+    },
+    {
+      "sequence": 13,
       "operation_name": "Shape Internal Helical Gear",
       "machine_family": "gear_shaper",
       "cycle_time_sec": 815.08,
@@ -52,16 +143,16 @@
       "cost_per_piece_inr": 133.18
     },
     {
-      "sequence": 4,
+      "sequence": 14,
       "operation_name": "Pre-Nitriding Gear and Edge Deburr",
       "machine_family": "rotary_deburring_machine",
-      "cycle_time_sec": 144.0,
+      "cycle_time_sec": 84.0,
       "hourly_rate_inr": 200.0,
-      "cost_per_piece_raw": 9.411764705882353,
-      "cost_per_piece_inr": 9.41
+      "cost_per_piece_raw": 5.4901960784313735,
+      "cost_per_piece_inr": 5.49
     },
     {
-      "sequence": 5,
+      "sequence": 15,
       "operation_name": "Pre-Nitriding Dimensional and Gear Inspection",
       "machine_family": "inspection",
       "cycle_time_sec": 465.0,
@@ -70,7 +161,7 @@
       "cost_per_piece_inr": 37.99
     },
     {
-      "sequence": 6,
+      "sequence": 16,
       "operation_name": "Pre-Nitriding Wash",
       "machine_family": "washing_machine",
       "cycle_time_sec": 30.0,
@@ -79,7 +170,7 @@
       "cost_per_piece_inr": 1.76
     },
     {
-      "sequence": 7,
+      "sequence": 17,
       "operation_name": "Outside Controlled Nitriding",
       "machine_family": "outside_vendor",
       "cycle_time_sec": 0.0,
@@ -88,7 +179,7 @@
       "cost_per_piece_inr": null
     },
     {
-      "sequence": 8,
+      "sequence": 18,
       "operation_name": "Outside Metallurgical Acceptance",
       "machine_family": "outside_vendor",
       "cycle_time_sec": 0.0,
@@ -97,7 +188,7 @@
       "cost_per_piece_inr": null
     },
     {
-      "sequence": 9,
+      "sequence": 19,
       "operation_name": "Finish Grind Datum A and OD Datum B",
       "machine_family": "cylindrical_grinder",
       "cycle_time_sec": 700.84,
@@ -106,7 +197,7 @@
       "cost_per_piece_inr": 80.16
     },
     {
-      "sequence": 10,
+      "sequence": 20,
       "operation_name": "Finish Grind nBS Face",
       "machine_family": "cylindrical_grinder",
       "cycle_time_sec": 644.77,
@@ -115,7 +206,7 @@
       "cost_per_piece_inr": 73.75
     },
     {
-      "sequence": 11,
+      "sequence": 21,
       "operation_name": "Post-Grinding Edge Deburr",
       "machine_family": "rotary_deburring_machine",
       "cycle_time_sec": 84.0,
@@ -124,7 +215,7 @@
       "cost_per_piece_inr": 5.49
     },
     {
-      "sequence": 12,
+      "sequence": 22,
       "operation_name": "Laser DMC Marking",
       "machine_family": "laser_marker",
       "cycle_time_sec": 48.0,
@@ -133,7 +224,7 @@
       "cost_per_piece_inr": 3.92
     },
     {
-      "sequence": 13,
+      "sequence": 23,
       "operation_name": "Final Dimensional and Gear Acceptance",
       "machine_family": "inspection",
       "cycle_time_sec": 465.0,
@@ -142,7 +233,7 @@
       "cost_per_piece_inr": 37.99
     },
     {
-      "sequence": 14,
+      "sequence": 24,
       "operation_name": "Demagnetize",
       "machine_family": "mpi_bench",
       "cycle_time_sec": 42.0,
@@ -151,7 +242,7 @@
       "cost_per_piece_inr": 3.43
     },
     {
-      "sequence": 15,
+      "sequence": 25,
       "operation_name": "Final Precision Wash and Dry",
       "machine_family": "washing_machine",
       "cycle_time_sec": 30.0,
@@ -160,7 +251,7 @@
       "cost_per_piece_inr": 1.76
     },
     {
-      "sequence": 16,
+      "sequence": 26,
       "operation_name": "Dry Corrosion Protection and VCI Pack",
       "machine_family": "oiling_packing",
       "cycle_time_sec": 48.0,
