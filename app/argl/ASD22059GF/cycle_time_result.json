@@ -2,13 +2,13 @@
   "analysis_id": "ASD22059GR_merge_20261023T132911Z",
   "organization_id": "argl",
   "quantity": 100,
-  "t_cycle_per_part_sec": 4885.68,
-  "t_cycle_total_batch_sec": 488568.0,
+  "t_cycle_per_part_sec": 4867.23,
+  "t_cycle_total_batch_sec": 486723.0,
   "t_setup_total_batch_sec": 17280.0,
   "operations": [
     {
       "sequence": 1,
-      "name": "Raw Material Receiving and Inspection",
+      "name": "Receive and Inspect Bar",
       "machine_family": "inspection",
       "in_house": true,
       "setup_time_sec": 180.0,
@@ -65,7 +65,7 @@
     },
     {
       "sequence": 2,
-      "name": "Raw Material Storage and Issue",
+      "name": "Store and Issue Bar",
       "machine_family": "inspection",
       "in_house": true,
       "setup_time_sec": 180.0,
@@ -100,7 +100,7 @@
     },
     {
       "sequence": 3,
-      "name": "Billet Cutting",
+      "name": "Cut Billets",
       "machine_family": "bandsaw",
       "in_house": true,
       "setup_time_sec": 480.0,
@@ -145,7 +145,7 @@
     },
     {
       "sequence": 4,
-      "name": "Billet Heating",
+      "name": "Heat Billet",
       "machine_family": "billet_heater",
       "in_house": true,
       "setup_time_sec": 900.0,
@@ -210,7 +210,7 @@
     },
     {
       "sequence": 5,
-      "name": "Hot Upsetting",
+      "name": "Upset Billet",
       "machine_family": "upset_press",
       "in_house": true,
       "setup_time_sec": 1200.0,
@@ -225,7 +225,7 @@
           "operation_type": "upset_forge",
           "kind": "forge",
           "method": "formula",
-          "feature_id": null,
+          "feature_id": "F13",
           "inputs": {
             "kind": "forge",
             "billet_weight_kg": 3.35,
@@ -269,7 +269,7 @@
     },
     {
       "sequence": 6,
-      "name": "Hot Cup Forming",
+      "name": "Form Cup Preform",
       "machine_family": "forming_press",
       "in_house": true,
       "setup_time_sec": 1200.0,
@@ -284,7 +284,7 @@
           "operation_type": "forge_closed_die",
           "kind": "forge",
           "method": "formula",
-          "feature_id": null,
+          "feature_id": "F13",
           "inputs": {
             "kind": "forge",
             "billet_weight_kg": 3.35,
@@ -328,7 +328,7 @@
     },
     {
       "sequence": 7,
-      "name": "Hot Piercing",
+      "name": "Pierce Preform",
       "machine_family": "pierce_press",
       "in_house": true,
       "setup_time_sec": 900.0,
@@ -343,7 +343,7 @@
           "operation_type": "pierce",
           "kind": "forge",
           "method": "formula",
-          "feature_id": null,
+          "feature_id": "F13",
           "inputs": {
             "kind": "forge",
             "billet_weight_kg": 3.35,
@@ -387,7 +387,7 @@
     },
     {
       "sequence": 8,
-      "name": "Hot Ring Rolling",
+      "name": "Hot Ring Roll",
       "machine_family": "ring_rolling_mill",
       "in_house": true,
       "setup_time_sec": 1500.0,
@@ -437,7 +437,7 @@
     },
     {
       "sequence": 9,
-      "name": "Rolled Blank Inspection",
+      "name": "Inspect Rolled Blank",
       "machine_family": "inspection",
       "in_house": true,
       "setup_time_sec": 180.0,
@@ -472,7 +472,7 @@
     },
     {
       "sequence": 10,
-      "name": "Blank Release to Machining",
+      "name": "Release Blank to Machining",
       "machine_family": "inspection",
       "in_house": true,
       "setup_time_sec": 180.0,
@@ -507,14 +507,14 @@
     },
     {
       "sequence": 11,
-      "name": "CNC Turn \u2014 BS Side and Locating Surfaces",
+      "name": "CNC Turn \u2014 BS and Locating Surfaces",
       "machine_family": "cnc_lathe",
       "in_house": true,
       "setup_time_sec": 1200.0,
       "t_setup_per_piece_sec": 12.0,
       "t_handling_sec": 30.0,
-      "t_machining_sec": 483.25,
-      "t_op_total_sec": 525.25,
+      "t_machining_sec": 464.8,
+      "t_op_total_sec": 506.8,
       "sub_op_results": [
         {
           "operation_seq": 11,
@@ -846,52 +846,6 @@
         {
           "operation_seq": 11,
           "sub_op_seq": 8,
-          "operation_type": "rough_bore_id",
-          "kind": "axial_turn",
-          "method": "fallback",
-          "feature_id": null,
-          "inputs": {},
-          "sources": {},
-          "t_cut_sec": 60.0,
-          "t_tool_sec": 5.45,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 65.45,
-          "trace": {
-            "fallback_min": 1.0
-          },
-          "warnings": [],
-          "missing": [
-            "rough_bore_id has no target feature"
-          ],
-          "cutting_limits": [],
-          "note": null
-        },
-        {
-          "operation_seq": 11,
-          "sub_op_seq": 9,
-          "operation_type": "finish_bore_id",
-          "kind": "axial_turn",
-          "method": "fallback",
-          "feature_id": null,
-          "inputs": {},
-          "sources": {},
-          "t_cut_sec": 60.0,
-          "t_tool_sec": 0.45,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 60.45,
-          "trace": {
-            "fallback_min": 1.0
-          },
-          "warnings": [],
-          "missing": [
-            "finish_bore_id has no target feature"
-          ],
-          "cutting_limits": [],
-          "note": null
-        },
-        {
-          "operation_seq": 11,
-          "sub_op_seq": 10,
           "operation_type": "face_turn",
           "kind": "radial_turn",
           "method": "formula",
@@ -940,6 +894,54 @@
         },
         {
           "operation_seq": 11,
+          "sub_op_seq": 9,
+          "operation_type": "rough_bore_id",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F02",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
+          "t_tool_sec": 5.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 65.45,
+          "trace": {
+            "fallback_min": 1.0
+          },
+          "warnings": [],
+          "missing": [
+            "F02.length",
+            "F02.diameter"
+          ],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 11,
+          "sub_op_seq": 10,
+          "operation_type": "finish_bore_id",
+          "kind": "axial_turn",
+          "method": "fallback",
+          "feature_id": "F02",
+          "inputs": {},
+          "sources": {},
+          "t_cut_sec": 60.0,
+          "t_tool_sec": 0.45,
+          "t_rapid_sec": 0.0,
+          "t_sub_total_sec": 60.45,
+          "trace": {
+            "fallback_min": 1.0
+          },
+          "warnings": [],
+          "missing": [
+            "F02.length",
+            "F02.diameter"
+          ],
+          "cutting_limits": [],
+          "note": null
+        },
+        {
+          "operation_seq": 11,
           "sub_op_seq": 11,
           "operation_type": "groove_od",
           "kind": "radial_turn",
@@ -977,42 +979,6 @@
         {
           "operation_seq": 11,
           "sub_op_seq": 12,
-          "operation_type": "groove_od",
-          "kind": "radial_turn",
-          "method": "fallback",
-          "feature_id": "F05",
-          "inputs": {},
-          "sources": {
-            "start_diameter_mm": {
-              "ref": "F01.diameter",
-              "kind": "drawing"
-            },
-            "groove_width_mm": {
-              "ref": "F05.width",
-              "kind": "drawing"
-            },
-            "groove_count": {
-              "ref": "F05.instance_count",
-              "kind": "drawing"
-            }
-          },
-          "t_cut_sec": 18.0,
-          "t_tool_sec": 0.45,
-          "t_rapid_sec": 0.0,
-          "t_sub_total_sec": 18.45,
-          "trace": {
-            "fallback_min": 0.3
-          },
-          "warnings": [],
-          "missing": [
-            "F05 groove seat diameter (diameter or depth)"
-          ],
-          "cutting_limits": [],
-          "note": null
-        },
-        {
-          "operation_seq": 11,
-          "sub_op_seq": 13,
           "operation_type": "chamfer_turn",
           "kind": "axial_turn",
           "method": "static",
@@ -1034,7 +1000,7 @@
         },
         {
           "operation_seq": 11,
-          "sub_op_seq": 14,
+          "sub_op_seq": 13,
           "operation_type": "chamfer_turn",
           "kind": "axial_turn",
           "method": "static",
@@ -1056,7 +1022,7 @@
         },
         {
           "operation_seq": 11,
-          "sub_op_seq": 15,
+          "sub_op_seq": 14,
           "operation_type": "chamfer_turn",
           "kind": "axial_turn",
           "method": "static",
@@ -1448,7 +1414,7 @@
     },
     {
       "sequence": 19,
-      "name": "Finish Grind Datum A and OD Datum B",
+      "name": "Grind Datum A and OD Datum B",
       "machine_family": "cylindrical_grinder",
       "in_house": true,
       "setup_time_sec": 600.0,
@@ -1553,7 +1519,7 @@
     },
     {
       "sequence": 20,
-      "name": "Finish Grind nBS Face",
+      "name": "Grind nBS Face",
       "machine_family": "cylindrical_grinder",
       "in_house": true,
       "setup_time_sec": 600.0,
