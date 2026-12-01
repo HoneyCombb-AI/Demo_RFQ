@@ -1,838 +1,799 @@
 {
   "analysis_id": "RG-063-062_ASD26020_merge_20261118T165655Z",
   "source_feature_graph_id": "RG-063-062_ASD26020_merge_20261118T165655Z",
-  "quantity": 100,
+  "quantity": 10,
   "part_family": "turned",
   "base_geometry": "rotational",
   "stock": {
-    "form": "bought_annealed_ring",
-    "diameter_mm": 233.7,
-    "bore_diameter_mm": 191.6,
-    "width_mm": 55.9,
+    "form": "hot_rolled_round_bar",
+    "diameter_mm": 80.0,
+    "length_mm": 80.0,
     "machining_allowance_mm": 2.0,
-    "shape": "ring"
+    "shape": "round_bar"
   },
   "operations": [
     {
       "sequence": 1,
-      "name": "Blank Receiving and Inspection",
+      "name": "Receive and Inspect Bar",
       "machine_family": "inspection",
-      "setup_note": "Receive the 100 bought annealed rings and verify identification, material certification, incoming dimensions and condition against the approved blank drawing. Verify the specified 152\u2013201 HB range; the referenced 55.9 mm blank width requires confirmation before machining.",
+      "setup_note": "PFD 10. Receive the hot-rolled 20MnCrS5 round bar against its material certificate and heat number. Check weight, heat number, grade, quantity, chemical composition and mechanical test results before releasing the bar to storage.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        },
-        {
-          "sequence": 2,
-          "operation_type": "hardness_test",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] },
+        { "sequence": 2, "operation_type": "hardness_test", "target_feature_ids": [] }
       ]
     },
     {
       "sequence": 2,
-      "name": "Rough Turning-1 \u2014 156.1",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Grip the incoming OD in bored soft jaws with the datum-A end accessible and the opposite end against an axial stop. Rough-face F15 to establish a preliminary A reference, then rough the central bore while retaining soft-finishing stock.",
-      "datum_references": [
-        "A"
-      ],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F15"
-          ]
-        },
-        {
-          "sequence": 2,
-          "operation_type": "rough_bore_id",
-          "target_feature_ids": [
-            "F22",
-            "F24"
-          ]
-        }
-      ]
-    },
-    {
-      "sequence": 3,
-      "name": "Rough Turning-2 \u2014 156.2",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Reverse onto a full-contact expanding fixture in the roughed bore, seating preliminary datum A against the axial locator. Rough the external preform, left land and accessible shoulders, leaving stock for the subsequent soft-turning setups.",
-      "datum_references": [
-        "A"
-      ],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "rough_turn_od",
-          "target_feature_ids": [
-            "F01"
-          ]
-        },
-        {
-          "sequence": 2,
-          "operation_type": "rough_turn_od",
-          "target_feature_ids": [
-            "F13"
-          ]
-        },
-        {
-          "sequence": 3,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F05"
-          ]
-        },
-        {
-          "sequence": 4,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F08",
-            "F06"
-          ]
-        },
-        {
-          "sequence": 5,
-          "operation_type": "turn_taper",
-          "target_feature_ids": [
-            "F10"
-          ]
-        },
-        {
-          "sequence": 6,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F16"
-          ]
-        }
-      ]
-    },
-    {
-      "sequence": 4,
-      "name": "ID and Face Turning \u2014 170.1 / 170.2",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Grip the roughed left cylindrical land in full-contact soft jaws, leaving the datum-A end accessible. Refresh A before soft-finishing the central bore and right-end face zones, retaining the specified hard-turning stock.",
-      "datum_references": [
-        "A",
-        "M1"
-      ],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F15"
-          ]
-        },
-        {
-          "sequence": 2,
-          "operation_type": "finish_bore_id",
-          "target_feature_ids": [
-            "F22",
-            "F24"
-          ]
-        },
-        {
-          "sequence": 3,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F14"
-          ]
-        },
-        {
-          "sequence": 4,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F17",
-            "F18",
-            "F19"
-          ]
-        },
-        {
-          "sequence": 5,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F09"
-          ]
-        }
-      ]
-    },
-    {
-      "sequence": 5,
-      "name": "OD Turning and Facing \u2014 170.4",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Locate on the soft central bore with datum A seated against the mandrel stop, using the bore axis provisionally as B. Soft-finish the external gear preform, left land, taper, shoulders and larger bore land; prepare the shown chamfers without cutting the final tooth-tip diameter.",
-      "datum_references": [
-        "A",
-        "B"
-      ],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F01"
-          ]
-        },
-        {
-          "sequence": 2,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F13",
-            "F11",
-            "F12"
-          ]
-        },
-        {
-          "sequence": 3,
-          "operation_type": "turn_taper",
-          "target_feature_ids": [
-            "F10"
-          ]
-        },
-        {
-          "sequence": 4,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F05"
-          ]
-        },
-        {
-          "sequence": 5,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F08",
-            "F06"
-          ]
-        },
-        {
-          "sequence": 6,
-          "operation_type": "rough_bore_id",
-          "target_feature_ids": [
-            "F23"
-          ]
-        },
-        {
-          "sequence": 7,
-          "operation_type": "finish_bore_id",
-          "target_feature_ids": [
-            "F23"
-          ]
-        },
-        {
-          "sequence": 8,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F07"
-          ]
-        },
-        {
-          "sequence": 9,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F16"
-          ]
-        },
-        {
-          "sequence": 10,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F25"
-          ]
-        }
-      ]
-    },
-    {
-      "sequence": 6,
-      "name": "Gear Hobbing \u2014 Class 10",
-      "machine_family": "gear_hobber",
-      "setup_note": "Mount the soft ring on the dedicated bore-locating fixture with datum A against its axial seat. Hob the 151-tooth right-hand helical gear to ISO 1328 class 10 using the released gear specification, leaving flank-grinding stock.",
-      "datum_references": [
-        "A",
-        "B"
-      ],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "hob_teeth",
-          "target_feature_ids": [
-            "F01"
-          ]
-        }
-      ]
-    },
-    {
-      "sequence": 7,
-      "name": "Rotary Deburr",
-      "machine_family": "rotary_deburring_machine",
-      "setup_note": "Support the soft hobbed ring in the rotary deburring fixture and remove tooth burrs while preserving the specified edge geometry. Complete all general burr removal here before carbonitriding; no post-heat-treatment deburring operation is scheduled.",
+      "name": "Store and Issue Bar",
+      "machine_family": "inspection",
+      "setup_note": "PFD 20. Store accepted bar segregated by supplier and colour code, and issue it first-in-first-out by heat. Verify heat traceability when issuing material for the 10-piece order.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "deburr",
-          "target_feature_ids": [
-            "F01"
-          ]
-        }
+        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 3,
+      "name": "Cut Individual Billets",
+      "machine_family": "bandsaw",
+      "setup_note": "PFD 30. Clamp the bar against the billet-length stop and cut one billet for each ring. Check billet weight, length, L/D ratio and cutting burrs. The Ø80 x 80 billet size is an estimate and needs approval against the RG-063-062BL blank control plan before cutting the order.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "saw_cut", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 4,
+      "name": "Heat Billet",
+      "machine_family": "billet_heater",
+      "setup_note": "PFD 40. Load each billet into the induction billet heater using the approved material-specific forging program and check the billet temperature. Transfer the hot billet directly to upsetting.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "heat_billet", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 5,
+      "name": "Upset Billet",
+      "machine_family": "upset_press",
+      "setup_note": "PFD 50. Center the hot billet between the upsetting dies and upset it to the approved preform. Check upset OD and look for upset cracks. One billet per ring.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "upset_forge", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 6,
+      "name": "Form Cup Preform",
+      "machine_family": "forming_press",
+      "setup_note": "PFD 60. Locate the hot upset preform in the forming dies and form the cup for piercing. Check forming height and ID. Use the approved ring-blank tooling, not finished-part dimensions.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "forge_closed_die", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 7,
+      "name": "Pierce Preform",
+      "machine_family": "pierce_press",
+      "setup_note": "PFD 70. Locate the formed cup concentrically in the piercing die and pierce the center. Check piercing ID, burrs, total height and pierce slug weight. Segregate the piercing slug as scrap.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "pierce", "target_feature_ids": [] }
       ]
     },
     {
       "sequence": 8,
-      "name": "Outside Carbonitriding",
+      "name": "Hot Ring Roll",
+      "machine_family": "ring_rolling_mill",
+      "setup_note": "PFD 80. Load the pierced preform over the rolling mandrel and roll one ring blank with 2 mm per side machining stock on the OD, bore and faces. Check rolling OD, ID, thickness and visual condition. Do not divide a rolled ring into multiple rings.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "ring_roll", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 9,
+      "name": "Inspect Rolled Blank",
+      "machine_family": "inspection",
+      "setup_note": "PFD 90. Support the cooled ring without distortion and inspect OD, ID, thickness and visual defects before dispatch. Maintain billet-to-ring heat traceability.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 10,
+      "name": "Release Blank to Machining",
+      "machine_family": "inspection",
+      "setup_note": "PFD 100. Verify the accepted blank identification and release the rolled ring to the machining traveler. The road transport in the PFD is a plant-to-plant move that carries no cycle time here; it belongs in logistics.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 11,
+      "name": "Blank Receiving and Inspection",
+      "machine_family": "inspection",
+      "setup_note": "Op 10. Receive the rolled ring at machining and check material grade, isothermally annealed ferrite-pearlite microstructure, hardness (152-201 HB), OD, ID, thickness, corner radius and visual defects such as cracks, burrs and surface defects.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] },
+        { "sequence": 2, "operation_type": "hardness_test", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 12,
+      "name": "Transport 10.1 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the inspected blanks on a trolley with identification tag to rough turning.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 13,
+      "name": "Rough Turn 1 — Bore and Datum Face",
+      "machine_family": "cnc_lathe",
+      "setup_note": "Op 156.1. Grip the rolled ring on its OD in soft jaws. Rough the bore with a TNMG160408 insert at 300-350 rpm and 0.25-0.35 mm/rev, leaving finishing stock, then face the datum-A side and cut the left internal entry chamfer. Check ID, ID ovality, width, flatness and visual finish.",
+      "datum_references": ["A"],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "face_turn", "target_feature_ids": ["F15"] },
+        { "sequence": 2, "operation_type": "rough_bore_id", "target_feature_ids": ["F22", "F24"] },
+        { "sequence": 3, "operation_type": "rough_bore_id", "target_feature_ids": ["F23"] },
+        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F08"] },
+        { "sequence": 5, "operation_type": "chamfer_turn", "target_feature_ids": ["F16"] }
+      ]
+    },
+    {
+      "sequence": 14,
+      "name": "Transport 156.1.1 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the roughed rings on a trolley with identification tag to the second rough-turning setup.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 15,
+      "name": "Rough Turn 2 — OD, Steps and Second Face",
+      "machine_family": "cnc_lathe",
+      "setup_note": "Op 156.2. Reverse onto the roughed bore and rough the tooth-blank OD, the Ø216.2 land and the tapered segment, leaving finishing stock. Face the shoulder and right-hand faces. Check OD concentricity and ovality, step diameters and widths, total width, parallelism and flatness.",
+      "datum_references": ["A", "B"],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "rough_turn_od", "target_feature_ids": ["F01"] },
+        { "sequence": 2, "operation_type": "rough_turn_od", "target_feature_ids": ["F13"] },
+        { "sequence": 3, "operation_type": "rough_turn_od", "target_feature_ids": ["F10"] },
+        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F05"] },
+        { "sequence": 5, "operation_type": "face_turn", "target_feature_ids": ["F17", "F18", "F19"] },
+        { "sequence": 6, "operation_type": "face_turn", "target_feature_ids": ["F14"] }
+      ]
+    },
+    {
+      "sequence": 16,
+      "name": "Transport 156.2.1 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the roughed rings on a trolley with identification tag to turning 1.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 17,
+      "name": "Turn 1 — Soft Finish Bore",
+      "machine_family": "cnc_lathe",
+      "setup_note": "Op 170.2. Semi-finish both bore diameters and the internal shoulder chamfer, leaving the post-carbonitriding hard-turning stock. Do not hone. Check ID, ID ovality and ID concentricity.",
+      "datum_references": ["A", "B"],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "semi_finish_bore_id", "target_feature_ids": ["F22", "F24"] },
+        { "sequence": 2, "operation_type": "semi_finish_bore_id", "target_feature_ids": ["F23"] },
+        { "sequence": 3, "operation_type": "chamfer_turn", "target_feature_ids": ["F07"] }
+      ]
+    },
+    {
+      "sequence": 18,
+      "name": "Transport 170.2.1 — Gantry",
+      "machine_family": "gantry",
+      "setup_note": "Move the rings through the gantry to turning 2.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 19,
+      "name": "Turn 2 — Soft Finish OD",
+      "machine_family": "cnc_lathe",
+      "setup_note": "Op 170.4. Mount on the finished bore and finish the soft OD, land and taper ahead of hobbing, with hard-turning stock left. The tooth tip diameter is set later. Check OD ovality, OD and step runout with respect to the ID, step width, total width, chamfers, parallelism and flatness.",
+      "datum_references": ["A", "B"],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "finish_turn_od", "target_feature_ids": ["F01"] },
+        { "sequence": 2, "operation_type": "finish_turn_od", "target_feature_ids": ["F13"] },
+        { "sequence": 3, "operation_type": "turn_taper", "target_feature_ids": ["F10"] },
+        { "sequence": 4, "operation_type": "chamfer_turn", "target_feature_ids": ["F09"] }
+      ]
+    },
+    {
+      "sequence": 20,
+      "name": "Transport 170.4.1 — Conveyor",
+      "machine_family": "conveyor",
+      "setup_note": "Convey the turned rings to the hobbing machine.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 21,
+      "name": "Hob Helical Teeth",
+      "machine_family": "gear_hobber",
+      "setup_note": "Op 180.1. Locate the soft-turned ring on its bore with datum A against a positive axial stop, using low-distortion mandrel clamping. Hob the 151-tooth right-hand helical gear to ISO 1328 class 10 with the approved rack profile, leaving grinding stock on the flanks. The hob profile forms the root fillet and tip chamfer. Check number of teeth, tip diameter, OD taper, PCD runout, profile, helix, pitch, DOP, root diameter, root fillet and tip chamfer.",
+      "datum_references": ["A", "B"],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "hob_teeth", "target_feature_ids": ["F01"] }
+      ]
+    },
+    {
+      "sequence": 22,
+      "name": "Transport 180.1.1 — Conveyor",
+      "machine_family": "conveyor",
+      "setup_note": "Convey the hobbed rings to rotary deburring.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 23,
+      "name": "Rotary Deburr",
+      "machine_family": "rotary_deburring_machine",
+      "setup_note": "Op 200.1. Rotary-deburr both faces and the tooth flanks of the hobbed ring and break the tooth edges on both sides before carbonitriding. This is the only deburr, and it happens before heat treatment.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "deburr", "target_feature_ids": ["F25"] }
+      ]
+    },
+    {
+      "sequence": 24,
+      "name": "Transport 200.1.1 — Bin Vehicle",
+      "machine_family": "bin_vehicle",
+      "setup_note": "Load the deburred rings into a bin and move them by vehicle to the outside carbonitriding processor.",
+      "datum_references": [],
+      "material_machinability": "medium",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 25,
+      "name": "Carbonitriding (Outside)",
       "machine_family": "outside_vendor",
-      "setup_note": "Send the deburred rings to the approved carbonitriding supplier with the released exclusion-zone map and case-hardening acceptance requirements. Treat the 100-piece order as a traceable lot, splitting it into qualified rack loads if supplier capacity requires; carbonitriding replaces the legacy LPC/nitrogen-quench route.",
+      "setup_note": "Op 230.6. Send the deburred ring to the approved outside heat-treatment supplier for carbonitriding. Areas ① and ② must stay free of carbonitriding. Required result: surface hardness 680-850 HV10, case depth at M1, M2 and M4 as per the drawing, core hardness at M3 320-450 HV30, no cracks and no burn marks.",
       "datum_references": [],
       "material_machinability": "medium",
       "in_house": false,
       "outside_process": "carbonitriding",
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "carbonitride",
-          "target_feature_ids": [
-            "F01"
-          ]
-        }
+        { "sequence": 1, "operation_type": "carbonitride", "target_feature_ids": [] }
       ]
     },
     {
-      "sequence": 9,
+      "sequence": 26,
+      "name": "Transport 230.6.1 — Bin Vehicle",
+      "machine_family": "bin_vehicle",
+      "setup_note": "Receive the carbonitrided rings from the outside processor by vehicle in bin.",
+      "datum_references": [],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 27,
       "name": "Carbonitriding Receiving Inspection",
       "machine_family": "inspection",
-      "setup_note": "Receive the hardened lot with supplier traceability and test certificates, checking surface hardness, core hardness, case-depth results and protected-area compliance against the approved acceptance schedule. Inspect for heat-treatment damage before releasing the rings to ovality correction.",
+      "setup_note": "Op 230.6.2. Verify surface hardness, effective case depth at M1, M2 and M4, core hardness at M3, microstructure, cracks, burn marks and that areas ① and ② stayed uncarbonitrided. Inspection only; no grinding here.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "hardness_test",
-          "target_feature_ids": []
-        },
-        {
-          "sequence": 2,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "hardness_test", "target_feature_ids": [] },
+        { "sequence": 2, "operation_type": "manual_inspect", "target_feature_ids": [] }
       ]
     },
     {
-      "sequence": 10,
+      "sequence": 28,
+      "name": "Transport 230.6.3 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the accepted rings on a trolley with identification tag to ovality checking.",
+      "datum_references": [],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 29,
       "name": "OD and ID Ovality Check and Correction",
       "machine_family": "ovality_correction",
-      "setup_note": "Support the hardened ring on the ovality SPM without distorting it and measure OD and ID ovality. Correct readings exceeding the control-plan 0.03 mm limit and recheck before hard turning; this is not a grinding operation.",
+      "setup_note": "Op 280.3. Measure OD and ID ovality after carbonitriding without radial clamping and correct any ring over the limit before hard turning. This is an inspection and correction step, not a grind.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        },
-        {
-          "sequence": 2,
-          "operation_type": "straighten",
-          "target_feature_ids": [
-            "F01",
-            "F13",
-            "F22",
-            "F23",
-            "F24"
-          ]
-        },
-        {
-          "sequence": 3,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "straighten", "target_feature_ids": [] }
       ]
     },
     {
-      "sequence": 11,
-      "name": "Hard Turning-1 \u2014 282.1",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Grip the corrected left cylindrical land in full-contact soft jaws with low distortion and pick up the accessible datum-A face. Finish A, the central H8 bore and right-end face zones, separating bore stock removal from the final sizing pass.",
-      "datum_references": [
-        "A",
-        "B",
-        "M1"
-      ],
+      "sequence": 30,
+      "name": "Transport 280.3.1 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the corrected rings on a trolley with identification tag to hard turning 1.",
+      "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F15"
-          ]
-        },
-        {
-          "sequence": 2,
-          "operation_type": "rough_bore_id",
-          "target_feature_ids": [
-            "F22",
-            "F24"
-          ]
-        },
-        {
-          "sequence": 3,
-          "operation_type": "finish_bore_id",
-          "target_feature_ids": [
-            "F22",
-            "F24"
-          ]
-        },
-        {
-          "sequence": 4,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F14"
-          ]
-        },
-        {
-          "sequence": 5,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F17",
-            "F18",
-            "F19"
-          ]
-        },
-        {
-          "sequence": 6,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F09"
-          ]
-        }
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
       ]
     },
     {
-      "sequence": 12,
-      "name": "Hard Turning-2 \u2014 282.2",
+      "sequence": 31,
+      "name": "Hard Turn 1 — Bore and Faces",
       "machine_family": "cnc_lathe",
-      "setup_note": "Reverse onto a low-distortion expanding fixture in the finished right-hand bore, seating datum A against the axial stop and leaving the larger left bore accessible. Hard-finish the remaining land, taper, left shoulders and specified chamfers without turning the gear tooth tips.",
-      "datum_references": [
-        "A",
-        "B"
-      ],
+      "setup_note": "Op 282.1. Grip in soft jaws and hard-turn the bores to the final size, ID step and datum faces, and re-cut the internal chamfers. Same insert and 300-350 rpm window as the soft turns. Check ID (Ø196.6 H8), ID ovality, ID taper, radial width HMAX-HMIN at six locations, total width, ID step width, position, flatness, parallelism and surface roughness.",
+      "datum_references": ["A", "B"],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "finish_turn_od",
-          "target_feature_ids": [
-            "F13",
-            "F11",
-            "F12"
-          ]
-        },
-        {
-          "sequence": 2,
-          "operation_type": "turn_taper",
-          "target_feature_ids": [
-            "F10"
-          ]
-        },
-        {
-          "sequence": 3,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F05"
-          ]
-        },
-        {
-          "sequence": 4,
-          "operation_type": "face_turn",
-          "target_feature_ids": [
-            "F08",
-            "F06"
-          ]
-        },
-        {
-          "sequence": 5,
-          "operation_type": "finish_bore_id",
-          "target_feature_ids": [
-            "F23"
-          ]
-        },
-        {
-          "sequence": 6,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F07"
-          ]
-        },
-        {
-          "sequence": 7,
-          "operation_type": "chamfer_turn",
-          "target_feature_ids": [
-            "F16"
-          ]
-        }
+        { "sequence": 1, "operation_type": "finish_bore_id", "target_feature_ids": ["F22", "F24"] },
+        { "sequence": 2, "operation_type": "finish_bore_id", "target_feature_ids": ["F23"] },
+        { "sequence": 3, "operation_type": "face_turn", "target_feature_ids": ["F15"] },
+        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F08"] },
+        { "sequence": 5, "operation_type": "chamfer_turn", "target_feature_ids": ["F16"] },
+        { "sequence": 6, "operation_type": "chamfer_turn", "target_feature_ids": ["F07"] }
       ]
     },
     {
-      "sequence": 13,
-      "name": "External Gear Grinding \u2014 Class 10",
+      "sequence": 32,
+      "name": "Transport 282.1.1 — Conveyor",
+      "machine_family": "conveyor",
+      "setup_note": "Convey the rings to hard turning 2.",
+      "datum_references": [],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 33,
+      "name": "Hard Turn 2 — OD, Taper and Faces",
+      "machine_family": "cnc_lathe",
+      "setup_note": "Op 282.2. Mount on the hard-turned bore and hard-turn the tooth tip diameter, the Ø216.2 land, the tapered segment, the shoulder and right-hand faces, and break the inner right edge. Check dimensions, positions, step diameters, runout, flatness, parallelism, radii and surface roughness. No OD or face grinding follows.",
+      "datum_references": ["A", "B"],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "finish_turn_od", "target_feature_ids": ["F01"] },
+        { "sequence": 2, "operation_type": "finish_turn_od", "target_feature_ids": ["F13"] },
+        { "sequence": 3, "operation_type": "turn_taper", "target_feature_ids": ["F10"] },
+        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F05"] },
+        { "sequence": 5, "operation_type": "face_turn", "target_feature_ids": ["F17", "F18", "F19"] },
+        { "sequence": 6, "operation_type": "face_turn", "target_feature_ids": ["F14"] },
+        { "sequence": 7, "operation_type": "chamfer_turn", "target_feature_ids": ["F09"] }
+      ]
+    },
+    {
+      "sequence": 34,
+      "name": "Transport 282.2.1 — Conveyor",
+      "machine_family": "conveyor",
+      "setup_note": "Convey the rings to external gear grinding.",
+      "datum_references": [],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 35,
+      "name": "External Gear Grinding",
       "machine_family": "gear_grinder",
-      "setup_note": "Mount on the dedicated finished-bore fixture against datum A after both hard-turning setups are complete. Grind the external teeth to ISO 1328 class 10 and the released finished gear geometry, with no surface burn marks.",
-      "datum_references": [
-        "A",
-        "B"
-      ],
+      "setup_note": "Op 285.1. Locate on the hard-turned bore and datum A using distortion-controlled mandrel clamping. Generating-grind the helical tooth flanks to ISO 1328 class 10, holding the final case depth. Check profile, helix, pitch, runout, DOP, root diameter, flank and root roughness and visual defects.",
+      "datum_references": ["A", "B"],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "grind_teeth",
-          "target_feature_ids": [
-            "F01"
-          ]
-        }
+        { "sequence": 1, "operation_type": "grind_teeth", "target_feature_ids": ["F01"] }
       ]
     },
     {
-      "sequence": 14,
-      "name": "Laser Identification Marking",
+      "sequence": 36,
+      "name": "Transport 285.1.1 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the ground rings on a trolley with identification tag to laser marking.",
+      "datum_references": [],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 37,
+      "name": "Laser Marking",
       "machine_family": "laser_marker",
-      "setup_note": "Locate the hardened ring from datum A and the approved bore-axis reference, presenting the specified marking face to the laser. Apply the data matrix and human-readable identification within their released zones without damaging functional tooth surfaces.",
-      "datum_references": [
-        "A",
-        "B"
-      ],
+      "setup_note": "Op 290. Locate the ground ring from A and the datum-B reference in the marking fixture. Laser-mark the data matrix and the human-readable etching on the correct side using the released artwork, then check DMC size, position and readability.",
+      "datum_references": ["A", "B"],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "mark_stamp",
-          "target_feature_ids": [
-            "F20"
-          ]
-        },
-        {
-          "sequence": 2,
-          "operation_type": "mark_stamp",
-          "target_feature_ids": [
-            "F21"
-          ]
-        }
+        { "sequence": 1, "operation_type": "mark_stamp", "target_feature_ids": ["F20"] },
+        { "sequence": 2, "operation_type": "mark_stamp", "target_feature_ids": ["F21"] }
       ]
     },
     {
-      "sequence": 15,
-      "name": "Final Dimensional and Gear Inspection",
+      "sequence": 38,
+      "name": "Transport 290.1 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the marked rings on a trolley with identification tag to final inspection.",
+      "datum_references": [],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 39,
+      "name": "Final Inspection",
       "machine_family": "inspection",
-      "setup_note": "Use the specified diameter 196.721 \u00b10.01 control fixture and axial reference A for dimensional and helical-gear checks except the free bore and H measurement. Separately verify 196.6 H8, free-state circularity, surface texture, marking, burr absence and the required no-burn condition.",
-      "datum_references": [
-        "A",
-        "B",
-        "M1"
-      ],
+      "setup_note": "Op 320. Inspect all dimensions against the customer drawing and control plan. Check the Ø196.6 H8 bore and its circularity in the free state, and the remaining dimensions and helical gear data on the Ø196.721 ±0.01 control fixture with axial reference A.",
+      "datum_references": ["A", "B"],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "gear_check",
-          "target_feature_ids": []
-        },
-        {
-          "sequence": 2,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "gear_check", "target_feature_ids": ["F01"] },
+        { "sequence": 2, "operation_type": "manual_inspect", "target_feature_ids": ["F22", "F24", "F23", "F13", "F10", "F15", "F05", "F08", "F14", "F17", "F20", "F21"] }
       ]
     },
     {
-      "sequence": 16,
-      "name": "Magnetic Particle Inspection and Demagnetization",
+      "sequence": 40,
+      "name": "Magnetic Particle Inspection and Demagnetize",
       "machine_family": "mpi_bench",
-      "setup_note": "Support the hardened ring in the MPI fixture and inspect for cracks using the approved procedure. Demagnetize afterward and verify residual magnetism below the control-plan limit of 3 gauss, which is stricter than the drawing's 5-gauss maximum.",
+      "setup_note": "Op 340. Magnetic-particle inspect the finished ring; no cracks are allowed. Then demagnetize and confirm residual magnetization of 5 Gauss or less as required by the drawing.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "mpi_ndt",
-          "target_feature_ids": []
-        },
-        {
-          "sequence": 2,
-          "operation_type": "demagnetize",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "mpi_ndt", "target_feature_ids": [] },
+        { "sequence": 2, "operation_type": "demagnetize", "target_feature_ids": [] }
       ]
     },
     {
-      "sequence": 17,
-      "name": "Safe-Launch Inspection",
+      "sequence": 41,
+      "name": "Safe Launch Inspection (CSL-1)",
       "machine_family": "inspection",
-      "setup_note": "Present the accepted hardened rings in the approved control fixtures using datum A and the specified bore reference. Perform the control-plan 100% critical-characteristic inspection during the first three months of supply and retain traceable results.",
-      "datum_references": [
-        "A",
-        "B"
-      ],
+      "setup_note": "Op 350. Carry out the 100 percent safe-launch check of the critical dimensions against the signed SPCC and control plan. The control plan keeps this valid for three months of supply.",
+      "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": ["F24", "F01"] }
       ]
     },
     {
-      "sequence": 18,
-      "name": "Final Washing",
+      "sequence": 42,
+      "name": "Transport 350.1 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the accepted rings on a trolley with identification tag to washing.",
+      "datum_references": [],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 43,
+      "name": "Wash",
       "machine_family": "washing_machine",
-      "setup_note": "Load the rings into non-damaging wash carriers only after final inspection, MPI and safe launch. Wash using the control-plan 25-micron filtration requirement and silicone-free chemistry, splitting the order into carrier loads as needed.",
+      "setup_note": "Op 355. Wash the accepted rings with silicone-free media so no dust or oil remains. Examine for visible dirt under 750 lux.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "clean_degrease",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "clean_degrease", "target_feature_ids": [] }
       ]
     },
     {
-      "sequence": 19,
-      "name": "Oiling and Packing",
+      "sequence": 44,
+      "name": "Transport 355.1 — Trolley",
+      "machine_family": "trolley",
+      "setup_note": "Move the washed rings on a trolley with identification tag to oiling and packing.",
+      "datum_references": [],
+      "material_machinability": "hardened",
+      "in_house": true,
+      "sub_operations": [
+        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+      ]
+    },
+    {
+      "sequence": 45,
+      "name": "Oiling, Packing and Labeling",
       "machine_family": "oiling_packing",
-      "setup_note": "Transfer the washed rings to clean oiling carriers and apply an approved water-soluble rust preventive compatible with downstream welding and washing. Pack without tooth or datum-face damage and maintain lot identity; do not use silicone-containing products.",
+      "setup_note": "Op 360. Apply the water-soluble protective oil approved for the customer's welding and washing processes (no silicone oils, greases or sealants). Pack on the specified pallet size, apply the packing label, and count the components. Check for rust and foreign particles.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "apply_rust_preventive",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "apply_rust_preventive", "target_feature_ids": [] },
+        { "sequence": 2, "operation_type": "pack_parts", "target_feature_ids": [] },
+        { "sequence": 3, "operation_type": "label_parts", "target_feature_ids": [] }
       ]
     },
     {
-      "sequence": 20,
+      "sequence": 46,
       "name": "Dock Audit",
       "machine_family": "inspection",
-      "setup_note": "Audit the packed lot for identification, quantity, preservation, packaging and required release records. Verify visible cleanliness under 750 lux and confirm the accepted residual-magnetism and inspection records remain traceable to the shipment.",
+      "setup_note": "Op 370. Audit the packed lot at the dock for visual defects, supplier identification, punching side and visibility, surface cracks, radial width, material, bar-code label and number of parts per pallet.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
       ]
     },
     {
-      "sequence": 21,
-      "name": "Dispatch Release",
+      "sequence": 47,
+      "name": "Dispatch",
       "machine_family": "inspection",
-      "setup_note": "Release the audited 100-piece shipment after checking delivery documentation, material and heat-treatment traceability, and applicable IMDS/BRDS approval records. No further machining or surface processing follows release.",
+      "setup_note": "Op 380. Release the audited lot for dispatch. Last step; no further machining.",
       "datum_references": [],
       "material_machinability": "hardened",
       "in_house": true,
       "sub_operations": [
-        {
-          "sequence": 1,
-          "operation_type": "manual_inspect",
-          "target_feature_ids": []
-        }
+        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
       ]
     }
   ],
   "clarifications": [
     {
       "clarification_id": "C01",
-      "question": "Is the incoming blank axial width of 55.9 \u00b10.5 mm stated in the part-specific control-plan reference correct for this revision?",
-      "blocks": [
-        1,
-        2,
-        3,
-        4,
-        5
-      ],
-      "suggested_default": "Provisionally use the referenced 55.9 mm bought-blank width, retaining the drawing's 22.385 mm finished envelope; confirm before committing stock or machining cost.",
+      "question": "Can you provide the released, fully dimensioned 2D section defining the ring's axial machining profile?",
+      "blocks": [13, 15, 17, 19, 31, 33],
+      "suggested_default": "Provisionally place datum A opposite F17 and treat F05 and F08 as accessible from the A side; do not release machining from the incomplete extracted profile.",
       "priority": "high"
     },
     {
       "clarification_id": "C02",
-      "question": "Is carbonitriding formally approved to supersede the drawing's low-pressure carburizing and nitrogen-quench note?",
-      "blocks": [
-        8
-      ],
-      "suggested_default": "Follow the supplied part-specific control plan and subcontract carbonitriding, subject to documented customer approval before processing.",
+      "question": "Which physical feature establishes datum B?",
+      "blocks": [15, 17, 19, 21, 31, 33, 35, 37, 39],
+      "suggested_default": "Use the F24 Ø196.6 H8 bore axis provisionally.",
       "priority": "high"
     },
     {
       "clarification_id": "C03",
-      "question": "Does F22 represent the same continuous 196.6 H8 cylindrical bore as F24?",
-      "blocks": [
-        2,
-        4,
-        11,
-        15
-      ],
-      "suggested_default": "Treat F22 and F24 as regions of one continuous 196.6 H8 bore and machine them together.",
+      "question": "Which physical feature establishes datum C in the general position-tolerance requirement?",
+      "blocks": [39],
       "priority": "high"
     },
     {
       "clarification_id": "C04",
-      "question": "Which physical feature establishes datum B?",
-      "blocks": [
-        5,
-        6,
-        11,
-        12,
-        13,
-        14,
-        15,
-        17
-      ],
-      "suggested_default": "Provisionally use the axis of F24 and its soft-machined precursor as datum B, pending confirmation.",
+      "question": "Can you provide the controlled drawing showing the exact boundaries of areas ① and ② that must stay free of carbonitriding?",
+      "blocks": [25, 27],
+      "suggested_default": "Do not assume a protected-zone location; send the boundary definition with the heat-treatment order.",
       "priority": "high"
     },
     {
       "clarification_id": "C05",
-      "question": "Which physical feature establishes datum C in the general position-tolerance requirement?",
-      "blocks": [
-        15,
-        17
-      ],
-      "suggested_default": "Do not assign an invented datum C; hold acceptance of characteristics requiring C until its definition is supplied.",
-      "priority": "medium"
+      "question": "The drawing calls for low-pressure carburizing with a nitrogen quench, but the ARGL process flow specifies carbonitriding. Does the customer accept carbonitriding?",
+      "blocks": [25],
+      "suggested_default": "Follow the ARGL process flow (carbonitriding, outside) and obtain written customer concurrence before release.",
+      "priority": "high"
     },
     {
       "clarification_id": "C06",
-      "question": "Which case-depth acceptance schedule governs the returned carbonitrided lot?",
-      "blocks": [
-        8,
-        9,
-        11,
-        12,
-        15
-      ],
-      "suggested_default": "Preserve the drawing's finished M1/M2 requirement of 0.65\u20131.05 mm and M4 minimum of 0.35 mm; use the control-plan incoming 0.85\u20131.15 mm requirement only after confirming its measurement locations and allowance for subsequent hard machining.",
+      "question": "Can you supply standard 400.930.007?",
+      "blocks": [25, 27],
+      "suggested_default": "Plan hardness, case-depth and burn examinations, but withhold process approval until the referenced standard is available.",
       "priority": "high"
     },
     {
       "clarification_id": "C07",
-      "question": "Which physical surfaces belong to the mandatory non-carburized and non-quenched area marked \u2460?",
-      "blocks": [
-        8
-      ],
-      "suggested_default": "Require an annotated exclusion-zone drawing and supplier-approved protection method before carbonitriding; do not infer the protected surfaces from the extracted feature names.",
+      "question": "What final gear accuracy grade is required?",
+      "blocks": [21, 35, 39],
+      "suggested_default": "Use ISO 1328 class 10 for hobbing and gear grinding, as printed in the ARGL control plan.",
       "priority": "high"
     },
     {
       "clarification_id": "C08",
-      "question": "What is the approved data-matrix marking footprint for F20?",
-      "blocks": [
-        14
-      ],
-      "suggested_default": "Reserve the stated 5 \u00d7 11 mm marking envelope, but do not release the laser program until the conflict with the boxed 5 \u00d7 5 dimensions is resolved.",
-      "priority": "medium"
+      "question": "Can you provide the control-fixture specification for inspection on diameter 196.721 ±0.01?",
+      "blocks": [39],
+      "suggested_default": "Use a customer-approved controlled-deformation fixture rather than forcing the ring onto an ordinary solid inspection mandrel.",
+      "priority": "high"
     },
     {
       "clarification_id": "C09",
-      "question": "Is F25 a continuous annular 30-degree entry chamfer that may be turned before hobbing?",
-      "blocks": [
-        5,
-        6
-      ],
-      "suggested_default": "Prepare F25 by chamfer turning before hobbing; if it is a tooth-by-tooth lead chamfer, replace that sub-operation with a dedicated entry-chamfer-machine setup before rotary deburring.",
+      "question": "Is the required data-matrix marking footprint 5 × 5 mm or 5 × 11 mm?",
+      "blocks": [37],
+      "suggested_default": "Provisionally reserve the 5 × 11 mm envelope stated in the marking note, subject to approved artwork.",
+      "priority": "medium"
+    },
+    {
+      "clarification_id": "C10",
+      "question": "Can you provide the released laser-marking artwork?",
+      "blocks": [37],
+      "suggested_default": "Reserve the specified marking zones but do not invent encoded or human-readable content.",
+      "priority": "medium"
+    },
+    {
+      "clarification_id": "C11",
+      "question": "Which water-soluble protective oil is approved for the downstream welding and washing processes?",
+      "blocks": [45],
+      "suggested_default": "Use a silicone-free, customer-qualified water-soluble rust preventive rather than chemical passivation.",
+      "priority": "medium"
+    },
+    {
+      "clarification_id": "C12",
+      "question": "What are the approved billet size and rolled-ring blank dimensions on the RG-063-062BL blank control plan?",
+      "blocks": [3, 4, 5, 6, 7, 8],
+      "suggested_default": "Use a Ø80 x 80 mm billet for a rolled ring of about Ø233.7 x Ø192.6 x 26.4 mm (2 mm per side stock) until the blank control plan is confirmed.",
+      "priority": "high"
+    },
+    {
+      "clarification_id": "C13",
+      "question": "The control plan lists groove characteristics (diameter, width, depth, radius, angle) at rough turning and turning 2, but the drawing shows no groove feature. Is a groove required?",
+      "blocks": [13, 15, 19],
+      "suggested_default": "Plan no groove; the drawing has none. Add groove_od or groove_id sub-operations once a groove feature is released.",
+      "priority": "medium"
+    },
+    {
+      "clarification_id": "C14",
+      "question": "Where are the transport distances, speeds and handling times for trolley, gantry, conveyor and bin-vehicle moves?",
+      "blocks": [12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 42, 44],
+      "suggested_default": "Use the seed distances in the ARGL cycle-time profile until the plant layout is measured.",
       "priority": "medium"
     }
   ],
   "assumptions": [
     {
       "assumption_id": "A01",
-      "text": "The bought-annealed-ring carbonitriding sequence is the sole applicable route family. All 21 retrieved steps are retained in order, including four separate soft-turning setups, two hard-turning setups, safe launch, dock audit and dispatch."
+      "text": "Blank is a ring rolled in house from hot-rolled Ø80 round bar, following the ARGL process flow (billet, heat, upset, form, pierce, ring roll). No annealed ring is bought. The billet length of 80 mm is the rolled-blank volume plus about 11 percent for the piercing slug and scale loss, and needs blank-control-plan confirmation."
     },
     {
       "assumption_id": "A02",
-      "text": "Stock dimensions provisionally follow the part-specific reference blank: OD 233.7 mm, ID 191.6 mm and width 55.9 mm. The 2 mm allowance field denotes nominal OD radial allowance, not a uniform allowance on the bore and faces; the incoming width requires confirmation."
+      "text": "The supplied material certificate must confirm 20MnCrS5 in the isothermally annealed (+FP) condition at 152-201 HB. HRC fields remain null because the drawing specifies HB and HV."
     },
     {
       "assumption_id": "A03",
-      "text": "Datum A is assumed accessible from the right/reference end for setup planning. The central bore axis is used provisionally as B, and F22/F24 are treated as one continuous equal-diameter bore; the released section and datum definition must confirm this arrangement."
+      "text": "All machining, gear cutting, inspection and finishing run in house on the ARGL machines, which accept Ø229.7. Only carbonitriding is sent outside, as shown on the ARGL process flow."
     },
     {
       "assumption_id": "A04",
-      "text": "F18 and F19 are control-reference zones on F17, not additional grooves or diameter steps. Facing F17 physically produces their underlying surface, so they are grouped with F17."
+      "text": "The route follows the ARGL process flows ARGL-PFD-260020 (blank) and ARGL-PF-RG-063-062 (machining) step for step, including the transport rows. The PFD 1 despatch by road is a plant-to-plant move with no cycle time; it is covered by the release in operation 10 and belongs in logistics costing."
     },
     {
       "assumption_id": "A05",
-      "text": "F02 and its edges F03/F04 describe the hobbing-tool rack diagram, not additional workpiece geometry, and receive no production sub-operations."
+      "text": "The ring is rolled with a pierced bore, so no drilling is needed. The rough bore is opened by boring."
     },
     {
       "assumption_id": "A06",
-      "text": "The small radii F06, F11 and F12 are produced incidentally by adjacent facing or land-turning tools. F07, F09, F16 and F25 are separately assigned chamfer cuts; no unsupported groove is introduced."
+      "text": "F22 and F24 are the same continuous Ø196.6 H8 bore described twice. Both are targeted by the bore sub-operations and the engine times the cut once, using the drawing-sourced F24 description."
     },
     {
       "assumption_id": "A07",
-      "text": "Conditional groove_id and groove_od steps in the retrieved sequence are omitted because no physical bore or OD groove is identified in the routing view. F25 is provisionally an annular pre-hob chamfer, so no separate tooth-entry-chamfer setup is included."
+      "text": "Datum B is provisionally interpreted as the F24 bore axis. No physical datum-C feature is invented."
     },
     {
       "assumption_id": "A08",
-      "text": "Turning assignments to F01 produce only its cylindrical gear preform. Hobbing and the single gear-grinding operation produce the teeth and finished gear geometry; hard turning does not cut the tooth-tip diameter."
+      "text": "F18 and F19 identify inspection and reference zones on F17. Facing produces their supporting surface; no physical grooves are added. The control plan lists groove characteristics but the drawing shows no groove, so no groove sub-operations are planned (see C13)."
     },
     {
       "assumption_id": "A09",
-      "text": "The substantial central-bore stock retained by the control-plan soft-turning stages requires stock-removal and final-sizing sub-operations within hard turning-1. Hard machining must retain the approved case depths on required hardened surfaces and leave burr-free edges without a second deburring operation."
+      "text": "F02 and its F03/F04 edges describe the hobbing-tool rack profile, not manufactured part features. They inform hob selection but are excluded from part-production sub-operations."
     },
     {
       "assumption_id": "A10",
-      "text": "Carbonitriding is represented as the supplier's complete qualified treatment service, including any required protection and associated thermal stages. Only F01 is confidently mapped as a required hardened feature; other treatment-zone assignments await the annotated drawing."
+      "text": "The R0.5 and R0.8 shoulder blends (F06, F11, F12) are produced incidentally by adjacent turning and do not require dedicated radius-cutting sub-operations."
     },
     {
       "assumption_id": "A11",
-      "text": "All operations after carbonitriding remain classified as hardened. HRC values are left null because the supplied HB/HV specifications have not been converted or replaced with measured HRC values."
+      "text": "Soft turning leaves hard-turning stock (finish OD 230.7, soft bore 194.5 per the control plan). F16 is the left internal entry chamfer, as named on the drawing, even though the graph links it to the F10 OD segment; F16 and F07 are cut soft, then re-cut during hard turning after the bore size changes."
     },
     {
       "assumption_id": "A12",
-      "text": "The control-plan class 10 hobbing/grinding requirement and residual magnetism below 3 gauss are followed. No 156.3.2 operation, duplicate 170.2 setup, outside rough-turn receiving inspection, pre-heat-treatment wash, OD/face grind, bore hone, tooth shave, tooth hone or second gear grind is included."
+      "text": "F25 (tooth-root blend, 30 degrees) is treated as the tooth-edge chamfer produced at rotary deburr (control plan 200.1, chamfer both sides). The root fillet and tip chamfer in 180.1 come from the hob profile itself. Confirm this reading against the section BB detail."
     },
     {
       "assumption_id": "A13",
-      "text": "The component gear table governs finished tooth dimensions where it provides explicit limits, including tip diameter 229.8 +0/-0.2 mm. The 229.701 mm extracted envelope lies within that tip-diameter range."
+      "text": "The tooth tip diameter F01 is finished by hard turning (operation 33) and the gear grinder (operation 35) grinds only the tooth flanks. This is the control-plan sequence; confirm that the hard-turning insert can handle the interrupted cut across 151 teeth."
     },
     {
       "assumption_id": "A14",
-      "text": "A customer-approved water-soluble protective oil is selected from the drawing's permitted preservation alternatives; the control-plan oil grade is not assumed compatible without approval. The stated and computed masses are not used to override drawing geometry, particularly because the drawing prohibits machining from the 3D model."
+      "text": "Carbonitriding is outside and priced per kilogram, not per minute. The drawing's low-pressure carburizing and nitrogen quench note is replaced by the ARGL carbonitriding process (see C05). Areas ① and ② stay free of carbonitriding through the supplier's masking."
+    },
+    {
+      "assumption_id": "A15",
+      "text": "After carbonitriding the sequence is receiving inspection, ovality check and correction, hard turn 1, hard turn 2 and gear grinding. There is no OD grind and no face grind, because the control-plan header 'OD and face grinding' on the hard-turn sheet is stale."
+    },
+    {
+      "assumption_id": "A16",
+      "text": "Hobbing and gear grinding are both ISO 1328 class 10. No shaving, honing or second grind is added."
+    },
+    {
+      "assumption_id": "A17",
+      "text": "Magnetic particle inspection and demagnetizing are on the route because the control plan lists them (operation 340) and the drawing limits residual magnetization to 5 Gauss. The control plan's own limit may be tighter, so follow the tighter figure."
+    },
+    {
+      "assumption_id": "A18",
+      "text": "The drawing permits passivation or water-soluble oil. The route uses the water-soluble oil at oiling, packing and labeling (operation 45), and no silicone products are used. Packing and labeling are timed per pallet of up to 60 rings."
+    },
+    {
+      "assumption_id": "A19",
+      "text": "Free-state bore inspection and control-fixture inspection are separate loadings. The Ø196.721 control diameter is an inspection condition, not a machining target for the Ø196.6 H8 bore."
+    },
+    {
+      "assumption_id": "A20",
+      "text": "The stated 1.293 kg mass and the computed 3.12084 kg mass conflict. Neither is used to size the blank. The blank is sized from the envelope and bore, and the released drawing must resolve mass-dependent costing."
+    },
+    {
+      "assumption_id": "A21",
+      "text": "Each transport row is timed as one move of the whole 10-piece order, divided over the pieces. Conveyor moves overlap the next part, so only the hand-on is timed. Distances and speeds are seeds in the ARGL cycle-time profile (see C14)."
     }
   ]
 }
