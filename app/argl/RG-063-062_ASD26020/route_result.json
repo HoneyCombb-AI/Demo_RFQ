@@ -1,7 +1,7 @@
 {
   "analysis_id": "RG-063-062_ASD26020_merge_20261118T165655Z",
   "source_feature_graph_id": "RG-063-062_ASD26020_merge_20261118T165655Z",
-  "quantity": 10,
+  "quantity": 100,
   "part_family": "turned",
   "base_geometry": "rotational",
   "stock": {
@@ -90,6 +90,20 @@
           "unit": "mm/min",
           "value": 40,
           "source": "process_catalog"
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 15,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 10,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -101,7 +115,9 @@
             "billet_diameter": "80 mm (ASSUMED)",
             "billet_length": "37.7 ±1 mm (JUDGED)",
             "cut_weight": "1487.6 g (DERIVED)",
-            "saw_feed": "40 mm/min"
+            "saw_feed": "40 mm/min",
+            "setup_time": "15 min/batch (ASSUMED)",
+            "load_unload_time": "10 s (ASSUMED)"
           }
         }
       ]
@@ -151,6 +167,20 @@
           "low": 40,
           "high": 55,
           "source": "process_catalog"
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 30,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 5,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -162,7 +192,9 @@
             "coil_size": "80 mm (DERIVED)",
             "temperature": "1150–1250 °C",
             "cycle_time": "45–70 s",
-            "ref_power": "40–55 %"
+            "ref_power": "40–55 %",
+            "setup_time": "30 min/batch (ASSUMED)",
+            "load_unload_time": "5 s (ASSUMED)"
           }
         }
       ]
@@ -206,6 +238,21 @@
         {
           "name": "strokes_per_min",
           "value": 8
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 120,
+          "source": "ASSUMED",
+          "basis": "per batch",
+          "note": "Die set for ops 50/60/70 changed once; full press setup counted here."
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 6,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -216,7 +263,9 @@
           "inputs": {
             "outer_diameter": "120 ±2 mm (JUDGED)",
             "thickness": "16.75 ±1 mm (JUDGED)",
-            "strokes_per_min": "8"
+            "strokes_per_min": "8",
+            "setup_time": "120 min/batch (ASSUMED)",
+            "load_unload_time": "6 s (ASSUMED)"
           }
         }
       ]
@@ -282,6 +331,21 @@
         {
           "name": "strokes_per_min",
           "value": 8
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 0,
+          "source": "ASSUMED",
+          "basis": "per batch",
+          "note": "Same die set as op 50; setup counted at op 50."
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 5,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -294,7 +358,9 @@
             "thickness": "18.3 ±2 mm (JUDGED)",
             "inner_diameter": "128 ±3 mm (JUDGED)",
             "punch_depth": "17.6 ±2 mm (JUDGED)",
-            "strokes_per_min": "8"
+            "strokes_per_min": "8",
+            "setup_time": "0 min/batch (ASSUMED)",
+            "load_unload_time": "5 s (ASSUMED)"
           }
         }
       ]
@@ -349,6 +415,21 @@
         {
           "name": "strokes_per_min",
           "value": 8
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 0,
+          "source": "ASSUMED",
+          "basis": "per batch",
+          "note": "Same die set as op 50; setup counted at op 50."
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 5,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -360,7 +441,9 @@
             "outer_diameter": "170 ±3 mm (JUDGED)",
             "thickness": "18.3 ±2 mm (JUDGED)",
             "inner_diameter": "128 ±3 mm (JUDGED)",
-            "strokes_per_min": "8"
+            "strokes_per_min": "8",
+            "setup_time": "0 min/batch (ASSUMED)",
+            "load_unload_time": "5 s (ASSUMED)"
           }
         }
       ]
@@ -449,6 +532,20 @@
           "name": "radial_growth_mm_per_s",
           "unit": "mm/s",
           "value": 6
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 45,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 10,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -463,7 +560,9 @@
             "dimension": "20.6 ±3 mm (JUDGED)",
             "total_thickness": "26.385 ±3 mm (JUDGED)",
             "blank_outer_diameter": "170 ±3 mm (DERIVED)",
-            "radial_growth_mm_per_s": "6 mm/s"
+            "radial_growth_mm_per_s": "6 mm/s",
+            "setup_time": "45 min/batch (ASSUMED)",
+            "load_unload_time": "10 s (ASSUMED)"
           }
         }
       ]
@@ -630,6 +729,20 @@
           "unit": "mm",
           "value": 0.2,
           "source": "process_catalog"
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 45,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 7,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -650,7 +763,9 @@
             "insert_change": "60 part/edge",
             "depth_of_cut_rough": "2 mm",
             "depth_of_cut_finish": "0.4 mm",
-            "depth_of_cut_hard": "0.2 mm"
+            "depth_of_cut_hard": "0.2 mm",
+            "setup_time": "45 min/batch (ASSUMED)",
+            "load_unload_time": "7 s (ASSUMED)"
           }
         }
       ]
@@ -769,6 +884,20 @@
           "unit": "mm",
           "value": 0.2,
           "source": "process_catalog"
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 45,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 7,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -789,7 +918,9 @@
             "insert_change": "60 part/edge",
             "depth_of_cut_rough": "2 mm",
             "depth_of_cut_finish": "0.4 mm",
-            "depth_of_cut_hard": "0.2 mm"
+            "depth_of_cut_hard": "0.2 mm",
+            "setup_time": "45 min/batch (ASSUMED)",
+            "load_unload_time": "7 s (ASSUMED)"
           }
         }
       ]
@@ -886,6 +1017,20 @@
           "unit": "mm",
           "value": 0.2,
           "source": "process_catalog"
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 30,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 7,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -904,7 +1049,9 @@
             "insert_change": "60 part/edge",
             "depth_of_cut_rough": "2 mm",
             "depth_of_cut_finish": "0.4 mm",
-            "depth_of_cut_hard": "0.2 mm"
+            "depth_of_cut_hard": "0.2 mm",
+            "setup_time": "30 min/batch (ASSUMED)",
+            "load_unload_time": "7 s (ASSUMED)"
           }
         }
       ]
@@ -1034,6 +1181,20 @@
           "unit": "mm",
           "value": 0.2,
           "source": "process_catalog"
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 30,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 7,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -1055,7 +1216,9 @@
             "insert_change": "60 part/edge",
             "depth_of_cut_rough": "2 mm",
             "depth_of_cut_finish": "0.4 mm",
-            "depth_of_cut_hard": "0.2 mm"
+            "depth_of_cut_hard": "0.2 mm",
+            "setup_time": "30 min/batch (ASSUMED)",
+            "load_unload_time": "7 s (ASSUMED)"
           }
         }
       ]
@@ -1151,6 +1314,20 @@
           "unit": "kg/cm2",
           "low": 65,
           "high": 75
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 90,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 20,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -1168,7 +1345,9 @@
             "hob_rpm": "380",
             "axial_feed": "1.2 mm/rev",
             "hob_shifting": "2",
-            "clamping_pressure": "65–75 kg/cm2"
+            "clamping_pressure": "65–75 kg/cm2",
+            "setup_time": "90 min/batch (ASSUMED)",
+            "load_unload_time": "20 s (ASSUMED)"
           }
         }
       ]
@@ -1202,6 +1381,20 @@
           "name": "seconds_per_tooth",
           "unit": "s",
           "value": 1.5
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 15,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 10,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -1211,7 +1404,9 @@
           "target_feature_ids": [],
           "inputs": {
             "number_of_teeth": "151",
-            "seconds_per_tooth": "1.5 s"
+            "seconds_per_tooth": "1.5 s",
+            "setup_time": "15 min/batch (ASSUMED)",
+            "load_unload_time": "10 s (ASSUMED)"
           }
         }
       ]
@@ -1375,6 +1570,20 @@
           "unit": "mm",
           "value": 0.2,
           "source": "process_catalog"
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 60,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 10,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -1396,7 +1605,9 @@
             "insert_change": "60 part/edge",
             "depth_of_cut_rough": "2 mm",
             "depth_of_cut_finish": "0.4 mm",
-            "depth_of_cut_hard": "0.2 mm"
+            "depth_of_cut_hard": "0.2 mm",
+            "setup_time": "60 min/batch (ASSUMED)",
+            "load_unload_time": "10 s (ASSUMED)"
           }
         }
       ]
@@ -1526,6 +1737,20 @@
           "unit": "mm",
           "value": 0.2,
           "source": "process_catalog"
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 60,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 10,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -1547,7 +1772,9 @@
             "insert_change": "60 part/edge",
             "depth_of_cut_rough": "2 mm",
             "depth_of_cut_finish": "0.4 mm",
-            "depth_of_cut_hard": "0.2 mm"
+            "depth_of_cut_hard": "0.2 mm",
+            "setup_time": "60 min/batch (ASSUMED)",
+            "load_unload_time": "10 s (ASSUMED)"
           }
         }
       ]
@@ -1601,6 +1828,20 @@
           "name": "axial_feed",
           "unit": "mm/min",
           "value": 80
+        },
+        {
+          "name": "setup_time",
+          "unit": "min",
+          "value": 120,
+          "source": "ASSUMED",
+          "basis": "per batch"
+        },
+        {
+          "name": "load_unload_time",
+          "unit": "s",
+          "value": 20,
+          "source": "ASSUMED",
+          "basis": "per piece"
         }
       ],
       "sub_operations": [
@@ -1613,7 +1854,9 @@
             "face_width": "15.4 ±0.25 mm",
             "stock_per_flank": "0.12 mm",
             "number_of_passes": "2",
-            "axial_feed": "80 mm/min"
+            "axial_feed": "80 mm/min",
+            "setup_time": "120 min/batch (ASSUMED)",
+            "load_unload_time": "20 s (ASSUMED)"
           }
         }
       ]
