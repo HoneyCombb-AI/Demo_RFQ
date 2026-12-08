@@ -11,18 +11,17 @@
     "raw_bar_dia_mm": 80
   },
   "direct_cost": {
-    "machining_cost_inr": 1085.93,
+    "machining_cost_inr": 1060.91,
     "material_cost_inr": 270.75,
-    "heat_treatment_cost_inr": 103.44,
-    "direct_cost_subtotal_inr": 862.35
+    "direct_cost_subtotal_inr": 1331.66
   },
   "overheads_and_surcharges": {
-    "tooling_inr": 24.07,
-    "inspection_inr": 212.27
+    "tooling_inr": 104.93,
+    "inspection_inr": 25.02
   },
   "pricing_summary": {
-    "subtotal_before_margin_inr": 862.35,
-    "final_ex_works_price_inr": 1128.37
+    "subtotal_before_margin_inr": 1461.61,
+    "final_ex_works_price_inr": 1461.61
   },
   "machining_operations": [
     {
@@ -169,6 +168,18 @@
       "cost_per_piece_inr": 13.64
     },
     {
+      "sequence": 17,
+      "operation_name": "CARBONITRIDING (OSP)",
+      "machine_family": "outside_process",
+      "machine": "Outside supplier",
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "80",
+      "cycle_time_sec": 0,
+      "hourly_rate_inr": 0,
+      "cost_per_piece_inr": 0,
+      "note": "Outside process; supplier rate not available, so not costed."
+    },
+    {
       "sequence": 18,
       "operation_name": "CARBONITRIDING (OSP) RECEIVING INSPECTION",
       "machine_family": "surface_table",
@@ -290,16 +301,15 @@
       "cost_per_piece_inr": 4.17
     }
   ],
-  "unverified_fields": {
-    "fields": [
-      "direct_cost.material_cost_inr",
-      "direct_cost.heat_treatment_cost_inr",
-      "direct_cost.direct_cost_subtotal_inr",
-      "overheads_and_surcharges.tooling_inr",
-      "overheads_and_surcharges.inspection_inr",
-      "pricing_summary.subtotal_before_margin_inr",
-      "pricing_summary.final_ex_works_price_inr"
+  "cost_basis": {
+    "machining_cost_inr": "Sum of machining_operations cost_per_piece_inr, excluding inspection operations.",
+    "inspection_inr": "Sum of inspection operations (surface table + MPI, catalog flat time x hourly rate): RING_ROLL op 90, EXTERNAL_RING_GEAR_MACHINING op 90, EXTERNAL_RING_GEAR_MACHINING op 150, EXTERNAL_RING_GEAR_MACHINING op 160, EXTERNAL_RING_GEAR_MACHINING op 170, EXTERNAL_RING_GEAR_MACHINING op 200.",
+    "tooling_inr": "10% (ASSUMED) of the cost of tool-consuming operations (saw, press dies, ring rolling, CNC turning, hobbing, deburring, gear grinding) = 10% x 1049.33.",
+    "direct_cost_subtotal_inr": "material + machining.",
+    "final_ex_works_price_inr": "direct subtotal + tooling + inspection; no margin or overhead applied (none defined).",
+    "unverified": [
+      "direct_cost.material_cost_inr"
     ],
-    "note": "Not produced by the cycle-time/costing run and not recomputed after adding setup and load/unload time; formulas unknown. Inspection operations are already inside machining_cost_inr, so inspection_inr must not be added on top."
+    "outside_process": "CARBONITRIDING (OSP), op 80, is listed at 0 time, 0 rate, 0 cost: no supplier rate is available. The price excludes carbonitriding until a rate is provided."
   }
 }
