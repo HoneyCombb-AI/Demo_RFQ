@@ -11,7 +11,7 @@
     "raw_bar_dia_mm": 80.0
   },
   "direct_cost": {
-    "machining_cost_inr": 193.76,
+    "machining_cost_inr": 24.84,
     "material_cost_inr": 59.18,
     "direct_cost_subtotal_inr": 252.94
   },
@@ -25,337 +25,114 @@
   },
   "machining_operations": [
     {
-      "sequence": 1,
-      "operation_name": "Receive and Inspect Bar",
-      "machine_family": "inspection",
-      "cycle_time_sec": 220.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 17.973856209150327,
-      "cost_per_piece_inr": 17.97
-    },
-    {
-      "sequence": 2,
-      "operation_name": "Store and Issue Bar",
-      "machine_family": "inspection",
-      "cycle_time_sec": 145.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 11.84640522875817,
-      "cost_per_piece_inr": 11.85
-    },
-    {
       "sequence": 3,
-      "operation_name": "Cut Individual Billets",
-      "machine_family": "bandsaw",
-      "cycle_time_sec": 104.2,
-      "hourly_rate_inr": 200.0,
-      "cost_per_piece_raw": 6.81045751633987,
-      "cost_per_piece_inr": 6.81
+      "operation_name": "Turn Bore and Side A",
+      "machine_family": "cnc_lathe_lmw",
+      "machine": "CNC lathe LMW",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "30",
+      "cycle_time_sec": 19.32,
+      "hourly_rate_inr": 350,
+      "cost_per_piece_inr": 1.88
     },
     {
       "sequence": 4,
-      "operation_name": "Heat Billet",
-      "machine_family": "billet_heater",
-      "cycle_time_sec": 19.54,
-      "hourly_rate_inr": 400.0,
-      "cost_per_piece_raw": 2.554248366013072,
-      "cost_per_piece_inr": 2.55
+      "operation_name": "Turn Rim and Side B",
+      "machine_family": "cnc_lathe_lmw",
+      "machine": "CNC lathe LMW",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "40",
+      "cycle_time_sec": 17.84,
+      "hourly_rate_inr": 350,
+      "cost_per_piece_inr": 1.73
     },
     {
       "sequence": 5,
-      "operation_name": "Upset Billet",
-      "machine_family": "upset_press",
-      "cycle_time_sec": 24.0,
-      "hourly_rate_inr": 450.0,
-      "cost_per_piece_raw": 3.5294117647058822,
-      "cost_per_piece_inr": 3.53
+      "operation_name": "Turning-Phase Inspection",
+      "machine_family": "surface_table",
+      "machine": "Surface table",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "50",
+      "cycle_time_sec": 60,
+      "hourly_rate_inr": 250,
+      "cost_per_piece_inr": 4.17
     },
     {
       "sequence": 6,
-      "operation_name": "Form Cup Preform",
-      "machine_family": "forming_press",
-      "cycle_time_sec": 24.0,
-      "hourly_rate_inr": 450.0,
-      "cost_per_piece_raw": 3.5294117647058822,
-      "cost_per_piece_inr": 3.53
+      "operation_name": "Drill and Mill Mounting and Locating Features",
+      "machine_family": "vmc_3axis",
+      "machine": "VMC 3-axis",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "60",
+      "cycle_time_sec": 4.7,
+      "hourly_rate_inr": 450,
+      "cost_per_piece_inr": 0.59
     },
     {
       "sequence": 7,
-      "operation_name": "Pierce Preform",
-      "machine_family": "pierce_press",
-      "cycle_time_sec": 24.0,
-      "hourly_rate_inr": 400.0,
-      "cost_per_piece_raw": 3.1372549019607847,
-      "cost_per_piece_inr": 3.14
-    },
-    {
-      "sequence": 8,
-      "operation_name": "Hot Ring Roll",
-      "machine_family": "ring_rolling_mill",
-      "cycle_time_sec": 52.4,
-      "hourly_rate_inr": 500.0,
-      "cost_per_piece_raw": 8.562091503267974,
-      "cost_per_piece_inr": 8.56
+      "operation_name": "Remove Machining Burrs",
+      "machine_family": "rotary_deburring_machine",
+      "machine": "Rotary deburring machine",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "80",
+      "cycle_time_sec": 87.0,
+      "hourly_rate_inr": 200,
+      "cost_per_piece_inr": 4.83
     },
     {
       "sequence": 9,
-      "operation_name": "Inspect Rolled Blank",
-      "machine_family": "inspection",
-      "cycle_time_sec": 145.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 11.84640522875817,
-      "cost_per_piece_inr": 11.85
+      "operation_name": "Finish Specified Edge Breaks",
+      "machine_family": "rotary_deburring_machine",
+      "machine": "Rotary deburring machine",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "100",
+      "cycle_time_sec": 87.0,
+      "hourly_rate_inr": 200,
+      "cost_per_piece_inr": 4.83
     },
     {
       "sequence": 10,
-      "operation_name": "Release Blank to Machining",
-      "machine_family": "inspection",
-      "cycle_time_sec": 145.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 11.84640522875817,
-      "cost_per_piece_inr": 11.85
-    },
-    {
-      "sequence": 11,
-      "operation_name": "Blank Receiving and Inspection",
-      "machine_family": "inspection",
-      "cycle_time_sec": 220.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 17.973856209150327,
-      "cost_per_piece_inr": 17.97
+      "operation_name": "Wash and Dry",
+      "machine_family": "washing_machine",
+      "machine": "Washing machine",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "110",
+      "cycle_time_sec": 12,
+      "hourly_rate_inr": 180,
+      "cost_per_piece_inr": 0.6
     },
     {
       "sequence": 12,
-      "operation_name": "Transport 10.1 \u2014 Trolley",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
+      "operation_name": "Laser Mark Data Matrix",
+      "machine_family": "laser_marker",
+      "machine": "Laser machine",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "130",
+      "cycle_time_sec": 15,
+      "hourly_rate_inr": 250,
+      "cost_per_piece_inr": 1.04
     },
     {
       "sequence": 13,
-      "operation_name": "Rough Turn 1 \u2014 Bore and Datum Face",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 124.41,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 14.229901960784312,
-      "cost_per_piece_inr": 14.23
+      "operation_name": "Final Inspection and 100% Tooth Integrity Check",
+      "machine_family": "surface_table",
+      "machine": "Surface table",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "140",
+      "cycle_time_sec": 60,
+      "hourly_rate_inr": 250,
+      "cost_per_piece_inr": 4.17
     },
     {
       "sequence": 14,
-      "operation_name": "Transport 156.1.1 \u2014 Trolley",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
-    },
-    {
-      "sequence": 15,
-      "operation_name": "Rough Turn 2 \u2014 Reverse Face and Outside",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 191.48,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 21.901307189542482,
-      "cost_per_piece_inr": 21.9
-    },
-    {
-      "sequence": 16,
-      "operation_name": "Transport 156.2.1 \u2014 Trolley",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
-    },
-    {
-      "sequence": 17,
-      "operation_name": "Turn 1 \u2014 Finish Bore",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 105.03,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 12.013235294117647,
-      "cost_per_piece_inr": 12.01
-    },
-    {
-      "sequence": 18,
-      "operation_name": "Transport 170.2.1 \u2014 Gantry",
-      "machine_family": "gantry",
-      "cycle_time_sec": 1.8,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 0.14705882352941177,
-      "cost_per_piece_inr": 0.15
-    },
-    {
-      "sequence": 19,
-      "operation_name": "Turn 2 \u2014 Finish OD and Steps",
-      "machine_family": "cnc_lathe",
-      "cycle_time_sec": 160.1,
-      "hourly_rate_inr": 350.0,
-      "cost_per_piece_raw": 18.312091503267972,
-      "cost_per_piece_inr": 18.31
-    },
-    {
-      "sequence": 20,
-      "operation_name": "Transport 170.4.1 \u2014 Conveyor",
-      "machine_family": "conveyor",
-      "cycle_time_sec": 10.0,
-      "hourly_rate_inr": 100.0,
-      "cost_per_piece_raw": 0.32679738562091504,
-      "cost_per_piece_inr": 0.33
-    },
-    {
-      "sequence": 21,
-      "operation_name": "VMC \u2014 Indexed Tooth Milling",
-      "machine_family": "vmc_3axis",
-      "cycle_time_sec": 401.11,
-      "hourly_rate_inr": 450.0,
-      "cost_per_piece_raw": 58.98676470588236,
-      "cost_per_piece_inr": 58.99
-    },
-    {
-      "sequence": 22,
-      "operation_name": "Transport 180.1.1 \u2014 Conveyor",
-      "machine_family": "conveyor",
-      "cycle_time_sec": 10.0,
-      "hourly_rate_inr": 100.0,
-      "cost_per_piece_raw": 0.32679738562091504,
-      "cost_per_piece_inr": 0.33
-    },
-    {
-      "sequence": 23,
-      "operation_name": "VMC \u2014 Axial Holes and Index Slot",
-      "machine_family": "vmc_3axis",
-      "cycle_time_sec": 248.62,
-      "hourly_rate_inr": 450.0,
-      "cost_per_piece_raw": 36.561764705882354,
-      "cost_per_piece_inr": 36.56
-    },
-    {
-      "sequence": 24,
-      "operation_name": "Transport \u2014 Trolley to Oval Opening",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
-    },
-    {
-      "sequence": 25,
-      "operation_name": "VMC \u2014 Transverse Oval Opening",
-      "machine_family": "vmc_3axis",
-      "cycle_time_sec": 64.61,
-      "hourly_rate_inr": 450.0,
-      "cost_per_piece_raw": 9.501470588235295,
-      "cost_per_piece_inr": 9.5
-    },
-    {
-      "sequence": 26,
-      "operation_name": "Transport \u2014 Trolley to Deburr",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
-    },
-    {
-      "sequence": 27,
-      "operation_name": "Selective Deburr",
-      "machine_family": "finish_bench",
-      "cycle_time_sec": 141.76,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 6.9490196078431365,
-      "cost_per_piece_inr": 6.95
-    },
-    {
-      "sequence": 28,
-      "operation_name": "Transport 200.1.1 \u2014 Trolley",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
-    },
-    {
-      "sequence": 29,
-      "operation_name": "Laser Marking",
-      "machine_family": "laser_marker",
-      "cycle_time_sec": 20.87,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 1.7050653594771243,
-      "cost_per_piece_inr": 1.71
-    },
-    {
-      "sequence": 30,
-      "operation_name": "Transport 290.1 \u2014 Trolley",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
-    },
-    {
-      "sequence": 31,
-      "operation_name": "Final Inspection and Teeth Integrity Check",
-      "machine_family": "inspection",
-      "cycle_time_sec": 731.6,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 59.771241830065364,
-      "cost_per_piece_inr": 59.77
-    },
-    {
-      "sequence": 32,
-      "operation_name": "Transport 350.1 \u2014 Trolley",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
-    },
-    {
-      "sequence": 33,
-      "operation_name": "Wash",
-      "machine_family": "washing_machine",
-      "cycle_time_sec": 30.0,
-      "hourly_rate_inr": 180.0,
-      "cost_per_piece_raw": 1.7647058823529411,
-      "cost_per_piece_inr": 1.76
-    },
-    {
-      "sequence": 34,
-      "operation_name": "Transport 355.1 \u2014 Trolley",
-      "machine_family": "trolley",
-      "cycle_time_sec": 1.2,
-      "hourly_rate_inr": 150.0,
-      "cost_per_piece_raw": 0.058823529411764705,
-      "cost_per_piece_inr": 0.06
-    },
-    {
-      "sequence": 35,
-      "operation_name": "Oiling, Packing and Labeling",
-      "machine_family": "oiling_packing",
-      "cycle_time_sec": 62.75,
-      "hourly_rate_inr": 180.0,
-      "cost_per_piece_raw": 3.6911764705882355,
-      "cost_per_piece_inr": 3.69
-    },
-    {
-      "sequence": 36,
-      "operation_name": "Dock Audit",
-      "machine_family": "inspection",
-      "cycle_time_sec": 145.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 11.84640522875817,
-      "cost_per_piece_inr": 11.85
-    },
-    {
-      "sequence": 37,
-      "operation_name": "Dispatch",
-      "machine_family": "inspection",
-      "cycle_time_sec": 145.0,
-      "hourly_rate_inr": 250.0,
-      "cost_per_piece_raw": 11.84640522875817,
-      "cost_per_piece_inr": 11.85
+      "operation_name": "Pack and Label",
+      "machine_family": "auto_oil_spinning",
+      "machine": "Auto oil spinning",
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "150",
+      "cycle_time_sec": 20,
+      "hourly_rate_inr": 180,
+      "cost_per_piece_inr": 1.0
     }
   ]
 }

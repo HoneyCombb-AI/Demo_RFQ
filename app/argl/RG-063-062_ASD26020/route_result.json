@@ -11,789 +11,1834 @@
     "machining_allowance_mm": 2.0,
     "shape": "round_bar"
   },
+  "routes": [
+    "ARGL_RING_ROLL",
+    "ARGL_EXTERNAL_RING_GEAR_MACHINING"
+  ],
   "operations": [
     {
       "sequence": 1,
-      "name": "Receive and Inspect Bar",
+      "name": "Raw Material Receiving & Inspection of Bar (Physical Inspection & Chemical Inspection)",
       "machine_family": "inspection",
-      "setup_note": "PFD 10. Receive the hot-rolled 20MnCrS5 round bar against its material certificate and heat number. Check weight, heat number, grade, quantity, chemical composition and mechanical test results before releasing the bar to storage.",
+      "setup_note": "Receive the bar and inspect it (physical and chemical)",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] },
-        { "sequence": 2, "operation_type": "hardness_test", "target_feature_ids": [] }
-      ]
+      "route": "ARGL_RING_ROLL",
+      "op": "10",
+      "process_id": "ARGL_RECEIVING_INSPECTION",
+      "status": "skipped",
+      "skip_reason": "not costed",
+      "sub_operations": []
     },
     {
       "sequence": 2,
-      "name": "Store and Issue Bar",
-      "machine_family": "inspection",
-      "setup_note": "PFD 20. Store accepted bar segregated by supplier and colour code, and issue it first-in-first-out by heat. Verify heat traceability when issuing material for the 10-piece order.",
+      "name": "Billet Cutting",
+      "machine_family": "bandsaw",
+      "setup_note": "Cut the billet",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_RING_ROLL",
+      "op": "30",
+      "process_id": "ARGL_BILLET_CUTTING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "billet_diameter",
+          "nominal": 80.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "mm",
+          "status": "ASSUMED",
+          "source": "No billet or incoming bar diameter is specified; assumed 80 mm bar stock.",
+          "reason": "An assumed bar diameter is needed because the drawing gives no billet or bar size."
+        },
+        {
+          "name": "billet_length",
+          "nominal": 37.7,
+          "tol_plus": 1.0,
+          "tol_minus": -1.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Requirements part mass 1.293 kg; estimated 15% allowance for forging and subsequent machining; assumed 80 mm billet diameter.",
+          "reason": "The cut length provides an estimated 15% mass allowance over the finished part while remaining a practical saw-cut slug."
+        },
+        {
+          "name": "cut_weight",
+          "nominal": 1487.6,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "g",
+          "status": "DERIVED",
+          "source": "Derived from the assumed 80 mm diameter and 37.7 mm length billet, using steel density 7.85 g/cm³.",
+          "reason": "This is the estimated mass of the cylindrical billet cut to the selected dimensions."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "saw_feed",
+          "unit": "mm/min",
+          "value": 40,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "billet_cutting",
+          "target_feature_ids": [],
+          "inputs": {
+            "billet_diameter": "80 mm (ASSUMED)",
+            "billet_length": "37.7 ±1 mm (JUDGED)",
+            "cut_weight": "1487.6 g (DERIVED)",
+            "saw_feed": "40 mm/min"
+          }
+        }
       ]
     },
     {
       "sequence": 3,
-      "name": "Cut Individual Billets",
-      "machine_family": "bandsaw",
-      "setup_note": "PFD 30. Clamp the bar against the billet-length stop and cut one billet for each ring. Check billet weight, length, L/D ratio and cutting burrs. The Ø80 x 80 billet size is an estimate and needs approval against the RG-063-062BL blank control plan before cutting the order.",
+      "name": "Billet Heating",
+      "machine_family": "billet_heater",
+      "setup_note": "Heat the billet",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_RING_ROLL",
+      "op": "40",
+      "process_id": "ARGL_BILLET_HEATING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "coil_size",
+          "nominal": 80.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "mm",
+          "status": "DERIVED",
+          "source": "Derived from FILLED operation ARGL_RING_ROLL op 30 billet_diameter = 80.0 mm; no coil clearance is specified.",
+          "reason": "The induction coil size is based on the 80 mm billet diameter, with no clearance allowance available to apply."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "low": 1150,
+          "high": 1250,
+          "source": "process_catalog"
+        },
+        {
+          "name": "cycle_time",
+          "unit": "s",
+          "low": 45,
+          "high": 70,
+          "source": "process_catalog"
+        },
+        {
+          "name": "ref_power",
+          "unit": "%",
+          "low": 40,
+          "high": 55,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "saw_cut", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "billet_heating",
+          "target_feature_ids": [],
+          "inputs": {
+            "coil_size": "80 mm (DERIVED)",
+            "temperature": "1150–1250 °C",
+            "cycle_time": "45–70 s",
+            "ref_power": "40–55 %"
+          }
+        }
       ]
     },
     {
       "sequence": 4,
-      "name": "Heat Billet",
-      "machine_family": "billet_heater",
-      "setup_note": "PFD 40. Load each billet into the induction billet heater using the approved material-specific forging program and check the billet temperature. Transfer the hot billet directly to upsetting.",
+      "name": "Upsetting",
+      "machine_family": "press_630",
+      "setup_note": "Upset the billet",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_RING_ROLL",
+      "op": "50",
+      "process_id": "ARGL_PRESS_FORGING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "outer_diameter",
+          "nominal": 120.0,
+          "tol_plus": 2.0,
+          "tol_minus": -2.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No upset dimensions are specified; selected a 120 mm upset diameter from the assumed 80 mm billet diameter in FILLED op 30, with allowance for hot-forging variation.",
+          "reason": "A 120 mm upset diameter provides a practical preform size for the subsequent forming operation."
+        },
+        {
+          "name": "thickness",
+          "nominal": 16.75,
+          "tol_plus": 1.0,
+          "tol_minus": -1.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No upset thickness is specified; estimated from the FILLED op 30 billet volume (80 mm diameter × 37.7 mm length) and the selected 120 mm upset diameter, allowing for forging variation.",
+          "reason": "This thickness approximately preserves the billet volume during upsetting."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "strokes_per_min",
+          "value": 8
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "heat_billet", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "press_forging",
+          "target_feature_ids": [],
+          "inputs": {
+            "outer_diameter": "120 ±2 mm (JUDGED)",
+            "thickness": "16.75 ±1 mm (JUDGED)",
+            "strokes_per_min": "8"
+          }
+        }
       ]
     },
     {
       "sequence": 5,
-      "name": "Upset Billet",
-      "machine_family": "upset_press",
-      "setup_note": "PFD 50. Center the hot billet between the upsetting dies and upset it to the approved preform. Check upset OD and look for upset cracks. One billet per ring.",
+      "name": "Forming",
+      "machine_family": "press_630",
+      "setup_note": "Form the blank",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_RING_ROLL",
+      "op": "60",
+      "process_id": "ARGL_PRESS_FORGING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "outer_diameter",
+          "nominal": 170.0,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No intermediate forging dimensions are specified; selected an assumed ring-preform diameter consistent with the assumed billet volume and the subsequent ring-rolling operation.",
+          "reason": "The forming stage establishes a preform diameter for ring rolling while allowing for hot-forging variation."
+        },
+        {
+          "name": "thickness",
+          "nominal": 18.3,
+          "tol_plus": 2.0,
+          "tol_minus": -2.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No intermediate forging thickness is specified; estimated for the assumed ring-preform geometry and the FILLED op 30 billet volume.",
+          "reason": "This is a practical preform thickness for the following piercing and ring-rolling stages."
+        },
+        {
+          "name": "inner_diameter",
+          "nominal": 128.0,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No preform cavity diameter is specified; selected an assumed pilot-cavity diameter for the forging preform ahead of piercing.",
+          "reason": "The forming stage creates a pilot opening that the piercing stage opens through."
+        },
+        {
+          "name": "punch_depth",
+          "nominal": 17.6,
+          "tol_plus": 2.0,
+          "tol_minus": -2.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No forming punch depth is specified; selected an assumed depth based on the 18.3 mm preform thickness, leaving a thin web for the piercing operation.",
+          "reason": "A shallow remaining web allows the next operation to complete the opening."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "strokes_per_min",
+          "value": 8
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "upset_forge", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "press_forging",
+          "target_feature_ids": [],
+          "inputs": {
+            "outer_diameter": "170 ±3 mm (JUDGED)",
+            "thickness": "18.3 ±2 mm (JUDGED)",
+            "inner_diameter": "128 ±3 mm (JUDGED)",
+            "punch_depth": "17.6 ±2 mm (JUDGED)",
+            "strokes_per_min": "8"
+          }
+        }
       ]
     },
     {
       "sequence": 6,
-      "name": "Form Cup Preform",
-      "machine_family": "forming_press",
-      "setup_note": "PFD 60. Locate the hot upset preform in the forming dies and form the cup for piercing. Check forming height and ID. Use the approved ring-blank tooling, not finished-part dimensions.",
+      "name": "Piercing",
+      "machine_family": "press_630",
+      "setup_note": "Pierce the blank",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_RING_ROLL",
+      "op": "70",
+      "process_id": "ARGL_PRESS_FORGING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "outer_diameter",
+          "nominal": 170.0,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No pierced-blank dimensions are specified; carries forward the assumed 170 mm forming-stage preform diameter from op 60.",
+          "reason": "Piercing opens the center and does not intentionally change the preform outside diameter."
+        },
+        {
+          "name": "thickness",
+          "nominal": 18.3,
+          "tol_plus": 2.0,
+          "tol_minus": -2.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No pierced-blank thickness is specified; carries forward the assumed 18.3 mm forming-stage preform thickness from op 60.",
+          "reason": "Piercing opens the center and does not intentionally change the preform thickness."
+        },
+        {
+          "name": "inner_diameter",
+          "nominal": 128.0,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "No pierced-blank bore is specified; carries forward the assumed 128 mm pilot-cavity diameter from op 60 as the pierced opening size.",
+          "reason": "Piercing removes the remaining web to complete the opening at the pilot-cavity diameter."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "strokes_per_min",
+          "value": 8
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "forge_closed_die", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "press_forging",
+          "target_feature_ids": [],
+          "inputs": {
+            "outer_diameter": "170 ±3 mm (JUDGED)",
+            "thickness": "18.3 ±2 mm (JUDGED)",
+            "inner_diameter": "128 ±3 mm (JUDGED)",
+            "strokes_per_min": "8"
+          }
+        }
       ]
     },
     {
       "sequence": 7,
-      "name": "Pierce Preform",
-      "machine_family": "pierce_press",
-      "setup_note": "PFD 70. Locate the formed cup concentrically in the piercing die and pierce the center. Check piercing ID, burrs, total height and pierce slug weight. Segregate the piercing slug as scrap.",
+      "name": "Ring Rolling",
+      "machine_family": "ring_rolling_mill",
+      "setup_note": "Roll the ring",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_RING_ROLL",
+      "op": "80",
+      "process_id": "ARGL_RING_ROLLING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "outer_diameter",
+          "nominal": 233.8,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Drawing gear tip diameter 229.8 mm; selected 4.0 mm diametral machining allowance for the rolled blank.",
+          "reason": "The rolled blank is oversized from the gear tip diameter to provide machining stock."
+        },
+        {
+          "name": "inner_diameter",
+          "nominal": 192.6,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Drawing central bore diameter 196.6 mm; selected 4.0 mm diametral machining allowance for the rolled blank.",
+          "reason": "The bore is undersized so subsequent machining can bring it to the drawing dimension."
+        },
+        {
+          "name": "diameter",
+          "nominal": 213.2,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Selected from the rolled-blank outer diameter 233.8 mm and inner diameter 192.6 mm; this is their mean diameter.",
+          "reason": "The mean diameter represents the rolled ring size between its outer and inner diameters."
+        },
+        {
+          "name": "dimension",
+          "nominal": 20.6,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Selected from the rolled-blank outer diameter 233.8 mm and inner diameter 192.6 mm; this is half their diametral difference.",
+          "reason": "This radial section dimension represents the rolled blank wall thickness."
+        },
+        {
+          "name": "total_thickness",
+          "nominal": 26.385,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Drawing envelope length 22.385 mm; selected 2.0 mm axial machining allowance on each face.",
+          "reason": "The rolled blank is thicker than the finished envelope to leave stock for face machining."
+        },
+        {
+          "name": "blank_outer_diameter",
+          "nominal": 170.0,
+          "tol_plus": 3.0,
+          "tol_minus": -3.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "DERIVED",
+          "source": "FILLED ARGL_RING_ROLL op 70 outer_diameter = 170 mm, with +3/-3 mm tolerance.",
+          "reason": "This is the outer diameter of the pierced preform entering ring rolling."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "radial_growth_mm_per_s",
+          "unit": "mm/s",
+          "value": 6
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "pierce", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "ring_rolling",
+          "target_feature_ids": [],
+          "inputs": {
+            "outer_diameter": "233.8 ±3 mm (JUDGED)",
+            "inner_diameter": "192.6 ±3 mm (JUDGED)",
+            "diameter": "213.2 ±3 mm (JUDGED)",
+            "dimension": "20.6 ±3 mm (JUDGED)",
+            "total_thickness": "26.385 ±3 mm (JUDGED)",
+            "blank_outer_diameter": "170 ±3 mm (DERIVED)",
+            "radial_growth_mm_per_s": "6 mm/s"
+          }
+        }
       ]
     },
     {
       "sequence": 8,
-      "name": "Hot Ring Roll",
-      "machine_family": "ring_rolling_mill",
-      "setup_note": "PFD 80. Load the pierced preform over the rolling mandrel and roll one ring blank with 2 mm per side machining stock on the OD, bore and faces. Check rolling OD, ID, thickness and visual condition. Do not divide a rolled ring into multiple rings.",
+      "name": "Pre-Dispatch Inspection",
+      "machine_family": "surface_table",
+      "setup_note": "Inspect the ring before dispatch",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_RING_ROLL",
+      "op": "90",
+      "process_id": "ARGL_MANUAL_INSPECTION",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "ring_roll", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspection",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
       "sequence": 9,
-      "name": "Inspect Rolled Blank",
-      "machine_family": "inspection",
-      "setup_note": "PFD 90. Support the cooled ring without distortion and inspect OD, ID, thickness and visual defects before dispatch. Maintain billet-to-ring heat traceability.",
+      "name": "Despatch",
+      "machine_family": "logistics",
+      "setup_note": "Despatch the ring blank",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
-      ]
+      "route": "ARGL_RING_ROLL",
+      "op": "100",
+      "process_id": "ARGL_DESPATCH",
+      "status": "skipped",
+      "skip_reason": "not costed",
+      "sub_operations": []
     },
     {
       "sequence": 10,
-      "name": "Release Blank to Machining",
+      "name": "BLANK MATERIAL RECEIVING & INSPECTION",
       "machine_family": "inspection",
-      "setup_note": "PFD 100. Verify the accepted blank identification and release the rolled ring to the machining traveler. The road transport in the PFD is a plant-to-plant move that carries no cycle time here; it belongs in logistics.",
+      "setup_note": "Receive the ring blank and inspect it",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
-      ]
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "10",
+      "process_id": "ARGL_RECEIVING_INSPECTION",
+      "status": "skipped",
+      "skip_reason": "not costed",
+      "sub_operations": []
     },
     {
       "sequence": 11,
-      "name": "Blank Receiving and Inspection",
-      "machine_family": "inspection",
-      "setup_note": "Op 10. Receive the rolled ring at machining and check material grade, isothermally annealed ferrite-pearlite microstructure, hardness (152-201 HB), OD, ID, thickness, corner radius and visual defects such as cracks, burrs and surface defects.",
+      "name": "ROUGH TURNING-1",
+      "machine_family": "cnc_lathe_lmw",
+      "setup_note": "Rough turn the bore, width, and groove",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "20",
+      "process_id": "ARGL_CNC_TURNING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "inner_diameter",
+          "nominal": 194.6,
+          "tol_plus": 1.0,
+          "tol_minus": -1.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Central bore Ø196.6 H8 in Detail Z; rough-turn allowance selected to leave material for op 40 and hard turning at op 110.",
+          "reason": "The rough bore is kept undersize so the subsequent turning and hard-turning operations can finish it."
+        },
+        {
+          "name": "width",
+          "nominal": 22.2,
+          "tol_plus": 1.0,
+          "tol_minus": -1.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Finished axial envelope 22.385 mm (G16); rough-turn width allowance selected for subsequent face turning.",
+          "reason": "This rough width leaves face stock for the later turning operations."
+        },
+        {
+          "name": "groove_diameter",
+          "nominal": 199.25,
+          "tol_plus": 1.0,
+          "tol_minus": -1.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Stepped bore land Ø201.25 ±0.1 mm (G8); selected an undersize rough diameter for subsequent turning.",
+          "reason": "The rough groove diameter is undersize to leave material for finish turning and hard turning."
+        },
+        {
+          "name": "groove_depth",
+          "nominal": 2.3,
+          "tol_plus": 0.5,
+          "tol_minus": -0.5,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Stepped bore geometry in Detail Y; rough depth selected below the later turned depth.",
+          "reason": "The rough groove is left shallow for the later turning operation to establish its final depth."
+        },
+        {
+          "name": "step_depth",
+          "nominal": 2.3,
+          "tol_plus": 0.5,
+          "tol_minus": -0.5,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Bore-step geometry in Details Y and Z; rough depth selected to leave stock for later turning.",
+          "reason": "The rough step depth leaves material for the subsequent bore and step finishing."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 300,
+          "high": 350
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.25,
+          "high": 0.35
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 8,
+          "high": 12
+        },
+        {
+          "name": "coolant_concentration",
+          "unit": "%",
+          "low": 4,
+          "high": 7
+        },
+        {
+          "name": "insert_change",
+          "unit": "part/edge",
+          "value": 60
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_hard",
+          "unit": "mm",
+          "value": 0.2,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] },
-        { "sequence": 2, "operation_type": "hardness_test", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_turning",
+          "target_feature_ids": [],
+          "inputs": {
+            "inner_diameter": "194.6 ±1 mm (JUDGED)",
+            "width": "22.2 ±1 mm (JUDGED)",
+            "groove_diameter": "199.25 ±1 mm (JUDGED)",
+            "groove_depth": "2.3 ±0.5 mm (JUDGED)",
+            "step_depth": "2.3 ±0.5 mm (JUDGED)",
+            "rpm": "300–350",
+            "feed": "0.25–0.35 mm/rev",
+            "clamping_pressure": "8–12 kg/cm2",
+            "coolant_concentration": "4–7 %",
+            "insert_change": "60 part/edge",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm",
+            "depth_of_cut_hard": "0.2 mm"
+          }
+        }
       ]
     },
     {
       "sequence": 12,
-      "name": "Transport 10.1 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the inspected blanks on a trolley with identification tag to rough turning.",
+      "name": "ROUGH TURNING-2",
+      "machine_family": "cnc_lathe_lmw",
+      "setup_note": "Rough turn the outside, step, and faces",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "30",
+      "process_id": "ARGL_CNC_TURNING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "outer_diameter",
+          "nominal": 218.6,
+          "tol_plus": 1.0,
+          "tol_minus": -1.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Outer cylindrical land Ø216.2 ±0.2 mm (G9); 2.0 mm diametral roughing allowance selected ahead of turning.",
+          "reason": "The rough outside diameter leaves stock for the later turning operations."
+        },
+        {
+          "name": "step_diameter",
+          "nominal": 216.1,
+          "tol_plus": 1.0,
+          "tol_minus": -1.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Inclined outer segment Ø213.7 ±0.2 mm (G10); roughing allowance selected ahead of turning.",
+          "reason": "The rough step diameter leaves stock for the later turning operations."
+        },
+        {
+          "name": "step_width",
+          "nominal": 4.785,
+          "tol_plus": 0.5,
+          "tol_minus": -0.5,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Outer cylindrical land length 4.185 mm (G9); rough width allowance selected for later turning.",
+          "reason": "The rough step width leaves axial stock for the finishing turn."
+        },
+        {
+          "name": "total_width",
+          "nominal": 21.8,
+          "tol_plus": 1.0,
+          "tol_minus": -1.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Axial dimension 19.4 mm (Detail Y, B1); rough width allowance selected for later face turning.",
+          "reason": "The rough total width leaves material for the subsequent face-turning operations."
+        },
+        {
+          "name": "chamfer_length",
+          "nominal": 4.6,
+          "tol_plus": 0.5,
+          "tol_minus": -0.5,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Left internal entry chamfer 3.6 ±0.2 mm × 30° (G15); rough chamfer allowance selected.",
+          "reason": "The rough chamfer is left oversize for later turning to the drawing dimension."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 300,
+          "high": 350
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.25,
+          "high": 0.35
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 8,
+          "high": 12
+        },
+        {
+          "name": "coolant_concentration",
+          "unit": "%",
+          "low": 4,
+          "high": 7
+        },
+        {
+          "name": "insert_change",
+          "unit": "part/edge",
+          "value": 60
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_hard",
+          "unit": "mm",
+          "value": 0.2,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_turning",
+          "target_feature_ids": [],
+          "inputs": {
+            "outer_diameter": "218.6 ±1 mm (JUDGED)",
+            "step_diameter": "216.1 ±1 mm (JUDGED)",
+            "step_width": "4.785 ±0.5 mm (JUDGED)",
+            "total_width": "21.8 ±1 mm (JUDGED)",
+            "chamfer_length": "4.6 ±0.5 mm (JUDGED)",
+            "rpm": "300–350",
+            "feed": "0.25–0.35 mm/rev",
+            "clamping_pressure": "8–12 kg/cm2",
+            "coolant_concentration": "4–7 %",
+            "insert_change": "60 part/edge",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm",
+            "depth_of_cut_hard": "0.2 mm"
+          }
+        }
       ]
     },
     {
       "sequence": 13,
-      "name": "Rough Turn 1 — Bore and Datum Face",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Op 156.1. Grip the rolled ring on its OD in soft jaws. Rough the bore with a TNMG160408 insert at 300-350 rpm and 0.25-0.35 mm/rev, leaving finishing stock, then face the datum-A side and cut the left internal entry chamfer. Check ID, ID ovality, width, flatness and visual finish.",
-      "datum_references": ["A"],
-      "material_machinability": "medium",
+      "name": "TURNING-1",
+      "machine_family": "cnc_lathe_lmw",
+      "setup_note": "Turn the bore and thickness",
+      "datum_references": [],
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "40",
+      "process_id": "ARGL_CNC_TURNING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "inner_diameter",
+          "nominal": 196.2,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Central bore Ø196.6 H8 in Detail Z; 0.4 mm diametral allowance retained for hard turning.",
+          "reason": "This turning stage sizes the bore close to nominal while retaining stock for hard turning."
+        },
+        {
+          "name": "step_depth",
+          "nominal": 2.6,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Bore-step geometry in Details Y and Z; allowance retained for the later hard-turning operation.",
+          "reason": "The step is left slightly short of its final depth to retain finishing stock."
+        },
+        {
+          "name": "total_thickness",
+          "nominal": 20.2,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Axial dimension 19.4 mm (Detail Y, B1); allowance retained for subsequent face turning and hard turning.",
+          "reason": "This turning stage leaves axial stock for the later face-finishing operations."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 300,
+          "high": 350
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.25,
+          "high": 0.35
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 8,
+          "high": 12
+        },
+        {
+          "name": "coolant_concentration",
+          "unit": "%",
+          "low": 4,
+          "high": 7
+        },
+        {
+          "name": "insert_change",
+          "unit": "part/edge",
+          "value": 60
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_hard",
+          "unit": "mm",
+          "value": 0.2,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "face_turn", "target_feature_ids": ["F15"] },
-        { "sequence": 2, "operation_type": "rough_bore_id", "target_feature_ids": ["F22", "F24"] },
-        { "sequence": 3, "operation_type": "rough_bore_id", "target_feature_ids": ["F23"] },
-        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F08"] },
-        { "sequence": 5, "operation_type": "chamfer_turn", "target_feature_ids": ["F16"] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_turning",
+          "target_feature_ids": [],
+          "inputs": {
+            "inner_diameter": "196.2 ±0.2 mm (JUDGED)",
+            "step_depth": "2.6 ±0.2 mm (JUDGED)",
+            "total_thickness": "20.2 ±0.2 mm (JUDGED)",
+            "rpm": "300–350",
+            "feed": "0.25–0.35 mm/rev",
+            "clamping_pressure": "8–12 kg/cm2",
+            "coolant_concentration": "4–7 %",
+            "insert_change": "60 part/edge",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm",
+            "depth_of_cut_hard": "0.2 mm"
+          }
+        }
       ]
     },
     {
       "sequence": 14,
-      "name": "Transport 156.1.1 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the roughed rings on a trolley with identification tag to the second rough-turning setup.",
+      "name": "TURNING-2",
+      "machine_family": "cnc_lathe_lmw",
+      "setup_note": "Turn the outside, step, and groove",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "50",
+      "process_id": "ARGL_CNC_TURNING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "groove_depth",
+          "nominal": 2.8,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Groove/step geometry in Detail Y; selected a finishing depth after the rough depth at op 20 and with allowance for final hard turning.",
+          "reason": "This later turning stage deepens the feature beyond its rough cut while retaining a small finishing allowance."
+        },
+        {
+          "name": "outer_diameter",
+          "nominal": 216.6,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Outer cylindrical land Ø216.2 ±0.2 mm (G9); 0.4 mm diametral allowance retained for hard turning.",
+          "reason": "The pre-heat-treatment turn leaves stock for the later hard-turning operation."
+        },
+        {
+          "name": "step_diameter",
+          "nominal": 214.1,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Inclined outer segment Ø213.7 ±0.2 mm (G10); 0.4 mm diametral allowance retained for hard turning.",
+          "reason": "The turned step remains oversize so hard turning can establish the final diameter."
+        },
+        {
+          "name": "step_width",
+          "nominal": 4.385,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Outer cylindrical land length 4.185 mm (G9); axial allowance retained for later hard turning.",
+          "reason": "The turned land retains a small axial allowance for hard finishing."
+        },
+        {
+          "name": "total_width",
+          "nominal": 19.8,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Axial dimension 19.4 mm (Detail Y, B1); allowance retained for hard turning.",
+          "reason": "The pre-heat-treatment width leaves stock for final face finishing after heat treatment."
+        },
+        {
+          "name": "chamfer_length",
+          "nominal": 3.8,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Left internal entry chamfer 3.6 ±0.2 mm × 30° (G15); allowance retained for hard turning.",
+          "reason": "The chamfer is left slightly oversize for the later hard-turning operation."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 300,
+          "high": 350
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.25,
+          "high": 0.35
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 8,
+          "high": 12
+        },
+        {
+          "name": "coolant_concentration",
+          "unit": "%",
+          "low": 4,
+          "high": 7
+        },
+        {
+          "name": "insert_change",
+          "unit": "part/edge",
+          "value": 60
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_hard",
+          "unit": "mm",
+          "value": 0.2,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_turning",
+          "target_feature_ids": [],
+          "inputs": {
+            "groove_depth": "2.8 ±0.2 mm (JUDGED)",
+            "outer_diameter": "216.6 ±0.2 mm (JUDGED)",
+            "step_diameter": "214.1 ±0.2 mm (JUDGED)",
+            "step_width": "4.385 ±0.2 mm (JUDGED)",
+            "total_width": "19.8 ±0.2 mm (JUDGED)",
+            "chamfer_length": "3.8 ±0.2 mm (JUDGED)",
+            "rpm": "300–350",
+            "feed": "0.25–0.35 mm/rev",
+            "clamping_pressure": "8–12 kg/cm2",
+            "coolant_concentration": "4–7 %",
+            "insert_change": "60 part/edge",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm",
+            "depth_of_cut_hard": "0.2 mm"
+          }
+        }
       ]
     },
     {
       "sequence": 15,
-      "name": "Rough Turn 2 — OD, Steps and Second Face",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Op 156.2. Reverse onto the roughed bore and rough the tooth-blank OD, the Ø216.2 land and the tapered segment, leaving finishing stock. Face the shoulder and right-hand faces. Check OD concentricity and ovality, step diameters and widths, total width, parallelism and flatness.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "medium",
+      "name": "HOBBING",
+      "machine_family": "gear_hobber",
+      "setup_note": "Hob the teeth",
+      "datum_references": [],
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "60",
+      "process_id": "ARGL_HOBBING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "number_of_teeth",
+          "nominal": 151.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "",
+          "status": "FOUND",
+          "source": "HELICAL GEAR HOBBING DATA table: NUMBER OF TEETH z = 151.",
+          "reason": "The hob cuts the 151 teeth specified for the gear."
+        },
+        {
+          "name": "normal_module",
+          "nominal": 1.332,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "HELICAL GEAR HOBBING DATA table: NORMAL MODULE mn = 1.332 mm.",
+          "reason": "The specified normal module sets the tooth size for hobbing."
+        },
+        {
+          "name": "face_width",
+          "nominal": 15.4,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "HELICAL GEAR HOBBING DATA table: FACE WIDTH b = (15.4) mm.",
+          "reason": "The hob cuts the gear across its specified face width."
+        },
+        {
+          "name": "helix_angle",
+          "nominal": 27.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "deg",
+          "status": "FOUND",
+          "source": "HELICAL GEAR HOBBING DATA table: HELIX ANGLE β = 27°.",
+          "reason": "The specified helix angle defines the helical tooth direction for hobbing."
+        },
+        {
+          "name": "hob_travel_length",
+          "nominal": 19.4,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "",
+          "status": "ASSUMED",
+          "source": "Face width b = 15.4 mm from the HELICAL GEAR HOBBING DATA table; hob approach and overtravel are not specified, so assumed 2 mm additional travel at each end.",
+          "reason": "The assumed 2 mm approach and exit clearances give a hob travel length of 15.4 + 2 + 2 = 19.4 mm."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "hob_starts",
+          "value": 1
+        },
+        {
+          "name": "hob_rpm",
+          "value": 380
+        },
+        {
+          "name": "axial_feed",
+          "unit": "mm/rev",
+          "value": 1.2
+        },
+        {
+          "name": "hob_shifting",
+          "value": 2
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 65,
+          "high": 75
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "rough_turn_od", "target_feature_ids": ["F01"] },
-        { "sequence": 2, "operation_type": "rough_turn_od", "target_feature_ids": ["F13"] },
-        { "sequence": 3, "operation_type": "rough_turn_od", "target_feature_ids": ["F10"] },
-        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F05"] },
-        { "sequence": 5, "operation_type": "face_turn", "target_feature_ids": ["F17", "F18", "F19"] },
-        { "sequence": 6, "operation_type": "face_turn", "target_feature_ids": ["F14"] }
+        {
+          "sequence": 1,
+          "operation_type": "hobbing",
+          "target_feature_ids": [],
+          "inputs": {
+            "number_of_teeth": "151",
+            "normal_module": "1.332 mm",
+            "face_width": "15.4 mm",
+            "helix_angle": "27 deg",
+            "hob_travel_length": "19.4 (ASSUMED)",
+            "hob_starts": "1",
+            "hob_rpm": "380",
+            "axial_feed": "1.2 mm/rev",
+            "hob_shifting": "2",
+            "clamping_pressure": "65–75 kg/cm2"
+          }
+        }
       ]
     },
     {
       "sequence": 16,
-      "name": "Transport 156.2.1 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the roughed rings on a trolley with identification tag to turning 1.",
+      "name": "DEBURRING ROTATRY",
+      "machine_family": "rotary_deburring_machine",
+      "setup_note": "Deburr the edges",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "70",
+      "process_id": "ARGL_DEBURRING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "number_of_teeth",
+          "nominal": 151.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "",
+          "status": "FOUND",
+          "source": "HELICAL GEAR HOBBING DATA table: NUMBER OF TEETH z = 151.",
+          "reason": "Deburring works around the ring gear's 151 teeth."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "seconds_per_tooth",
+          "unit": "s",
+          "value": 1.5
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "deburring",
+          "target_feature_ids": [],
+          "inputs": {
+            "number_of_teeth": "151",
+            "seconds_per_tooth": "1.5 s"
+          }
+        }
       ]
     },
     {
       "sequence": 17,
-      "name": "Turn 1 — Soft Finish Bore",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Op 170.2. Semi-finish both bore diameters and the internal shoulder chamfer, leaving the post-carbonitriding hard-turning stock. Do not hone. Check ID, ID ovality and ID concentricity.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "medium",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "semi_finish_bore_id", "target_feature_ids": ["F22", "F24"] },
-        { "sequence": 2, "operation_type": "semi_finish_bore_id", "target_feature_ids": ["F23"] },
-        { "sequence": 3, "operation_type": "chamfer_turn", "target_feature_ids": ["F07"] }
-      ]
+      "name": "CARBONITRIDING (OSP)",
+      "machine_family": "outside_process",
+      "setup_note": "Case harden the ring by carbonitriding (outside process)",
+      "datum_references": [],
+      "in_house": false,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "80",
+      "process_id": null,
+      "status": "skipped",
+      "skip_reason": "outside process",
+      "sub_operations": []
     },
     {
       "sequence": 18,
-      "name": "Transport 170.2.1 — Gantry",
-      "machine_family": "gantry",
-      "setup_note": "Move the rings through the gantry to turning 2.",
+      "name": "CARBONITRIDING (OSP) RECEIVING INSPECTION",
+      "machine_family": "surface_table",
+      "setup_note": "Inspect the ring after carbonitriding",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "90",
+      "process_id": "ARGL_MANUAL_INSPECTION",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspection",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
       "sequence": 19,
-      "name": "Turn 2 — Soft Finish OD",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Op 170.4. Mount on the finished bore and finish the soft OD, land and taper ahead of hobbing, with hard-turning stock left. The tooth tip diameter is set later. Check OD ovality, OD and step runout with respect to the ID, step width, total width, chamfers, parallelism and flatness.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "medium",
+      "name": "HARD TURNING-1",
+      "machine_family": "cnc_lathe_lmw",
+      "setup_note": "Hard turn the bore and step",
+      "datum_references": [],
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "110",
+      "process_id": "ARGL_CNC_TURNING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "inner_diameter",
+          "nominal": 196.6,
+          "tol_plus": 0.072,
+          "tol_minus": 0.0,
+          "fit": "H8",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Detail Z: “Ø196.6 H8 (+0.072/0)”.",
+          "reason": "Hard turning finishes the central bore to its specified H8 size."
+        },
+        {
+          "name": "total_width",
+          "nominal": 19.4,
+          "tol_plus": 0.25,
+          "tol_minus": -0.25,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Detail Y, B1: “19.4”; general dimension tolerance ±0.25 mm per drawing note.",
+          "reason": "This hard-turning stage finishes the specified axial width."
+        },
+        {
+          "name": "id_step_width",
+          "nominal": 2.8,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Detail Y, C-2: “2.8 ±0.1”.",
+          "reason": "The bore-step width is finished to its printed dimension."
+        },
+        {
+          "name": "step_inner_diameter",
+          "nominal": 201.25,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "G8: left-hand bore land “Ø201.25 ±0.1 mm”.",
+          "reason": "Hard turning finishes the stepped bore land to its specified diameter."
+        },
+        {
+          "name": "chamfer",
+          "nominal": 3.6,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Detail Y, C-22: “3.6 ±0.2”; G15 specifies the 30° chamfer.",
+          "reason": "The hard-turning operation finishes the internal entry chamfer to the drawing size."
+        },
+        {
+          "name": "chamfer_2",
+          "nominal": 0.5,
+          "tol_plus": 0.15,
+          "tol_minus": -0.15,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Detail Y, C-15: “0.5 ±0.15 × 30°”.",
+          "reason": "The hard-turning operation finishes this chamfer to the printed size."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 300,
+          "high": 350
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.25,
+          "high": 0.35
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 8,
+          "high": 12
+        },
+        {
+          "name": "coolant_concentration",
+          "unit": "%",
+          "low": 4,
+          "high": 7
+        },
+        {
+          "name": "insert_change",
+          "unit": "part/edge",
+          "value": 60
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_hard",
+          "unit": "mm",
+          "value": 0.2,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "finish_turn_od", "target_feature_ids": ["F01"] },
-        { "sequence": 2, "operation_type": "finish_turn_od", "target_feature_ids": ["F13"] },
-        { "sequence": 3, "operation_type": "turn_taper", "target_feature_ids": ["F10"] },
-        { "sequence": 4, "operation_type": "chamfer_turn", "target_feature_ids": ["F09"] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_turning",
+          "target_feature_ids": [],
+          "inputs": {
+            "inner_diameter": "196.6 +0.072/0 mm H8",
+            "total_width": "19.4 ±0.25 mm",
+            "id_step_width": "2.8 ±0.1 mm",
+            "step_inner_diameter": "201.25 ±0.1 mm",
+            "chamfer": "3.6 ±0.2 mm",
+            "chamfer_2": "0.5 ±0.15 mm",
+            "rpm": "300–350",
+            "feed": "0.25–0.35 mm/rev",
+            "clamping_pressure": "8–12 kg/cm2",
+            "coolant_concentration": "4–7 %",
+            "insert_change": "60 part/edge",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm",
+            "depth_of_cut_hard": "0.2 mm"
+          }
+        }
       ]
     },
     {
       "sequence": 20,
-      "name": "Transport 170.4.1 — Conveyor",
-      "machine_family": "conveyor",
-      "setup_note": "Convey the turned rings to the hobbing machine.",
+      "name": "HARD TURNING-2",
+      "machine_family": "cnc_lathe_lmw",
+      "setup_note": "Hard turn the step diameters and axial sizes",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "120",
+      "process_id": "ARGL_CNC_TURNING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "dimension_1",
+          "nominal": 4.185,
+          "tol_plus": 0.25,
+          "tol_minus": -0.25,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "G9: outer cylindrical land length “4.185 mm”; general dimension tolerance ±0.25 mm per drawing note.",
+          "reason": "Hard turning finishes the axial length of the outer cylindrical land."
+        },
+        {
+          "name": "dimension_2_from_id_step_face",
+          "nominal": 15.4,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Detail Y, C-21: “15.4 ±0.1”.",
+          "reason": "This axial dimension is finished from the ID step face to the indicated face."
+        },
+        {
+          "name": "dimension_3",
+          "nominal": 2.8,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "G10: left inclined outer segment length “2.8 ±0.1 mm”.",
+          "reason": "Hard turning establishes the specified axial length of the inclined outer segment."
+        },
+        {
+          "name": "dimension_4",
+          "nominal": 7.9,
+          "tol_plus": 0.25,
+          "tol_minus": -0.25,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "G12: datum A end-face zone Z position “7.9 mm”; general dimension tolerance ±0.25 mm per drawing note.",
+          "reason": "This hard-turning stage establishes the indicated axial face position."
+        },
+        {
+          "name": "step_diameter_1",
+          "nominal": 216.2,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "G9: outer cylindrical land “Ø216.2 ±0.2 mm”.",
+          "reason": "Hard turning finishes the outer cylindrical land to its specified diameter."
+        },
+        {
+          "name": "step_diameter_2",
+          "nominal": 213.7,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "G10: left inclined outer segment “Ø213.7 ±0.2 mm”.",
+          "reason": "Hard turning finishes the second step diameter to its specified size."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 300,
+          "high": 350
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.25,
+          "high": 0.35
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 8,
+          "high": 12
+        },
+        {
+          "name": "coolant_concentration",
+          "unit": "%",
+          "low": 4,
+          "high": 7
+        },
+        {
+          "name": "insert_change",
+          "unit": "part/edge",
+          "value": 60
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_hard",
+          "unit": "mm",
+          "value": 0.2,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_turning",
+          "target_feature_ids": [],
+          "inputs": {
+            "dimension_1": "4.185 ±0.25 mm",
+            "dimension_2_from_id_step_face": "15.4 ±0.1 mm",
+            "dimension_3": "2.8 ±0.1 mm",
+            "dimension_4": "7.9 ±0.25 mm",
+            "step_diameter_1": "216.2 ±0.2 mm",
+            "step_diameter_2": "213.7 ±0.2 mm",
+            "rpm": "300–350",
+            "feed": "0.25–0.35 mm/rev",
+            "clamping_pressure": "8–12 kg/cm2",
+            "coolant_concentration": "4–7 %",
+            "insert_change": "60 part/edge",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm",
+            "depth_of_cut_hard": "0.2 mm"
+          }
+        }
       ]
     },
     {
       "sequence": 21,
-      "name": "Hob Helical Teeth",
-      "machine_family": "gear_hobber",
-      "setup_note": "Op 180.1. Locate the soft-turned ring on its bore with datum A against a positive axial stop, using low-distortion mandrel clamping. Hob the 151-tooth right-hand helical gear to ISO 1328 class 10 with the approved rack profile, leaving grinding stock on the flanks. The hob profile forms the root fillet and tip chamfer. Check number of teeth, tip diameter, OD taper, PCD runout, profile, helix, pitch, DOP, root diameter, root fillet and tip chamfer.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "medium",
+      "name": "EXTERNAL GEAR GRINDING",
+      "machine_family": "external_gear_grinder",
+      "setup_note": "Grind the gear teeth",
+      "datum_references": [],
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "130",
+      "process_id": "ARGL_GEAR_GRINDING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "number_of_teeth",
+          "nominal": 151.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "",
+          "status": "FOUND",
+          "source": "HELICAL GEAR HOBBING DATA table: NUMBER OF TEETH z = 151.",
+          "reason": "The gear grinding operation works on the drawing-specified 151 teeth."
+        },
+        {
+          "name": "face_width",
+          "nominal": 15.4,
+          "tol_plus": 0.25,
+          "tol_minus": -0.25,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "HELICAL GEAR HOBBING DATA table: FACE WIDTH b = (15.4) mm; general dimension tolerance ±0.25 mm per drawing note.",
+          "reason": "The grinder processes the full specified 15.4 mm gear face width."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "stock_per_flank",
+          "unit": "mm",
+          "value": 0.12
+        },
+        {
+          "name": "number_of_passes",
+          "value": 2
+        },
+        {
+          "name": "axial_feed",
+          "unit": "mm/min",
+          "value": 80
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "hob_teeth", "target_feature_ids": ["F01"] }
+        {
+          "sequence": 1,
+          "operation_type": "gear_grinding",
+          "target_feature_ids": [],
+          "inputs": {
+            "number_of_teeth": "151",
+            "face_width": "15.4 ±0.25 mm",
+            "stock_per_flank": "0.12 mm",
+            "number_of_passes": "2",
+            "axial_feed": "80 mm/min"
+          }
+        }
       ]
     },
     {
       "sequence": 22,
-      "name": "Transport 180.1.1 — Conveyor",
-      "machine_family": "conveyor",
-      "setup_note": "Convey the hobbed rings to rotary deburring.",
+      "name": "PUNCHING (LASER)",
+      "machine_family": "laser_marker",
+      "setup_note": "Laser mark the part",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "140",
+      "process_id": "ARGL_LASER_MARKING",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "laser_marking",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
       "sequence": 23,
-      "name": "Rotary Deburr",
-      "machine_family": "rotary_deburring_machine",
-      "setup_note": "Op 200.1. Rotary-deburr both faces and the tooth flanks of the hobbed ring and break the tooth edges on both sides before carbonitriding. This is the only deburr, and it happens before heat treatment.",
+      "name": "FINAL INSPECTION",
+      "machine_family": "surface_table",
+      "setup_note": "Final inspection",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "150",
+      "process_id": "ARGL_MANUAL_INSPECTION",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "deburr", "target_feature_ids": ["F25"] }
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspection",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
       "sequence": 24,
-      "name": "Transport 200.1.1 — Bin Vehicle",
-      "machine_family": "bin_vehicle",
-      "setup_note": "Load the deburred rings into a bin and move them by vehicle to the outside carbonitriding processor.",
+      "name": "MPI",
+      "machine_family": "mpi_bench",
+      "setup_note": "Magnetic particle inspection",
       "datum_references": [],
-      "material_machinability": "medium",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "160",
+      "process_id": "ARGL_MPI",
+      "status": "shop_only",
+      "shop_inputs": [
+        {
+          "name": "current",
+          "unit": "kA",
+          "low": 3.5,
+          "high": 4.0
+        },
+        {
+          "name": "air_pressure",
+          "unit": "kg/cm2",
+          "low": 3,
+          "high": 5
+        },
+        {
+          "name": "fluorescent_powder",
+          "value": "Magnaglo (MG410)"
+        },
+        {
+          "name": "carrier",
+          "value": "Magna Oil"
+        },
+        {
+          "name": "powder_concentration",
+          "unit": "g/L",
+          "low": 2.0,
+          "high": 3.0
+        },
+        {
+          "name": "ultraviolet_light",
+          "unit": "µW/cm2",
+          "low": 1000
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "mpi",
+          "target_feature_ids": [],
+          "inputs": {
+            "current": "3.5–4 kA",
+            "air_pressure": "3–5 kg/cm2",
+            "fluorescent_powder": "Magnaglo (MG410)",
+            "carrier": "Magna Oil",
+            "powder_concentration": "2–3 g/L",
+            "ultraviolet_light": "≥1000 µW/cm2"
+          }
+        }
       ]
     },
     {
       "sequence": 25,
-      "name": "Carbonitriding (Outside)",
-      "machine_family": "outside_vendor",
-      "setup_note": "Op 230.6. Send the deburred ring to the approved outside heat-treatment supplier for carbonitriding. Areas ① and ② must stay free of carbonitriding. Required result: surface hardness 680-850 HV10, case depth at M1, M2 and M4 as per the drawing, core hardness at M3 320-450 HV30, no cracks and no burn marks.",
+      "name": "CSL-1 (VALID FOR 3 MONTHS)",
+      "machine_family": "surface_table",
+      "setup_note": "Customer safe-launch (CSL-1) inspection, valid for 3 months",
       "datum_references": [],
-      "material_machinability": "medium",
-      "in_house": false,
-      "outside_process": "carbonitriding",
+      "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "170",
+      "process_id": "ARGL_MANUAL_INSPECTION",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "carbonitride", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspection",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
       "sequence": 26,
-      "name": "Transport 230.6.1 — Bin Vehicle",
-      "machine_family": "bin_vehicle",
-      "setup_note": "Receive the carbonitrided rings from the outside processor by vehicle in bin.",
+      "name": "WASHING",
+      "machine_family": "washing_machine",
+      "setup_note": "Wash the parts",
       "datum_references": [],
-      "material_machinability": "hardened",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "180",
+      "process_id": "ARGL_WASHING",
+      "status": "shop_only",
+      "shop_inputs": [
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "low": 70
+        },
+        {
+          "name": "concentration",
+          "unit": "%",
+          "low": 2,
+          "high": 4
+        },
+        {
+          "name": "pressure",
+          "unit": "kg/cm2",
+          "low": 4,
+          "high": 6
+        },
+        {
+          "name": "parts_per_cycle",
+          "value": 26
+        },
+        {
+          "name": "throughput",
+          "unit": "parts/h",
+          "high": 300
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "washing",
+          "target_feature_ids": [],
+          "inputs": {
+            "temperature": "≥70 °C",
+            "concentration": "2–4 %",
+            "pressure": "4–6 kg/cm2",
+            "parts_per_cycle": "26",
+            "throughput": "≤300 parts/h"
+          }
+        }
       ]
     },
     {
       "sequence": 27,
-      "name": "Carbonitriding Receiving Inspection",
-      "machine_family": "inspection",
-      "setup_note": "Op 230.6.2. Verify surface hardness, effective case depth at M1, M2 and M4, core hardness at M3, microstructure, cracks, burn marks and that areas ① and ② stayed uncarbonitrided. Inspection only; no grinding here.",
+      "name": "OILING, PACKING & LABELING",
+      "machine_family": "auto_oil_spinning",
+      "setup_note": "Oil, pack and label the parts",
       "datum_references": [],
-      "material_machinability": "hardened",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "190",
+      "process_id": "ARGL_OILING_PACKING_LABELING",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "hardness_test", "target_feature_ids": [] },
-        { "sequence": 2, "operation_type": "manual_inspect", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "oiling_packing_labeling",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
       "sequence": 28,
-      "name": "Transport 230.6.3 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the accepted rings on a trolley with identification tag to ovality checking.",
+      "name": "DOCK AUDIT",
+      "machine_family": "surface_table",
+      "setup_note": "Dock audit before dispatch",
       "datum_references": [],
-      "material_machinability": "hardened",
       "in_house": true,
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "200",
+      "process_id": "ARGL_MANUAL_INSPECTION",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspection",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
       "sequence": 29,
-      "name": "OD and ID Ovality Check and Correction",
-      "machine_family": "ovality_correction",
-      "setup_note": "Op 280.3. Measure OD and ID ovality after carbonitriding without radial clamping and correct any ring over the limit before hard turning. This is an inspection and correction step, not a grind.",
+      "name": "DISPATCH",
+      "machine_family": "logistics",
+      "setup_note": "Dispatch the parts",
       "datum_references": [],
-      "material_machinability": "hardened",
       "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "straighten", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 30,
-      "name": "Transport 280.3.1 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the corrected rings on a trolley with identification tag to hard turning 1.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 31,
-      "name": "Hard Turn 1 — Bore and Faces",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Op 282.1. Grip in soft jaws and hard-turn the bores to the final size, ID step and datum faces, and re-cut the internal chamfers. Same insert and 300-350 rpm window as the soft turns. Check ID (Ø196.6 H8), ID ovality, ID taper, radial width HMAX-HMIN at six locations, total width, ID step width, position, flatness, parallelism and surface roughness.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "finish_bore_id", "target_feature_ids": ["F22", "F24"] },
-        { "sequence": 2, "operation_type": "finish_bore_id", "target_feature_ids": ["F23"] },
-        { "sequence": 3, "operation_type": "face_turn", "target_feature_ids": ["F15"] },
-        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F08"] },
-        { "sequence": 5, "operation_type": "chamfer_turn", "target_feature_ids": ["F16"] },
-        { "sequence": 6, "operation_type": "chamfer_turn", "target_feature_ids": ["F07"] }
-      ]
-    },
-    {
-      "sequence": 32,
-      "name": "Transport 282.1.1 — Conveyor",
-      "machine_family": "conveyor",
-      "setup_note": "Convey the rings to hard turning 2.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 33,
-      "name": "Hard Turn 2 — OD, Taper and Faces",
-      "machine_family": "cnc_lathe",
-      "setup_note": "Op 282.2. Mount on the hard-turned bore and hard-turn the tooth tip diameter, the Ø216.2 land, the tapered segment, the shoulder and right-hand faces, and break the inner right edge. Check dimensions, positions, step diameters, runout, flatness, parallelism, radii and surface roughness. No OD or face grinding follows.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "finish_turn_od", "target_feature_ids": ["F01"] },
-        { "sequence": 2, "operation_type": "finish_turn_od", "target_feature_ids": ["F13"] },
-        { "sequence": 3, "operation_type": "turn_taper", "target_feature_ids": ["F10"] },
-        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F05"] },
-        { "sequence": 5, "operation_type": "face_turn", "target_feature_ids": ["F17", "F18", "F19"] },
-        { "sequence": 6, "operation_type": "face_turn", "target_feature_ids": ["F14"] },
-        { "sequence": 7, "operation_type": "chamfer_turn", "target_feature_ids": ["F09"] }
-      ]
-    },
-    {
-      "sequence": 34,
-      "name": "Transport 282.2.1 — Conveyor",
-      "machine_family": "conveyor",
-      "setup_note": "Convey the rings to external gear grinding.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 35,
-      "name": "External Gear Grinding",
-      "machine_family": "gear_grinder",
-      "setup_note": "Op 285.1. Locate on the hard-turned bore and datum A using distortion-controlled mandrel clamping. Generating-grind the helical tooth flanks to ISO 1328 class 10, holding the final case depth. Check profile, helix, pitch, runout, DOP, root diameter, flank and root roughness and visual defects.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "grind_teeth", "target_feature_ids": ["F01"] }
-      ]
-    },
-    {
-      "sequence": 36,
-      "name": "Transport 285.1.1 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the ground rings on a trolley with identification tag to laser marking.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 37,
-      "name": "Laser Marking",
-      "machine_family": "laser_marker",
-      "setup_note": "Op 290. Locate the ground ring from A and the datum-B reference in the marking fixture. Laser-mark the data matrix and the human-readable etching on the correct side using the released artwork, then check DMC size, position and readability.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "mark_stamp", "target_feature_ids": ["F20"] },
-        { "sequence": 2, "operation_type": "mark_stamp", "target_feature_ids": ["F21"] }
-      ]
-    },
-    {
-      "sequence": 38,
-      "name": "Transport 290.1 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the marked rings on a trolley with identification tag to final inspection.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 39,
-      "name": "Final Inspection",
-      "machine_family": "inspection",
-      "setup_note": "Op 320. Inspect all dimensions against the customer drawing and control plan. Check the Ø196.6 H8 bore and its circularity in the free state, and the remaining dimensions and helical gear data on the Ø196.721 ±0.01 control fixture with axial reference A.",
-      "datum_references": ["A", "B"],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "gear_check", "target_feature_ids": ["F01"] },
-        { "sequence": 2, "operation_type": "manual_inspect", "target_feature_ids": ["F22", "F24", "F23", "F13", "F10", "F15", "F05", "F08", "F14", "F17", "F20", "F21"] }
-      ]
-    },
-    {
-      "sequence": 40,
-      "name": "Magnetic Particle Inspection and Demagnetize",
-      "machine_family": "mpi_bench",
-      "setup_note": "Op 340. Magnetic-particle inspect the finished ring; no cracks are allowed. Then demagnetize and confirm residual magnetization of 5 Gauss or less as required by the drawing.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "mpi_ndt", "target_feature_ids": [] },
-        { "sequence": 2, "operation_type": "demagnetize", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 41,
-      "name": "Safe Launch Inspection (CSL-1)",
-      "machine_family": "inspection",
-      "setup_note": "Op 350. Carry out the 100 percent safe-launch check of the critical dimensions against the signed SPCC and control plan. The control plan keeps this valid for three months of supply.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": ["F24", "F01"] }
-      ]
-    },
-    {
-      "sequence": 42,
-      "name": "Transport 350.1 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the accepted rings on a trolley with identification tag to washing.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 43,
-      "name": "Wash",
-      "machine_family": "washing_machine",
-      "setup_note": "Op 355. Wash the accepted rings with silicone-free media so no dust or oil remains. Examine for visible dirt under 750 lux.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "clean_degrease", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 44,
-      "name": "Transport 355.1 — Trolley",
-      "machine_family": "trolley",
-      "setup_note": "Move the washed rings on a trolley with identification tag to oiling and packing.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 45,
-      "name": "Oiling, Packing and Labeling",
-      "machine_family": "oiling_packing",
-      "setup_note": "Op 360. Apply the water-soluble protective oil approved for the customer's welding and washing processes (no silicone oils, greases or sealants). Pack on the specified pallet size, apply the packing label, and count the components. Check for rust and foreign particles.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "apply_rust_preventive", "target_feature_ids": [] },
-        { "sequence": 2, "operation_type": "pack_parts", "target_feature_ids": [] },
-        { "sequence": 3, "operation_type": "label_parts", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 46,
-      "name": "Dock Audit",
-      "machine_family": "inspection",
-      "setup_note": "Op 370. Audit the packed lot at the dock for visual defects, supplier identification, punching side and visibility, surface cracks, radial width, material, bar-code label and number of parts per pallet.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
-      ]
-    },
-    {
-      "sequence": 47,
-      "name": "Dispatch",
-      "machine_family": "inspection",
-      "setup_note": "Op 380. Release the audited lot for dispatch. Last step; no further machining.",
-      "datum_references": [],
-      "material_machinability": "hardened",
-      "in_house": true,
-      "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] }
-      ]
+      "route": "ARGL_EXTERNAL_RING_GEAR_MACHINING",
+      "op": "210",
+      "process_id": "ARGL_DESPATCH",
+      "status": "skipped",
+      "skip_reason": "not costed",
+      "sub_operations": []
     }
   ],
-  "clarifications": [
-    {
-      "clarification_id": "C01",
-      "question": "Can you provide the released, fully dimensioned 2D section defining the ring's axial machining profile?",
-      "blocks": [13, 15, 17, 19, 31, 33],
-      "suggested_default": "Provisionally place datum A opposite F17 and treat F05 and F08 as accessible from the A side; do not release machining from the incomplete extracted profile.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C02",
-      "question": "Which physical feature establishes datum B?",
-      "blocks": [15, 17, 19, 21, 31, 33, 35, 37, 39],
-      "suggested_default": "Use the F24 Ø196.6 H8 bore axis provisionally.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C03",
-      "question": "Which physical feature establishes datum C in the general position-tolerance requirement?",
-      "blocks": [39],
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C04",
-      "question": "Can you provide the controlled drawing showing the exact boundaries of areas ① and ② that must stay free of carbonitriding?",
-      "blocks": [25, 27],
-      "suggested_default": "Do not assume a protected-zone location; send the boundary definition with the heat-treatment order.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C05",
-      "question": "The drawing calls for low-pressure carburizing with a nitrogen quench, but the ARGL process flow specifies carbonitriding. Does the customer accept carbonitriding?",
-      "blocks": [25],
-      "suggested_default": "Follow the ARGL process flow (carbonitriding, outside) and obtain written customer concurrence before release.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C06",
-      "question": "Can you supply standard 400.930.007?",
-      "blocks": [25, 27],
-      "suggested_default": "Plan hardness, case-depth and burn examinations, but withhold process approval until the referenced standard is available.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C07",
-      "question": "What final gear accuracy grade is required?",
-      "blocks": [21, 35, 39],
-      "suggested_default": "Use ISO 1328 class 10 for hobbing and gear grinding, as printed in the ARGL control plan.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C08",
-      "question": "Can you provide the control-fixture specification for inspection on diameter 196.721 ±0.01?",
-      "blocks": [39],
-      "suggested_default": "Use a customer-approved controlled-deformation fixture rather than forcing the ring onto an ordinary solid inspection mandrel.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C09",
-      "question": "Is the required data-matrix marking footprint 5 × 5 mm or 5 × 11 mm?",
-      "blocks": [37],
-      "suggested_default": "Provisionally reserve the 5 × 11 mm envelope stated in the marking note, subject to approved artwork.",
-      "priority": "medium"
-    },
-    {
-      "clarification_id": "C10",
-      "question": "Can you provide the released laser-marking artwork?",
-      "blocks": [37],
-      "suggested_default": "Reserve the specified marking zones but do not invent encoded or human-readable content.",
-      "priority": "medium"
-    },
-    {
-      "clarification_id": "C11",
-      "question": "Which water-soluble protective oil is approved for the downstream welding and washing processes?",
-      "blocks": [45],
-      "suggested_default": "Use a silicone-free, customer-qualified water-soluble rust preventive rather than chemical passivation.",
-      "priority": "medium"
-    },
-    {
-      "clarification_id": "C12",
-      "question": "What are the approved billet size and rolled-ring blank dimensions on the RG-063-062BL blank control plan?",
-      "blocks": [3, 4, 5, 6, 7, 8],
-      "suggested_default": "Use a Ø80 x 80 mm billet for a rolled ring of about Ø233.7 x Ø192.6 x 26.4 mm (2 mm per side stock) until the blank control plan is confirmed.",
-      "priority": "high"
-    },
-    {
-      "clarification_id": "C13",
-      "question": "The control plan lists groove characteristics (diameter, width, depth, radius, angle) at rough turning and turning 2, but the drawing shows no groove feature. Is a groove required?",
-      "blocks": [13, 15, 19],
-      "suggested_default": "Plan no groove; the drawing has none. Add groove_od or groove_id sub-operations once a groove feature is released.",
-      "priority": "medium"
-    },
-    {
-      "clarification_id": "C14",
-      "question": "Where are the transport distances, speeds and handling times for trolley, gantry, conveyor and bin-vehicle moves?",
-      "blocks": [12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34, 36, 38, 42, 44],
-      "suggested_default": "Use the seed distances in the ARGL cycle-time profile until the plant layout is measured.",
-      "priority": "medium"
-    }
-  ],
-  "assumptions": [
-    {
-      "assumption_id": "A01",
-      "text": "Blank is a ring rolled in house from hot-rolled Ø80 round bar, following the ARGL process flow (billet, heat, upset, form, pierce, ring roll). No annealed ring is bought. The billet length of 80 mm is the rolled-blank volume plus about 11 percent for the piercing slug and scale loss, and needs blank-control-plan confirmation."
-    },
-    {
-      "assumption_id": "A02",
-      "text": "The supplied material certificate must confirm 20MnCrS5 in the isothermally annealed (+FP) condition at 152-201 HB. HRC fields remain null because the drawing specifies HB and HV."
-    },
-    {
-      "assumption_id": "A03",
-      "text": "All machining, gear cutting, inspection and finishing run in house on the ARGL machines, which accept Ø229.7. Only carbonitriding is sent outside, as shown on the ARGL process flow."
-    },
-    {
-      "assumption_id": "A04",
-      "text": "The route follows the ARGL process flows ARGL-PFD-260020 (blank) and ARGL-PF-RG-063-062 (machining) step for step, including the transport rows. The PFD 1 despatch by road is a plant-to-plant move with no cycle time; it is covered by the release in operation 10 and belongs in logistics costing."
-    },
-    {
-      "assumption_id": "A05",
-      "text": "The ring is rolled with a pierced bore, so no drilling is needed. The rough bore is opened by boring."
-    },
-    {
-      "assumption_id": "A06",
-      "text": "F22 and F24 are the same continuous Ø196.6 H8 bore described twice. Both are targeted by the bore sub-operations and the engine times the cut once, using the drawing-sourced F24 description."
-    },
-    {
-      "assumption_id": "A07",
-      "text": "Datum B is provisionally interpreted as the F24 bore axis. No physical datum-C feature is invented."
-    },
-    {
-      "assumption_id": "A08",
-      "text": "F18 and F19 identify inspection and reference zones on F17. Facing produces their supporting surface; no physical grooves are added. The control plan lists groove characteristics but the drawing shows no groove, so no groove sub-operations are planned (see C13)."
-    },
-    {
-      "assumption_id": "A09",
-      "text": "F02 and its F03/F04 edges describe the hobbing-tool rack profile, not manufactured part features. They inform hob selection but are excluded from part-production sub-operations."
-    },
-    {
-      "assumption_id": "A10",
-      "text": "The R0.5 and R0.8 shoulder blends (F06, F11, F12) are produced incidentally by adjacent turning and do not require dedicated radius-cutting sub-operations."
-    },
-    {
-      "assumption_id": "A11",
-      "text": "Soft turning leaves hard-turning stock (finish OD 230.7, soft bore 194.5 per the control plan). F16 is the left internal entry chamfer, as named on the drawing, even though the graph links it to the F10 OD segment; F16 and F07 are cut soft, then re-cut during hard turning after the bore size changes."
-    },
-    {
-      "assumption_id": "A12",
-      "text": "F25 (tooth-root blend, 30 degrees) is treated as the tooth-edge chamfer produced at rotary deburr (control plan 200.1, chamfer both sides). The root fillet and tip chamfer in 180.1 come from the hob profile itself. Confirm this reading against the section BB detail."
-    },
-    {
-      "assumption_id": "A13",
-      "text": "The tooth tip diameter F01 is finished by hard turning (operation 33) and the gear grinder (operation 35) grinds only the tooth flanks. This is the control-plan sequence; confirm that the hard-turning insert can handle the interrupted cut across 151 teeth."
-    },
-    {
-      "assumption_id": "A14",
-      "text": "Carbonitriding is outside and priced per kilogram, not per minute. The drawing's low-pressure carburizing and nitrogen quench note is replaced by the ARGL carbonitriding process (see C05). Areas ① and ② stay free of carbonitriding through the supplier's masking."
-    },
-    {
-      "assumption_id": "A15",
-      "text": "After carbonitriding the sequence is receiving inspection, ovality check and correction, hard turn 1, hard turn 2 and gear grinding. There is no OD grind and no face grind, because the control-plan header 'OD and face grinding' on the hard-turn sheet is stale."
-    },
-    {
-      "assumption_id": "A16",
-      "text": "Hobbing and gear grinding are both ISO 1328 class 10. No shaving, honing or second grind is added."
-    },
-    {
-      "assumption_id": "A17",
-      "text": "Magnetic particle inspection and demagnetizing are on the route because the control plan lists them (operation 340) and the drawing limits residual magnetization to 5 Gauss. The control plan's own limit may be tighter, so follow the tighter figure."
-    },
-    {
-      "assumption_id": "A18",
-      "text": "The drawing permits passivation or water-soluble oil. The route uses the water-soluble oil at oiling, packing and labeling (operation 45), and no silicone products are used. Packing and labeling are timed per pallet of up to 60 rings."
-    },
-    {
-      "assumption_id": "A19",
-      "text": "Free-state bore inspection and control-fixture inspection are separate loadings. The Ø196.721 control diameter is an inspection condition, not a machining target for the Ø196.6 H8 bore."
-    },
-    {
-      "assumption_id": "A20",
-      "text": "The stated 1.293 kg mass and the computed 3.12084 kg mass conflict. Neither is used to size the blank. The blank is sized from the envelope and bore, and the released drawing must resolve mass-dependent costing."
-    },
-    {
-      "assumption_id": "A21",
-      "text": "Each transport row is timed as one move of the whole 10-piece order, divided over the pieces. Conveyor moves overlap the next part, so only the hand-on is timed. Distances and speeds are seeds in the ARGL cycle-time profile (see C14)."
-    }
-  ]
+  "clarifications": [],
+  "assumptions": []
 }

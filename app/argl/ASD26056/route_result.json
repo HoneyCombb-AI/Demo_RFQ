@@ -11,296 +11,619 @@
     "machining_allowance_mm": 1.0,
     "shape": "round_bar"
   },
+  "routes": [
+    "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING"
+  ],
   "operations": [
     {
-      "sequence": 1, "name": "Receive and Inspect Bar", "machine_family": "inspection",
-      "setup_note": "PFD 10. Receive the hot-rolled HR13 round bar against its material certificate and heat number. Check weight, heat number, grade, quantity, chemical composition and mechanical test results before releasing the bar to storage.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
+      "sequence": 1,
+      "name": "HR13 Sheet Receiving Inspection",
+      "machine_family": "inspection",
+      "setup_note": "Verify material identity and lot traceability, check the certified chemistry and mechanical properties, and inspect the sheet condition and thickness.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "10",
+      "process_id": "ARGL_RECEIVING_INSPECTION",
+      "status": "skipped",
+      "skip_reason": "not costed",
+      "sub_operations": []
+    },
+    {
+      "sequence": 2,
+      "name": "Laser Cut Annular Blanks and Sensor Teeth",
+      "machine_family": "outside_process",
+      "setup_note": "Laser cut the inner contour and the toothed outer contour from HR13 sheet, including the straight-sided teeth, their corner radii and the intentional gap in the tooth pattern, leaving stock for bore and rim turning and for lapping both faces.",
+      "datum_references": [],
+      "in_house": false,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "20",
+      "process_id": null,
+      "status": "skipped",
+      "skip_reason": "outside process",
+      "sub_operations": []
+    },
+    {
+      "sequence": 3,
+      "name": "Turn Bore and Side A",
+      "machine_family": "cnc_lathe_lmw",
+      "setup_note": "Establish the locating bore and side A, and turn the Detail C bore chamfer to its pre-lapping condition.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "30",
+      "process_id": "ARGL_CNC_TURNING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "inner_diameter",
+          "nominal": 100.02,
+          "tol_plus": 0.054,
+          "tol_minus": 0.0,
+          "fit": "H8",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Section A-A, callout Ø100.02 +0.054/0 H8.",
+          "reason": "This operation establishes the locating bore, which is not machined again later in the route."
+        },
+        {
+          "name": "chamfer_length",
+          "nominal": 2.4,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Detail C, pre-lapping chamfer annotation: 45° × 2.4 ±0.1; drawing note says point 1 dimensions are valid for the turning phase.",
+          "reason": "This is the specified pre-lapping bore chamfer condition for the turning operation."
+        },
+        {
+          "name": "stock_left",
+          "nominal": 0.9,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Drawing lapping note: Side A removal is theoretically 0.9 mm.",
+          "reason": "Side A must retain the stated material for removal during lapping."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 300,
+          "high": 350
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.25,
+          "high": 0.35
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 8,
+          "high": 12
+        },
+        {
+          "name": "coolant_concentration",
+          "unit": "%",
+          "low": 4,
+          "high": 7
+        },
+        {
+          "name": "insert_change",
+          "unit": "part/edge",
+          "value": 60
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_hard",
+          "unit": "mm",
+          "value": 0.2,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] },
-        { "sequence": 2, "operation_type": "hardness_test", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_turning",
+          "target_feature_ids": [],
+          "inputs": {
+            "inner_diameter": "100.02 +0.054/0 mm H8",
+            "chamfer_length": "2.4 ±0.1 mm",
+            "stock_left": "0.9 ±0.1 mm",
+            "rpm": "300–350",
+            "feed": "0.25–0.35 mm/rev",
+            "clamping_pressure": "8–12 kg/cm2",
+            "coolant_concentration": "4–7 %",
+            "insert_change": "60 part/edge",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm",
+            "depth_of_cut_hard": "0.2 mm"
+          }
+        }
       ]
     },
     {
-      "sequence": 2, "name": "Store and Issue Bar", "machine_family": "inspection",
-      "setup_note": "PFD 20. Store accepted bar segregated by supplier and colour code, and issue it first-in-first-out by heat. Verify heat traceability when issuing material for the 100-piece order.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 3, "name": "Cut Individual Billets", "machine_family": "bandsaw",
-      "setup_note": "PFD 30. Clamp the bar against the billet-length stop and cut one billet for each ring. Check billet weight, length, L/D ratio and cutting burrs. The Ø80 x 20 billet is sized from the rolled blank (about 151 OD x 98 ID x 8.5 mm, 88,000 mm³) plus about 11 percent for the piercing slug and scale, and needs approval against the blank control plan before cutting the order.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "saw_cut", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 4, "name": "Heat Billet", "machine_family": "billet_heater",
-      "setup_note": "PFD 40. Load each billet into the induction billet heater using the approved material-specific forging program and check the billet temperature. Transfer the hot billet directly to upsetting.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "heat_billet", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 5, "name": "Upset Billet", "machine_family": "upset_press",
-      "setup_note": "PFD 50. Center the hot billet between the upsetting dies and upset it to the approved preform. Check upset OD and look for upset cracks. One billet per ring.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "upset_forge", "target_feature_ids": ["F09"] } ]
-    },
-    {
-      "sequence": 6, "name": "Form Cup Preform", "machine_family": "forming_press",
-      "setup_note": "PFD 60. Locate the hot upset preform in the forming dies and form the cup for piercing. Check forming height and ID. Use the approved ring-blank tooling, not finished-part dimensions.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "forge_closed_die", "target_feature_ids": ["F09"] } ]
-    },
-    {
-      "sequence": 7, "name": "Pierce Preform", "machine_family": "pierce_press",
-      "setup_note": "PFD 70. Locate the formed cup concentrically in the piercing die and pierce the center. Check piercing ID, burrs, total height and pierce slug weight. Segregate the piercing slug as scrap.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "pierce", "target_feature_ids": ["F09"] } ]
-    },
-    {
-      "sequence": 8, "name": "Hot Ring Roll", "machine_family": "ring_rolling_mill",
-      "setup_note": "PFD 80. Load the pierced preform over the rolling mandrel and roll one ring blank with machining stock on the required surfaces. Check rolling OD, ID, thickness and visual condition. Do not divide a rolled ring into multiple wheels.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "ring_roll", "target_feature_ids": ["F09"] } ]
-    },
-    {
-      "sequence": 9, "name": "Inspect Rolled Blank", "machine_family": "inspection",
-      "setup_note": "PFD 90. Support the cooled ring without distortion and inspect OD, ID, thickness and visual defects before dispatch. Maintain billet-to-ring heat traceability.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 10, "name": "Release Blank to Machining", "machine_family": "inspection",
-      "setup_note": "PFD 100. Verify the accepted blank identification and release the rolled ring to the machining traveler. The road transport in the PFD is a plant-to-plant move that carries no cycle time here; it belongs in logistics.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 11, "name": "Blank Receiving and Inspection", "machine_family": "inspection",
-      "setup_note": "Op 10. Receive the rolled ring at machining and check material grade, hardness, OD, ID, thickness, corner radius and visual defects such as cracks, burrs and surface defects.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
+      "sequence": 4,
+      "name": "Turn Rim and Side B",
+      "machine_family": "cnc_lathe_lmw",
+      "setup_note": "Turn the outer rim concentric to the bore and face side B, retaining the specified lapping stock.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "40",
+      "process_id": "ARGL_CNC_TURNING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "outer_diameter",
+          "nominal": 149.0,
+          "tol_plus": 0.1,
+          "tol_minus": 0.0,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Section B-B, callout Ø149 +0.1/0.",
+          "reason": "This operation turns the outer rim to the drawing diameter concentric to the bore."
+        },
+        {
+          "name": "total_thickness",
+          "nominal": 4.5,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "DERIVED",
+          "source": "Derived from Section A-A final thickness 3.5 mm and the lapping note's 0.9 mm Side A and 0.1 mm Side B removals: 3.5 + 0.9 + 0.1 = 4.5 mm; tolerance per ISO 2768-m.",
+          "reason": "The turned wheel retains the specified stock on both faces before lapping to final thickness."
+        },
+        {
+          "name": "stock_left",
+          "nominal": 0.1,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Drawing lapping note: Side B remove 0.1 mm.",
+          "reason": "Side B must retain the stated material for removal during lapping."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 300,
+          "high": 350
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.25,
+          "high": 0.35
+        },
+        {
+          "name": "clamping_pressure",
+          "unit": "kg/cm2",
+          "low": 8,
+          "high": 12
+        },
+        {
+          "name": "coolant_concentration",
+          "unit": "%",
+          "low": 4,
+          "high": 7
+        },
+        {
+          "name": "insert_change",
+          "unit": "part/edge",
+          "value": 60
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_hard",
+          "unit": "mm",
+          "value": 0.2,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] },
-        { "sequence": 2, "operation_type": "hardness_test", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_turning",
+          "target_feature_ids": [],
+          "inputs": {
+            "outer_diameter": "149 +0.1/0 mm",
+            "total_thickness": "4.5 ±0.1 mm (DERIVED)",
+            "stock_left": "0.1 ±0.1 mm",
+            "rpm": "300–350",
+            "feed": "0.25–0.35 mm/rev",
+            "clamping_pressure": "8–12 kg/cm2",
+            "coolant_concentration": "4–7 %",
+            "insert_change": "60 part/edge",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm",
+            "depth_of_cut_hard": "0.2 mm"
+          }
+        }
       ]
     },
     {
-      "sequence": 12, "name": "Transport 10.1 — Trolley", "machine_family": "trolley",
-      "setup_note": "Move the inspected blanks on a trolley with identification tag to rough turning.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 13, "name": "Rough Turn 1 — Bore and Datum Face", "machine_family": "cnc_lathe",
-      "setup_note": "Op 156.1. Grip the rolled outside in bored soft jaws with distributed axial support, leaving side B accessible. Face side B to establish datum Q, rough the central bore and the bore-side inner step, leaving finishing stock. The wheel is thin: keep the clamping pressure low. Check ID, ID ovality, width and flatness.",
-      "datum_references": ["Q"], "material_machinability": "medium", "in_house": true,
+      "sequence": 5,
+      "name": "Turning-Phase Inspection",
+      "machine_family": "surface_table",
+      "setup_note": "Check the bore, rim, face stock and the Detail C chamfer against the turning-phase callouts before lapping.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "50",
+      "process_id": "ARGL_MANUAL_INSPECTION",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "face_turn", "target_feature_ids": ["F13"] },
-        { "sequence": 2, "operation_type": "rough_bore_id", "target_feature_ids": ["F01"] },
-        { "sequence": 3, "operation_type": "rough_bore_id", "target_feature_ids": ["F15"] },
-        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F15"] }
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspection",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
-      "sequence": 14, "name": "Transport 156.1.1 — Trolley", "machine_family": "trolley",
-      "setup_note": "Move the roughed wheels on a trolley with identification tag to the second rough-turning setup.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 15, "name": "Rough Turn 2 — Reverse Face and Outside", "machine_family": "cnc_lathe",
-      "setup_note": "Op 156.2. Locate datum Q against a broad backing plate and grip the roughed bore with a low-pressure expanding mandrel. Face side A and rough the OD and the outside steps (outer and middle flanges), leaving finishing stock. Check OD, step diameters and widths, total width, parallelism and flatness.",
-      "datum_references": ["Q"], "material_machinability": "medium", "in_house": true,
+      "sequence": 6,
+      "name": "Drill and Mill Mounting and Locating Features",
+      "machine_family": "vmc_3axis",
+      "setup_note": "Machine the mounting holes and their face recesses, the separate round locating feature and the oblong slot at the specified positions relative to the bore.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "60",
+      "process_id": "ARGL_CNC_MILLING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "hole_diameter",
+          "nominal": 12.0,
+          "tol_plus": 0.2,
+          "tol_minus": -0.2,
+          "fit": "",
+          "unit": "mm",
+          "status": "FOUND",
+          "source": "Main view, mounting-hole callout: Ø12 ±0.2.",
+          "reason": "This operation drills the three mounting holes to the specified diameter."
+        },
+        {
+          "name": "hole_depth",
+          "nominal": 4.5,
+          "tol_plus": 0.1,
+          "tol_minus": -0.1,
+          "fit": "",
+          "unit": "mm",
+          "status": "JUDGED",
+          "source": "Filled op 40 total_thickness: 4.5 mm; judged as a through-drill depth before lapping, with ISO 2768-m tolerance for this size range.",
+          "reason": "The mounting holes pass through the 4.5 mm thickness present at this operation."
+        },
+        {
+          "name": "number_of_holes",
+          "nominal": 3.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "",
+          "status": "FOUND",
+          "source": "Main view and requirements G7: three mounting holes.",
+          "reason": "This count is for the three Ø12 mounting holes."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "rpm",
+          "low": 800,
+          "high": 1500
+        },
+        {
+          "name": "feed",
+          "unit": "mm/rev",
+          "low": 0.1,
+          "high": 0.2
+        },
+        {
+          "name": "depth_of_cut_rough",
+          "unit": "mm",
+          "value": 2,
+          "source": "process_catalog"
+        },
+        {
+          "name": "depth_of_cut_finish",
+          "unit": "mm",
+          "value": 0.4,
+          "source": "process_catalog"
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "face_turn", "target_feature_ids": ["F14"] },
-        { "sequence": 2, "operation_type": "rough_turn_od", "target_feature_ids": ["F18"] },
-        { "sequence": 3, "operation_type": "rough_turn_od", "target_feature_ids": ["F16"] },
-        { "sequence": 4, "operation_type": "face_turn", "target_feature_ids": ["F16"] },
-        { "sequence": 5, "operation_type": "rough_turn_od", "target_feature_ids": ["F17"] },
-        { "sequence": 6, "operation_type": "face_turn", "target_feature_ids": ["F17"] }
+        {
+          "sequence": 1,
+          "operation_type": "cnc_milling",
+          "target_feature_ids": [],
+          "inputs": {
+            "hole_diameter": "12 ±0.2 mm",
+            "hole_depth": "4.5 ±0.1 mm (JUDGED)",
+            "number_of_holes": "3",
+            "rpm": "800–1500",
+            "feed": "0.1–0.2 mm/rev",
+            "depth_of_cut_rough": "2 mm",
+            "depth_of_cut_finish": "0.4 mm"
+          }
+        }
       ]
     },
     {
-      "sequence": 16, "name": "Transport 156.2.1 — Trolley", "machine_family": "trolley",
-      "setup_note": "Move the roughed wheels on a trolley with identification tag to turning 1.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 17, "name": "Turn 1 — Finish Bore", "machine_family": "cnc_lathe",
-      "setup_note": "Op 170.2. Finish the central bore and the bore-side inner step to size with a finish insert, and cut the 1.5 x 45 degree face-edge chamfer. There is no heat treatment, so the bore is finished here. Check ID, ID ovality, ID concentricity and surface roughness Ra 3.2.",
-      "datum_references": ["Q"], "material_machinability": "medium", "in_house": true,
+      "sequence": 7,
+      "name": "Remove Machining Burrs",
+      "machine_family": "rotary_deburring_machine",
+      "setup_note": "Remove burrs from the holes, slot and rim without rounding the sensor-tooth profiles.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "80",
+      "process_id": "ARGL_DEBURRING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "number_of_teeth",
+          "nominal": 58.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "",
+          "status": "FOUND",
+          "source": "Main view/Detail W tooth-pattern callout: “58 TEETH × 6° ± 5′.”",
+          "reason": "The deburring operation works around the wheel’s 58-tooth profile."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "seconds_per_tooth",
+          "unit": "s",
+          "value": 1.5
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "finish_bore_id", "target_feature_ids": ["F01"] },
-        { "sequence": 2, "operation_type": "finish_bore_id", "target_feature_ids": ["F15"] },
-        { "sequence": 3, "operation_type": "chamfer_turn", "target_feature_ids": ["F08"] }
+        {
+          "sequence": 1,
+          "operation_type": "deburring",
+          "target_feature_ids": [],
+          "inputs": {
+            "number_of_teeth": "58",
+            "seconds_per_tooth": "1.5 s"
+          }
+        }
       ]
     },
     {
-      "sequence": 18, "name": "Transport 170.2.1 — Gantry", "machine_family": "gantry",
-      "setup_note": "Move the wheels through the gantry to turning 2.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
+      "sequence": 8,
+      "name": "Lap Wheel Faces",
+      "machine_family": "outside_process",
+      "setup_note": "Remove the specified stock from side B, then lap side A to achieve final wheel thickness and Detail C chamfer height while meeting the face flatness and finish requirements.",
+      "datum_references": [],
+      "in_house": false,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "90",
+      "process_id": null,
+      "status": "skipped",
+      "skip_reason": "outside process",
+      "sub_operations": []
     },
     {
-      "sequence": 19, "name": "Turn 2 — Finish OD and Steps", "machine_family": "cnc_lathe",
-      "setup_note": "Op 170.4. Mount on the finished bore against datum Q and finish the outer and middle flanges and the OD to size. Check OD ovality, OD runout and concentricity with respect to the ID, step widths and total width.",
-      "datum_references": ["Q"], "material_machinability": "medium", "in_house": true,
+      "sequence": 9,
+      "name": "Finish Specified Edge Breaks",
+      "machine_family": "rotary_deburring_machine",
+      "setup_note": "Apply the Detail C edge break and remove remaining sharp edges after lapping without rounding the tooth profiles beyond the drawn radii.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "100",
+      "process_id": "ARGL_DEBURRING",
+      "status": "fill",
+      "drawing_inputs": [
+        {
+          "name": "number_of_teeth",
+          "nominal": 58.0,
+          "tol_plus": null,
+          "tol_minus": null,
+          "fit": "",
+          "unit": "",
+          "status": "FOUND",
+          "source": "Main view/Detail W tooth-pattern callout: “58 TEETH × 6° ± 5′.”",
+          "reason": "The edge-break operation must avoid rounding the profiles of all 58 teeth."
+        }
+      ],
+      "shop_inputs": [
+        {
+          "name": "seconds_per_tooth",
+          "unit": "s",
+          "value": 1.5
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "finish_turn_od", "target_feature_ids": ["F16"] },
-        { "sequence": 2, "operation_type": "finish_turn_od", "target_feature_ids": ["F17"] },
-        { "sequence": 3, "operation_type": "finish_turn_od", "target_feature_ids": ["F18"] }
+        {
+          "sequence": 1,
+          "operation_type": "deburring",
+          "target_feature_ids": [],
+          "inputs": {
+            "number_of_teeth": "58",
+            "seconds_per_tooth": "1.5 s"
+          }
+        }
       ]
     },
     {
-      "sequence": 20, "name": "Transport 170.4.1 — Conveyor", "machine_family": "conveyor",
-      "setup_note": "Convey the turned wheels to the VMC for tooth milling.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 21, "name": "VMC — Indexed Tooth Milling", "machine_family": "vmc_3axis",
-      "setup_note": "Op 180.1 position (hobbing is replaced). Locate on the finished bore and datum Q on a rotary table fitted to the VMC. Mill the tooth gaps one per 6 degree index position, leaving out the teeth that are absent from the 60-position pattern. A cutting process leaves the tooth profile with no rounding, as the drawing requires; the root fillet is produced by the cutter corner. Check number of teeth, tip diameter, tooth angle, pitch and root fillet.",
-      "datum_references": ["Q"], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "slot_mill", "target_feature_ids": ["F02"] } ]
-    },
-    {
-      "sequence": 22, "name": "Transport 180.1.1 — Conveyor", "machine_family": "conveyor",
-      "setup_note": "Convey the toothed wheels to the VMC for holes and slots.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 23, "name": "VMC — Axial Holes and Index Slot", "machine_family": "vmc_3axis",
-      "setup_note": "Seat datum Q on a relieved support fixture and center on the finished bore, with backing beneath the drilling breakthrough. Establish the angular orientation from the tooth pattern before machining the axial hole pattern and the index slot.",
-      "datum_references": ["Q"], "material_machinability": "medium", "in_house": true,
+      "sequence": 10,
+      "name": "Wash and Dry",
+      "machine_family": "washing_machine",
+      "setup_note": "Remove machining debris and lapping compound from the faces, recesses, slot and tooth spaces.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "110",
+      "process_id": "ARGL_WASHING",
+      "status": "shop_only",
+      "shop_inputs": [
+        {
+          "name": "temperature",
+          "unit": "°C",
+          "low": 70
+        },
+        {
+          "name": "concentration",
+          "unit": "%",
+          "low": 2,
+          "high": 4
+        },
+        {
+          "name": "pressure",
+          "unit": "kg/cm2",
+          "low": 4,
+          "high": 6
+        },
+        {
+          "name": "parts_per_cycle",
+          "value": 26
+        },
+        {
+          "name": "throughput",
+          "unit": "parts/h",
+          "high": 300
+        }
+      ],
       "sub_operations": [
-        { "sequence": 1, "operation_type": "spot_drill", "target_feature_ids": ["F03", "F04", "F05"] },
-        { "sequence": 2, "operation_type": "drill", "target_feature_ids": ["F03"] },
-        { "sequence": 3, "operation_type": "drill", "target_feature_ids": ["F04", "F05"] },
-        { "sequence": 4, "operation_type": "slot_mill", "target_feature_ids": ["F07"] }
+        {
+          "sequence": 1,
+          "operation_type": "washing",
+          "target_feature_ids": [],
+          "inputs": {
+            "temperature": "≥70 °C",
+            "concentration": "2–4 %",
+            "pressure": "4–6 kg/cm2",
+            "parts_per_cycle": "26",
+            "throughput": "≤300 parts/h"
+          }
+        }
       ]
     },
     {
-      "sequence": 24, "name": "Transport — Trolley to Oval Opening", "machine_family": "trolley",
-      "setup_note": "Move the wheels on a trolley with identification tag to the angled-fixture setup.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
+      "sequence": 11,
+      "name": "Coordinate and Tooth Profile Inspection",
+      "machine_family": "outside_process",
+      "setup_note": "Verify the datum-related positions of the mounting and locating features, rim concentricity, and the tooth profile, pitch and angular timing of the interrupted pattern.",
+      "datum_references": [],
+      "in_house": false,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "120",
+      "process_id": null,
+      "status": "skipped",
+      "skip_reason": "outside process",
+      "sub_operations": []
     },
     {
-      "sequence": 25, "name": "VMC — Transverse Oval Opening", "machine_family": "vmc_3axis",
-      "setup_note": "Reorient the wheel in a supported angle fixture so the transverse direction of the oval opening is accessible to the spindle. Transfer location from datum Q, the finished bore and the angular reference, and mill the oval opening through the wall.",
-      "datum_references": ["Q"], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "slot_mill", "target_feature_ids": ["F06"] } ]
-    },
-    {
-      "sequence": 26, "name": "Transport — Trolley to Deburr", "machine_family": "trolley",
-      "setup_note": "Move the wheels on a trolley with identification tag to deburring.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 27, "name": "Selective Deburr", "machine_family": "finish_bench",
-      "setup_note": "Op 200.1 position, done by hand and not in the rotary machine. Remove burrs and sharp edges from the bore, OD, hole and slot edges with a chamfer or radius of 0.1 mm maximum. Do not touch the tooth profiles: the drawing forbids rounding them. The ring-gear flow's rotary deburr is left out for that reason.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "deburr", "target_feature_ids": ["F01", "F18", "F03", "F04", "F05", "F06", "F07"] } ]
-    },
-    {
-      "sequence": 28, "name": "Transport 200.1.1 — Trolley", "machine_family": "trolley",
-      "setup_note": "Move the deburred wheels on a trolley with identification tag to laser marking. No outside processing is involved because the wheel has no heat treatment.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 29, "name": "Laser Marking", "machine_family": "laser_marker",
-      "setup_note": "Op 290. Support the wheel on a nonfunctional surface and present the approved marking land to the laser. Mark the data matrix containing part number, supplier number, manufacturing date and individual serial number, then check DMC size, position and readability. The marking location is not on the drawing data (C12), so a default data-matrix size is used.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "mark_stamp", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 30, "name": "Transport 290.1 — Trolley", "machine_family": "trolley",
-      "setup_note": "Move the marked wheels on a trolley with identification tag to final inspection.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 31, "name": "Final Inspection and Teeth Integrity Check", "machine_family": "inspection",
-      "setup_note": "Op 320. Inspect all dimensions against the customer drawing and control plan. Carry out the drawing-required teeth integrity check on every tooth of every wheel (100 percent), protecting the tooth profile from damage. Check marking readability.",
-      "datum_references": ["Q"], "material_machinability": "medium", "in_house": true,
+      "sequence": 12,
+      "name": "Laser Mark Data Matrix",
+      "machine_family": "laser_marker",
+      "setup_note": "Apply the Data Matrix code containing the part number, supplier number, manufacturing date and serial number.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "130",
+      "process_id": "ARGL_LASER_MARKING",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "gear_check", "target_feature_ids": ["F02"] },
-        { "sequence": 2, "operation_type": "manual_inspect", "target_feature_ids": ["F01", "F03", "F04", "F05", "F06", "F07", "F13", "F14", "F15", "F18"] }
+        {
+          "sequence": 1,
+          "operation_type": "laser_marking",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
-      "sequence": 32, "name": "Transport 350.1 — Trolley", "machine_family": "trolley",
-      "setup_note": "Move the accepted wheels on a trolley with identification tag to washing.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 33, "name": "Wash", "machine_family": "washing_machine",
-      "setup_note": "Op 355. Wash the accepted wheels so no dust, chips or oil remain.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "clean_degrease", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 34, "name": "Transport 355.1 — Trolley", "machine_family": "trolley",
-      "setup_note": "Move the washed wheels on a trolley with identification tag to oiling and packing.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "transport", "target_feature_ids": [] } ]
-    },
-    {
-      "sequence": 35, "name": "Oiling, Packing and Labeling", "machine_family": "oiling_packing",
-      "setup_note": "Op 360. Apply the rust preventive to the mild-steel wheels, pack with separators protecting the tooth profiles, apply the packing label and count the components. Check for rust and foreign particles.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
+      "sequence": 13,
+      "name": "Final Inspection and 100% Tooth Integrity Check",
+      "machine_family": "surface_table",
+      "setup_note": "Inspect every wheel for missing, damaged, burred or unintentionally rounded teeth, and verify final thickness, face flatness, surface finish, chamfers and Data Matrix readability.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "140",
+      "process_id": "ARGL_MANUAL_INSPECTION",
+      "status": "shop_only",
       "sub_operations": [
-        { "sequence": 1, "operation_type": "apply_rust_preventive", "target_feature_ids": [] },
-        { "sequence": 2, "operation_type": "pack_parts", "target_feature_ids": [] },
-        { "sequence": 3, "operation_type": "label_parts", "target_feature_ids": [] }
+        {
+          "sequence": 1,
+          "operation_type": "manual_inspection",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
       ]
     },
     {
-      "sequence": 36, "name": "Dock Audit", "machine_family": "inspection",
-      "setup_note": "Op 370. Audit the packed lot at the dock for visual defects, supplier identification, marking visibility, surface cracks, material, bar-code label and number of parts per pallet.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] } ]
+      "sequence": 14,
+      "name": "Pack and Label",
+      "machine_family": "auto_oil_spinning",
+      "setup_note": "Protect the lapped faces and sensor teeth from damage and label the packs for traceability.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "150",
+      "process_id": "ARGL_OILING_PACKING_LABELING",
+      "status": "shop_only",
+      "sub_operations": [
+        {
+          "sequence": 1,
+          "operation_type": "oiling_packing_labeling",
+          "target_feature_ids": [],
+          "inputs": {}
+        }
+      ]
     },
     {
-      "sequence": 37, "name": "Dispatch", "machine_family": "inspection",
-      "setup_note": "Op 380. Release the audited lot for dispatch. Last step; no further machining.",
-      "datum_references": [], "material_machinability": "medium", "in_house": true,
-      "sub_operations": [ { "sequence": 1, "operation_type": "manual_inspect", "target_feature_ids": [] } ]
+      "sequence": 15,
+      "name": "Despatch",
+      "machine_family": "logistics",
+      "setup_note": "Ship the released wheels with their traceability records.",
+      "datum_references": [],
+      "in_house": true,
+      "route": "ARGL_SENSOR_WHEEL_BLANK_PREPARATION_MACHINING_AND_LAPPING",
+      "op": "160",
+      "process_id": "ARGL_DESPATCH",
+      "status": "skipped",
+      "skip_reason": "not costed",
+      "sub_operations": []
     }
   ],
-  "clarifications": [
-    { "clarification_id": "C01", "question": "Which physical feature establishes datum P in the P–Q position callouts?", "blocks": [21, 23, 25], "suggested_default": "Do not assign P to the bore without confirmation; locate on Q and the bore and set the angular orientation from the tooth pattern.", "priority": "high" },
-    { "clarification_id": "C02", "question": "Can you supply the complete tooth-profile definition for F02 (tooth and gap width, depth, tip diameter, tooth angle meaning) for tooling and inspection?", "blocks": [21, 31], "suggested_default": "Tooth gaps are milled one per index position. Gap width is taken as half the circular pitch at the OD and depth as 2.25 x module (module = OD / (positions + 2)); both are assumed.", "priority": "high" },
-    { "clarification_id": "C03", "question": "Does F02 have 58 teeth on a 60-position, 6-degree index with two intentionally missing teeth, and where are the missing teeth?", "blocks": [21], "suggested_default": "Time all 60 index positions. A cutting process (indexed milling) can leave out teeth; a hob cannot.", "priority": "high" },
-    { "clarification_id": "C04", "question": "Can you supply the dimensioned cross-section defining F15 (inner step)?", "blocks": [13, 17], "suggested_default": "F15 has no diameter, so its turning rows cannot be calculated and show as unresolved.", "priority": "high" },
-    { "clarification_id": "C05", "question": "Can you supply the dimensioned cross-section defining F16 (outer flange)?", "blocks": [15, 19], "suggested_default": "F16 has no diameter, so its turning rows cannot be calculated and show as unresolved.", "priority": "high" },
-    { "clarification_id": "C06", "question": "Can you supply the dimensioned cross-section defining F17 (middle flange)?", "blocks": [15, 19, 23], "suggested_default": "F17 has no diameter, so its turning rows cannot be calculated. The F03 hole depth through F17 is bounded by the part length (assumed).", "priority": "high" },
-    { "clarification_id": "C07", "question": "Is the diameter of F05 also 12 ±0.2 mm?", "blocks": [23], "suggested_default": "Use 12 mm for F05, as for F04.", "priority": "medium" },
-    { "clarification_id": "C08", "question": "Is F06 a radial-through opening across the wheel wall rather than an axial-through opening across the faces?", "blocks": [25], "suggested_default": "Treat F06 as through the radial wall, as its transverse orientation suggests; depth is the wall between the bore and OD.", "priority": "high" },
-    { "clarification_id": "C09", "question": "What are the required depth and length of index slot F07?", "blocks": [23], "suggested_default": "F07 has no depth or length, so its cutting row cannot be calculated and shows as unresolved.", "priority": "high" },
-    { "clarification_id": "C10", "question": "Which edge of F13 carries the 1.5 mm x 45-degree chamfer F08?", "blocks": [13, 17], "suggested_default": "Treat F08 as an edge of the bore side face; the side is assumed.", "priority": "high" },
-    { "clarification_id": "C11", "question": "Can you supply the basic-coordinate drawing locating the holes and slots relative to the tooth pattern?", "blocks": [21, 23, 25], "suggested_default": "Do not release the VMC programs until the hole, slot and tooth relationships are confirmed.", "priority": "high" },
-    { "clarification_id": "C12", "question": "Where is the approved DMC marking location?", "blocks": [29], "suggested_default": "Use a default data-matrix size and a nonfunctional surface until the location is approved.", "priority": "medium" },
-    { "clarification_id": "C13", "question": "Where are the transport distances, speeds and handling times for trolley, gantry, conveyor and bin-vehicle moves?", "blocks": [12, 14, 16, 18, 20, 22, 24, 26, 28, 30, 32, 34], "suggested_default": "Use the seed distances in the ARGL cycle-time profile until the plant layout is measured.", "priority": "medium" }
-  ],
-  "assumptions": [
-    { "assumption_id": "A01", "text": "The wheel is classified as hybrid with rotational base geometry because its annular turned body also requires off-axis drilling, slot milling and tooth milling, despite the supplied complex frame classification." },
-    { "assumption_id": "A02", "text": "The Ø80 x 20 billet is sized from the rolled blank (OD 151, ID 98, thickness 8.5 mm: 88,000 mm³) plus about 11 percent for the piercing slug and scale. It is not an approved blank-control dimension. One billet produces one ring; no purchased ring, cold rolling, welding, separate sizing or multi-wheel parting is used." },
-    { "assumption_id": "A03", "text": "Operations 1-10 follow the PFD ring-roll steps exactly. The rest follows the machining flow where it applies: blank receiving, four soft turns, deburr, marking, final inspection, wash, oil, pack and label, dock audit, dispatch and the transport rows. Omitted because the wheel has no heat treatment: carbonitriding, ovality correction, hard turning, gear grinding, MPI, demagnetizing and safe launch." },
-    { "assumption_id": "A04", "text": "F15 is an internal shoulder on side B; F16 and F17 are outside flanges accessible from side A. Their diameters and lengths are not on the drawing data, so their turning rows cannot be calculated (C04-C06)." },
-    { "assumption_id": "A05", "text": "F01 is suitable for low-pressure expanding-mandrel workholding. Datum P is not assigned to it, and datum Q is established before datum-controlled machining." },
-    { "assumption_id": "A06", "text": "The teeth are milled one gap per 6-degree index position on a rotary table fitted to the VMC, instead of hobbed. A hob cannot leave out the two absent teeth, the tooth profile is not given as an involute, and the drawing forbids rounding of cut or stamped teeth. The ARGL VMC profile lists three axes, so the rotary table is an assumption. The F12 root fillet is produced by the cutter corner." },
-    { "assumption_id": "A07", "text": "Tooth gap width (half the circular pitch at the OD) and depth (2.25 x module) are not on the drawing and are assumed. All 60 index positions are timed, including the two without teeth." },
-    { "assumption_id": "A08", "text": "No rotary deburr: it would round the teeth, which the drawing forbids. A selective bench deburr removes burrs from the bore, OD, hole and slot edges to the 0.1 mm limit, timed from edge length over a deburr speed. The tooth edges are produced sharp by cutting and are not touched." },
-    { "assumption_id": "A09", "text": "The 100 percent teeth integrity check is timed with the gear-check formula on the 58 teeth in final inspection." },
-    { "assumption_id": "A10", "text": "No heat treatment, tooth grinding, MPI or demagnetizing is added: the drawing states no heat treatment or residual-magnetism limit. HR13 is mild steel, so the final wash, rust-preventive oil, pack and label of the ARGL flow are kept." },
-    { "assumption_id": "A11", "text": "The medium machinability class is retained throughout because no hardening process is specified. The stated 0.196 kg finished weight is not used to size the billet." },
-    { "assumption_id": "A12", "text": "The oval opening F06 is through the radial wall (C08). The through hole F03 in flange F17 is bounded by the part length because the flange thickness is not given. Index slot F07 has no depth or length and is left unresolved." },
-    { "assumption_id": "A13", "text": "Each transport row is timed as one move of the whole order divided over the pieces. Conveyor moves overlap the next part. Moves with no ARGL flow equivalent use the trolley. Distances and speeds are seeds in the ARGL cycle-time profile (C13)." }
-  ]
+  "clarifications": [],
+  "assumptions": []
 }
