@@ -7,10 +7,10 @@
   "stock": {
     "form": "hot_rolled_round_bar",
     "diameter_mm": 80,
-    "length_mm": 37.7,
+    "length_mm": 75.0,
     "machining_allowance_mm": 2.0,
     "shape": "round_bar",
-    "billet_weight_kg": 1.488,
+    "billet_weight_kg": 2.959,
     "rolled_ring": {
       "outer_diameter_mm": 233.8,
       "inner_diameter_mm": 192.6,
@@ -63,24 +63,24 @@
         },
         {
           "name": "billet_length",
-          "nominal": 37.7,
+          "nominal": 75.0,
           "tol_plus": 1.0,
           "tol_minus": -1.0,
           "fit": "",
           "unit": "mm",
           "status": "JUDGED",
-          "source": "Requirements part mass 1.293 kg; estimated 15% allowance for forging and subsequent machining; assumed 80 mm billet diameter.",
+          "source": "Sized from the rolled-ring mass in op 80 (Ø233.8/Ø192.6 × 26.385 mm = 2.858 kg) plus ~1.5% heating/forging scale and ~0.05 kg piercing slug, on the assumed 80 mm billet diameter.",
           "reason": "The cut length provides an estimated 15% mass allowance over the finished part while remaining a practical saw-cut slug."
         },
         {
           "name": "cut_weight",
-          "nominal": 1487.6,
+          "nominal": 2959.4,
           "tol_plus": null,
           "tol_minus": null,
           "fit": "",
           "unit": "g",
           "status": "DERIVED",
-          "source": "Derived from the assumed 80 mm diameter and 37.7 mm length billet, using steel density 7.85 g/cm³.",
+          "source": "Derived from the assumed 80 mm diameter and 75 mm length billet, using steel density 7.85 g/cm³.",
           "reason": "This is the estimated mass of the cylindrical billet cut to the selected dimensions."
         }
       ],
@@ -113,8 +113,8 @@
           "target_feature_ids": [],
           "inputs": {
             "billet_diameter": "80 mm (ASSUMED)",
-            "billet_length": "37.7 ±1 mm (JUDGED)",
-            "cut_weight": "1487.6 g (DERIVED)",
+            "billet_length": "75 ±1 mm (JUDGED)",
+            "cut_weight": "2959.4 g (DERIVED)",
             "saw_feed": "40 mm/min",
             "setup_time": "15 min/batch (ASSUMED)",
             "load_unload_time": "10 s (ASSUMED)"
@@ -213,24 +213,24 @@
       "drawing_inputs": [
         {
           "name": "outer_diameter",
-          "nominal": 120.0,
+          "nominal": 126.5,
           "tol_plus": 2.0,
           "tol_minus": -2.0,
           "fit": "",
           "unit": "mm",
           "status": "JUDGED",
-          "source": "No upset dimensions are specified; selected a 120 mm upset diameter from the assumed 80 mm billet diameter in FILLED op 30, with allowance for hot-forging variation.",
+          "source": "No upset dimensions are specified; selected to preserve the FILLED op 30 billet volume (80 mm diameter × 75 mm length) at a 30 mm upset thickness.",
           "reason": "A 120 mm upset diameter provides a practical preform size for the subsequent forming operation."
         },
         {
           "name": "thickness",
-          "nominal": 16.75,
+          "nominal": 30.0,
           "tol_plus": 1.0,
           "tol_minus": -1.0,
           "fit": "",
           "unit": "mm",
           "status": "JUDGED",
-          "source": "No upset thickness is specified; estimated from the FILLED op 30 billet volume (80 mm diameter × 37.7 mm length) and the selected 120 mm upset diameter, allowing for forging variation.",
+          "source": "No upset thickness is specified; selected above the op 60 preform thickness (28 mm) so forming completes the preform, preserving the FILLED op 30 billet volume.",
           "reason": "This thickness approximately preserves the billet volume during upsetting."
         }
       ],
@@ -261,8 +261,8 @@
           "operation_type": "press_forging",
           "target_feature_ids": [],
           "inputs": {
-            "outer_diameter": "120 ±2 mm (JUDGED)",
-            "thickness": "16.75 ±1 mm (JUDGED)",
+            "outer_diameter": "126.5 ±2 mm (JUDGED)",
+            "thickness": "30 ±1 mm (JUDGED)",
             "strokes_per_min": "8",
             "setup_time": "120 min/batch (ASSUMED)",
             "load_unload_time": "6 s (ASSUMED)"
@@ -295,35 +295,35 @@
         },
         {
           "name": "thickness",
-          "nominal": 18.3,
+          "nominal": 28.0,
           "tol_plus": 2.0,
           "tol_minus": -2.0,
           "fit": "",
           "unit": "mm",
           "status": "JUDGED",
-          "source": "No intermediate forging thickness is specified; estimated for the assumed ring-preform geometry and the FILLED op 30 billet volume.",
+          "source": "No intermediate forging thickness is specified; selected slightly above the 26.385 mm rolled-ring height in op 80 so ring rolling reduces height, and sized with the op 30 billet volume.",
           "reason": "This is a practical preform thickness for the following piercing and ring-rolling stages."
         },
         {
           "name": "inner_diameter",
-          "nominal": 128.0,
+          "nominal": 111.0,
           "tol_plus": 3.0,
           "tol_minus": -3.0,
           "fit": "",
           "unit": "mm",
           "status": "JUDGED",
-          "source": "No preform cavity diameter is specified; selected an assumed pilot-cavity diameter for the forging preform ahead of piercing.",
+          "source": "No preform cavity diameter is specified; selected so the 170 mm OD × 28 mm preform carries the 2.858 kg rolled-ring mass required by op 80.",
           "reason": "The forming stage creates a pilot opening that the piercing stage opens through."
         },
         {
           "name": "punch_depth",
-          "nominal": 17.6,
+          "nominal": 27.3,
           "tol_plus": 2.0,
           "tol_minus": -2.0,
           "fit": "",
           "unit": "mm",
           "status": "JUDGED",
-          "source": "No forming punch depth is specified; selected an assumed depth based on the 18.3 mm preform thickness, leaving a thin web for the piercing operation.",
+          "source": "No forming punch depth is specified; selected from the 28 mm preform thickness, leaving a 0.7 mm web for the piercing operation.",
           "reason": "A shallow remaining web allows the next operation to complete the opening."
         }
       ],
@@ -355,9 +355,9 @@
           "target_feature_ids": [],
           "inputs": {
             "outer_diameter": "170 ±3 mm (JUDGED)",
-            "thickness": "18.3 ±2 mm (JUDGED)",
-            "inner_diameter": "128 ±3 mm (JUDGED)",
-            "punch_depth": "17.6 ±2 mm (JUDGED)",
+            "thickness": "28 ±2 mm (JUDGED)",
+            "inner_diameter": "111 ±3 mm (JUDGED)",
+            "punch_depth": "27.3 ±2 mm (JUDGED)",
             "strokes_per_min": "8",
             "setup_time": "0 min/batch (ASSUMED)",
             "load_unload_time": "5 s (ASSUMED)"
@@ -390,24 +390,24 @@
         },
         {
           "name": "thickness",
-          "nominal": 18.3,
+          "nominal": 28.0,
           "tol_plus": 2.0,
           "tol_minus": -2.0,
           "fit": "",
           "unit": "mm",
           "status": "JUDGED",
-          "source": "No pierced-blank thickness is specified; carries forward the assumed 18.3 mm forming-stage preform thickness from op 60.",
+          "source": "No pierced-blank thickness is specified; carries forward the 28 mm forming-stage preform thickness from op 60.",
           "reason": "Piercing opens the center and does not intentionally change the preform thickness."
         },
         {
           "name": "inner_diameter",
-          "nominal": 128.0,
+          "nominal": 111.0,
           "tol_plus": 3.0,
           "tol_minus": -3.0,
           "fit": "",
           "unit": "mm",
           "status": "JUDGED",
-          "source": "No pierced-blank bore is specified; carries forward the assumed 128 mm pilot-cavity diameter from op 60 as the pierced opening size.",
+          "source": "No pierced-blank bore is specified; carries forward the 111 mm pilot-cavity diameter from op 60 as the pierced opening size.",
           "reason": "Piercing removes the remaining web to complete the opening at the pilot-cavity diameter."
         }
       ],
@@ -439,8 +439,8 @@
           "target_feature_ids": [],
           "inputs": {
             "outer_diameter": "170 ±3 mm (JUDGED)",
-            "thickness": "18.3 ±2 mm (JUDGED)",
-            "inner_diameter": "128 ±3 mm (JUDGED)",
+            "thickness": "28 ±2 mm (JUDGED)",
+            "inner_diameter": "111 ±3 mm (JUDGED)",
             "strokes_per_min": "8",
             "setup_time": "0 min/batch (ASSUMED)",
             "load_unload_time": "5 s (ASSUMED)"
