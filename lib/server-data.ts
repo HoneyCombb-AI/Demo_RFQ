@@ -1,23 +1,14 @@
-import fs from "fs/promises";
-import path from "path";
 import {
   FeatureGraphData,
-  SpecItem,
   ComponentSpecData,
   FeasibilityData,
   DeconstructedRouteData,
   ComputedRouteData,
-  JttQuoteData,
   PartLevelSpec,
   ReportData,
   PartListItem,
 } from "./data";
-
-const QUOTE_FILE = "quote.json";
-
-function orgDataDir(orgSlug: string): string {
-  return path.join(process.cwd(), "app", orgSlug);
-}
+import { listParts, loadPartBundle } from "./supabase-source";
 
 export function slugify(name: string): string {
   return name
@@ -28,69 +19,8 @@ export function slugify(name: string): string {
     .replace(/^-|-$/g, "");
 }
 
-async function readJson<T>(filePath: string): Promise<T | null> {
-  try {
-    const content = await fs.readFile(filePath, "utf-8");
-    return JSON.parse(content) as T;
-  } catch {
-    return null;
-  }
-}
-
-async function isDataDir(dirPath: string): Promise<boolean> {
-  try {
-    const stat = await fs.stat(dirPath);
-    if (!stat.isDirectory()) return false;
-    const files = await fs.readdir(dirPath);
-    return files.includes("feature_graph_result.json") || files.includes("quote.json");
-  } catch {
-    return false;
-  }
-}
-
 export async function getPartsList(orgSlug: string): Promise<PartListItem[]> {
-  const dataDir = orgDataDir(orgSlug);
-  try {
-    const entries = await fs.readdir(dataDir);
-    const parts: PartListItem[] = [];
-
-    for (const entry of entries) {
-      const fullPath = path.join(dataDir, entry);
-      if (!(await isDataDir(fullPath))) continue;
-
-      const fgr = await readJson<any>(path.join(fullPath, "feature_graph_result.json"));
-      const quote = await readJson<any>(path.join(fullPath, "quote.json"));
-      const feasRaw = await readJson<any>(path.join(fullPath, "feasibility_result.json"));
-
-      parts.push({
-        slug: slugify(entry),
-        folderName: entry,
-        drawingNumber: fgr?.part?.drawing_number || feasRaw?.drawing_number || quote?.drawing_number || entry,
-        partName: fgr?.part?.name || feasRaw?.source_drawing || quote?.part_name || entry,
-        material: fgr?.part?.material || feasRaw?.material || quote?.material || null,
-      });
-    }
-
-    return parts;
-  } catch {
-    return [];
-  }
-}
-
-export async function resolveSlug(slug: string, orgSlug: string): Promise<string | null> {
-  const dataDir = orgDataDir(orgSlug);
-  try {
-    const entries = await fs.readdir(dataDir);
-    for (const entry of entries) {
-      if (slugify(entry) === slug) {
-        const fullPath = path.join(dataDir, entry);
-        if (await isDataDir(fullPath)) return entry;
-      }
-    }
-  } catch {
-    return null;
-  }
-  return null;
+  return listParts(orgSlug);
 }
 
 export function derivePartLevelSpecs(fg: FeatureGraphData, feasRaw?: any): PartLevelSpec[] {
@@ -146,78 +76,26 @@ export function derivePartLevelSpecs(fg: FeatureGraphData, feasRaw?: any): PartL
   return specs;
 }
 
-async function getDrawingPageUrls(
-  dir: string,
-  orgSlug: string,
-  slug: string,
-): Promise<{ balloonedImageUrls: string[]; originalImageUrls: string[] }> {
-  const apiBase = `/api/images/${orgSlug}/${slug}`;
-
-  let entries: string[] = [];
-  try {
-    entries = await fs.readdir(dir);
-  } catch {
-    // directory unreadable — fall back to defaults below
-  }
-
-  // Count original pages (page_001_original.png, page_002_original.png, …)
-  let pageCount = 0;
-  for (const entry of entries) {
-    if (/^page_\d+_original\.png$/.test(entry)) pageCount++;
-  }
-  if (pageCount === 0) pageCount = 1;
-
-  const originalImageUrls = Array.from({ length: pageCount }, (_, i) =>
-    `${apiBase}/original?page=${i + 1}`
-  );
-
-  // Collect ballooned_page_XXX.png files, sorted by page number
-  const balloonedPages: number[] = [];
-  for (const entry of entries) {
-    const m = entry.match(/^ballooned_page_(\d+)\.png$/);
-    if (m) balloonedPages.push(parseInt(m[1], 10));
-  }
-  balloonedPages.sort((a, b) => a - b);
-
-  // Also check for a single ballooned_drawing.png
-  const hasBalloonedDrawing = await fs
-    .access(path.join(dir, "ballooned_drawing.png"))
-    .then(() => true)
-    .catch(() => false);
-
-  let balloonedImageUrls: string[];
-  if (hasBalloonedDrawing) {
-    balloonedImageUrls = [`${apiBase}/ballooned`];
-  } else if (balloonedPages.length > 0) {
-    balloonedImageUrls = balloonedPages.map((p) => `${apiBase}/ballooned?page=${p}`);
-  } else {
-    // No ballooned images at all — fall back to original pages
-    balloonedImageUrls = originalImageUrls.map((u) => u.replace("/original?", "/ballooned?"));
-  }
-
-  return { balloonedImageUrls, originalImageUrls };
-}
-
 export async function getReportData(
   slug: string,
   orgSlug: string,
 ): Promise<ReportData | null> {
+  const bundle = await loadPartBundle(orgSlug, slug);
+  if (!bundle) return null;
 
-  const folderName = await resolveSlug(slug, orgSlug);
-  if (!folderName) return null;
+  const {
+    folderName,
+    fgr,
+    specList,
+    feasRaw,
+    routeResult,
+    cycleTimeResult,
+    quote,
+    balloonedImageUrls,
+    originalImageUrls,
+  } = bundle;
 
-  const dir = path.join(orgDataDir(orgSlug), folderName);
-
-  const [fgr, specList, feasRaw, routeResult, cycleTimeResult, quote] = await Promise.all([
-    readJson<any>(path.join(dir, "feature_graph_result.json")),
-    readJson<SpecItem[]>(path.join(dir, "spec_list.json")),
-    readJson<any>(path.join(dir, "feasibility_result.json")),
-    readJson<any>(path.join(dir, "route_result.json")),
-    readJson<any>(path.join(dir, "cycle_time_result.json")),
-    readJson<any>(path.join(dir, "quote.json")),
-  ]);
-
-  if (!fgr || !specList || !routeResult || !cycleTimeResult || !quote) {
+  if (!fgr || !routeResult || !cycleTimeResult || !quote) {
     return null;
   }
 
@@ -353,7 +231,7 @@ export async function getReportData(
       operation_type: sub.operation_type,
       operation_name: sub.operation_type?.replace(/_/g, " ") ?? null,
       target_feature_ids: sub.target_feature_ids || [],
-      reason: null,
+      reason: sub.note || null,
       formula_hint: sub.inputs?.kind ?? sub.operation_type ?? null,
       formula_inputs: sub.inputs || {},
     })),
@@ -427,6 +305,7 @@ export async function getReportData(
         formula_hint: sub.inputs?.kind || sub.operation_type || "",
         target_feature_ids: sub.target_feature_ids || [],
         formula_inputs_used: sub.inputs || {},
+        input_notes: sub.input_notes || {},
         cycle_time: {
           cutting_time_min: cuttingTimeMin,
           non_cutting_time_min: nonCuttingTimeMin,
@@ -518,7 +397,6 @@ export async function getReportData(
   };
 
   const partLevelSpecs = derivePartLevelSpecs(featureGraph, feasRaw);
-  const { balloonedImageUrls, originalImageUrls } = await getDrawingPageUrls(dir, orgSlug, slug);
 
   const componentSpecs: ComponentSpecData[] = fgr.component_specs || [];
   const singleComponentSpec = componentSpecs.length > 0 ? componentSpecs[0] : null;
@@ -539,28 +417,4 @@ export async function getReportData(
     balloonedImageUrls,
     originalImageUrls,
   };
-}
-
-export async function findImageFile(
-  folderName: string,
-  type: "ballooned" | "original",
-  orgSlug: string,
-  page: number = 1,
-): Promise<string | null> {
-  const dir = path.join(orgDataDir(orgSlug), folderName);
-  const p = String(page).padStart(3, "0");
-  const candidates =
-    type === "ballooned"
-      ? [`ballooned_page_${p}.png`, `ballooned_drawing.png`, `ballooned_drawing_${p}.png`, `balloon_drawing.png`, `page_${p}_original.png`, `page_${p}_vlm.png`, `original_drawing.png`]
-      : [`page_${p}_original.png`, `page_001_original.png`, `page_${p}_vlm.png`, `original_drawing.png`, `ballooned_drawing.png`, `ballooned_drawing_${p}.png`];
-
-  for (const name of candidates) {
-    try {
-      await fs.access(path.join(dir, name));
-      return path.join(dir, name);
-    } catch {
-      // try next candidate
-    }
-  }
-  return null;
 }

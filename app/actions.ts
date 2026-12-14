@@ -11,6 +11,7 @@ const CODE_MAP: Record<string, string> = {
   "2847": "/bhg",
   "9173": "/sndfts",
   "4836": "/walchandnagar",
+  "7265": "/pbgl",
 }
 
 export async function loginWithCode(

@@ -115,14 +115,14 @@ export function SpecsTab({ data }: { data: ReportData }) {
   const [searchTerm, setSearchTerm] = React.useState("")
   const [activeSubTab, setActiveSubTab] = React.useState<"specs" | "features">("specs")
 
-  const features = data.featureGraph.feature_graph.features
+  const features = data.featureGraph.feature_graph.features ?? []
 
   const filteredFeatures = features.filter((f) => {
     const term = searchTerm.toLowerCase()
     return (
-      f.name.toLowerCase().includes(term) ||
-      f.description.toLowerCase().includes(term) ||
-      f.feature_id.toLowerCase().includes(term)
+      (f.name ?? "").toLowerCase().includes(term) ||
+      (f.description ?? "").toLowerCase().includes(term) ||
+      (f.feature_id ?? "").toLowerCase().includes(term)
     )
   })
 

@@ -13,11 +13,6 @@ const nextConfig: NextConfig = {
   experimental: {
     serverActions: { allowedOrigins },
   },
-  // Bundle every PNG under app/ into all serverless functions so
-  // fs.readFile can serve them regardless of which org folder they live in.
-  outputFileTracingIncludes: {
-    "**": ["./app/**/*.png"],
-  },
 }
 
 export default nextConfig

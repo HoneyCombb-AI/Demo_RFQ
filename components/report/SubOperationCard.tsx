@@ -62,10 +62,17 @@ export function SubOperationCard({ subOp, deconstructedSubOp }: SubOperationCard
   const [expanded, setExpanded] = React.useState(false)
   const seqNumber = subOp?.sequence?.toString().padStart(2, "0") ?? "--"
 
-  // Build filtered formula-input entries (only meaningful non-zero values)
+  const inputNotes = subOp.input_notes ?? {}
+
+  // Build filtered formula-input entries (only meaningful non-zero values).
+  // An input with a reason stays even when its number would otherwise be hidden.
   const formulaEntries = subOp.formula_inputs_used
-    ? Object.entries(subOp.formula_inputs_used).filter(([, value]) => isNonEmptyValue(value))
+    ? Object.entries(subOp.formula_inputs_used).filter(
+        ([key, value]) => isNonEmptyValue(value) || Boolean(inputNotes[key])
+      )
     : []
+  const notedEntries = formulaEntries.filter(([key]) => inputNotes[key])
+  const plainEntries = formulaEntries.filter(([key]) => !inputNotes[key])
 
   // Build filtered cutting-parameter entries (only non-null values from trace; 0 is valid)
   const cuttingEntries = subOp.cycle_time?.cutting_parameters
@@ -77,6 +84,7 @@ export function SubOperationCard({ subOp, deconstructedSubOp }: SubOperationCard
   const hasDetails = !!(
     deconstructedSubOp?.reason ||
     formulaEntries.length > 0 ||
+    notedEntries.length > 0 ||
     cuttingEntries.length > 0 ||
     (subOp.cycle_time?.calculation_notes && subOp.cycle_time.calculation_notes.length > 0)
   )
@@ -136,16 +144,31 @@ export function SubOperationCard({ subOp, deconstructedSubOp }: SubOperationCard
             </div>
           )}
 
-          {/* Formula Inputs — only non-null, non-zero, non-false values */}
+          {/* Formula Inputs — values, with the filled reason under that input */}
           {formulaEntries.length > 0 && (
             <div>
               <h5 className="text-[10px] uppercase tracking-widest font-semibold text-muted-foreground mb-2">Formula Inputs</h5>
-              <div className="flex flex-wrap gap-2">
-                {formulaEntries.map(([key, value], idx) => {
-                  const label = key.replace(/_/g, " ").toUpperCase()
-                  return <ParamBadge key={`formula-${key}-${idx}`} label={label} value={value as string | number} />
-                })}
-              </div>
+              {plainEntries.length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {plainEntries.map(([key, value], idx) => {
+                    const label = key.replace(/_/g, " ").toUpperCase()
+                    return <ParamBadge key={`formula-${key}-${idx}`} label={label} value={value as string | number} />
+                  })}
+                </div>
+              )}
+              {notedEntries.length > 0 && (
+                <div className={`space-y-3 ${plainEntries.length > 0 ? "mt-3" : ""}`}>
+                  {notedEntries.map(([key, value], idx) => {
+                    const label = key.replace(/_/g, " ").toUpperCase()
+                    return (
+                      <div key={`formula-note-${key}-${idx}`}>
+                        <ParamBadge label={label} value={value as string | number} />
+                        <p className="mt-1.5 max-w-3xl text-sm leading-relaxed text-muted-foreground">{inputNotes[key]}</p>
+                      </div>
+                    )
+                  })}
+                </div>
+              )}
             </div>
           )}
 
