@@ -231,7 +231,7 @@ export async function getReportData(
       operation_type: sub.operation_type,
       operation_name: sub.operation_type?.replace(/_/g, " ") ?? null,
       target_feature_ids: sub.target_feature_ids || [],
-      reason: null,
+      reason: sub.note || null,
       formula_hint: sub.inputs?.kind ?? sub.operation_type ?? null,
       formula_inputs: sub.inputs || {},
     })),
@@ -305,6 +305,7 @@ export async function getReportData(
         formula_hint: sub.inputs?.kind || sub.operation_type || "",
         target_feature_ids: sub.target_feature_ids || [],
         formula_inputs_used: sub.inputs || {},
+        input_notes: sub.input_notes || {},
         cycle_time: {
           cutting_time_min: cuttingTimeMin,
           non_cutting_time_min: nonCuttingTimeMin,

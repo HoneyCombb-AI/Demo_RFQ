@@ -369,6 +369,7 @@ export interface ComputedSubOp {
   formula_hint: string;
   target_feature_ids: string[];
   formula_inputs_used: ComputedFormulaInputs;
+  input_notes?: Record<string, string>;
   cycle_time: CycleTime;
   skipped: boolean;
   skip_reason: string | null;

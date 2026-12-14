@@ -389,8 +389,12 @@ export async function loadPartBundle(orgSlug: string, slug: string): Promise<Par
       setup_time_min: num(op.setup_time_min),
       sub_operations: subs.map((sub) => {
         const inputs: Record<string, unknown> = {}
+        const inputNotes: Record<string, string> = {}
         for (const measure of inputsBy.get(sub.id) ?? []) {
           inputs[measure.measure_key] = measureValue(measure)
+          if (measure.value_num != null && measure.value_text && measure.value_text !== "true" && measure.value_text !== "false") {
+            inputNotes[measure.measure_key] = measure.value_text
+          }
         }
         if (!inputs.kind && sub.kind) inputs.kind = sub.kind
         return {
@@ -398,6 +402,8 @@ export async function loadPartBundle(orgSlug: string, slug: string): Promise<Par
           operation_type: sub.operation_type,
           target_feature_ids: (targetsBy.get(sub.id) ?? []).map((row) => row.feature_key),
           inputs,
+          input_notes: inputNotes,
+          note: sub.note ?? null,
           _cycle: sub,
         }
       }),
