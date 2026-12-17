@@ -713,6 +713,16 @@ export interface PartListItem {
   material: string | null;
 }
 
+export interface PartSetListItem {
+  slug: string;
+  name: string;
+  members: PartListItem[];
+}
+
+export type CatalogEntry =
+  | { kind: "part"; part: PartListItem }
+  | { kind: "set"; set: PartSetListItem };
+
 // ============================================================
 // HELPER UTILITIES
 // ============================================================

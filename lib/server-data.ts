@@ -7,8 +7,10 @@ import {
   PartLevelSpec,
   ReportData,
   PartListItem,
+  PartSetListItem,
+  CatalogEntry,
 } from "./data";
-import { listParts, loadPartBundle } from "./supabase-source";
+import { listParts, listPartSets, loadPartBundle } from "./supabase-source";
 
 export function slugify(name: string): string {
   return name
@@ -21,6 +23,36 @@ export function slugify(name: string): string {
 
 export async function getPartsList(orgSlug: string): Promise<PartListItem[]> {
   return listParts(orgSlug);
+}
+
+export async function getPartSets(orgSlug: string): Promise<PartSetListItem[]> {
+  return listPartSets(orgSlug);
+}
+
+export async function getPartSet(orgSlug: string, slug: string): Promise<PartSetListItem | null> {
+  const sets = await listPartSets(orgSlug, slug);
+  return sets[0] ?? null;
+}
+
+export function groupCatalog(parts: PartListItem[], sets: PartSetListItem[]): CatalogEntry[] {
+  const setByMember = new Map<string, PartSetListItem>();
+  for (const set of sets) {
+    for (const member of set.members) setByMember.set(member.slug, set);
+  }
+
+  const emitted = new Set<string>();
+  const entries: CatalogEntry[] = [];
+  for (const part of parts) {
+    const set = setByMember.get(part.slug);
+    if (!set) {
+      entries.push({ kind: "part", part });
+      continue;
+    }
+    if (emitted.has(set.slug)) continue;
+    emitted.add(set.slug);
+    entries.push({ kind: "set", set });
+  }
+  return entries;
 }
 
 export function derivePartLevelSpecs(fg: FeatureGraphData, feasRaw?: any): PartLevelSpec[] {
