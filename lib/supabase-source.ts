@@ -391,9 +391,20 @@ export async function loadPartBundle(orgSlug: string, slug: string): Promise<Par
         const inputs: Record<string, unknown> = {}
         const inputNotes: Record<string, string> = {}
         for (const measure of inputsBy.get(sub.id) ?? []) {
-          inputs[measure.measure_key] = measureValue(measure)
-          if (measure.value_num != null && measure.value_text && measure.value_text !== "true" && measure.value_text !== "false") {
-            inputNotes[measure.measure_key] = measure.value_text
+          const text = typeof measure.value_text === "string" ? measure.value_text : null
+          const hasNumber = measure.value_num != null
+          if (hasNumber) {
+            inputs[measure.measure_key] = measureValue(measure)
+            if (text && text !== "true" && text !== "false") inputNotes[measure.measure_key] = text
+          } else if (text === "true" || text === "false") {
+            inputs[measure.measure_key] = text === "true"
+          } else if (text && text.length > 40) {
+            // A filled input with no number keeps its explanation under the badge.
+            // Existing text-only values are short tokens (at most 23 characters).
+            inputs[measure.measure_key] = "not found"
+            inputNotes[measure.measure_key] = text
+          } else {
+            inputs[measure.measure_key] = measureValue(measure)
           }
         }
         if (!inputs.kind && sub.kind) inputs.kind = sub.kind
