@@ -123,6 +123,27 @@ function rebuildQuote(quote: any, lines: any[], operations: any[]) {
   return rebuilt
 }
 
+function partListItem(part: {
+  slug: string
+  folder_key: string
+  drawing_number: string | null
+  part_name: string | null
+  material: string | null
+}) {
+  return {
+    slug: part.slug,
+    folderName: part.folder_key,
+    drawingNumber: part.drawing_number || part.folder_key,
+    partName: part.part_name || part.folder_key,
+    material: part.material ?? null,
+  }
+}
+
+function oneRow<T>(value: T | T[] | null | undefined): T | null {
+  if (Array.isArray(value)) return value[0] ?? null
+  return value ?? null
+}
+
 export async function listParts(orgSlug: string) {
   const { data, error } = await db()
     .from("part_catalog")
@@ -130,13 +151,62 @@ export async function listParts(orgSlug: string) {
     .eq("org_slug", orgSlug)
     .order("drawing_number", { ascending: true })
   if (error) throw new Error(error.message)
-  return (data ?? []).map((part) => ({
-    slug: part.slug as string,
-    folderName: part.folder_key as string,
-    drawingNumber: (part.drawing_number as string | null) || (part.folder_key as string),
-    partName: (part.part_name as string | null) || (part.folder_key as string),
-    material: (part.material as string | null) ?? null,
+  return (data ?? []).map((part) => partListItem(part as {
+    slug: string
+    folder_key: string
+    drawing_number: string | null
+    part_name: string | null
+    material: string | null
   }))
+}
+
+export async function listPartSets(orgSlug: string, slug?: string) {
+  let query = db()
+    .from("part_sets")
+    .select(`
+      slug,
+      name,
+      organizations!inner(slug),
+      part_set_members(
+        position,
+        parts(slug, folder_key, drawing_number, part_name, material)
+      )
+    `)
+    .eq("organizations.slug", orgSlug)
+    .order("slug", { ascending: true })
+  if (slug) query = query.eq("slug", slug)
+
+  const { data, error } = await query
+  if (error) throw new Error(error.message)
+
+  return (data ?? []).map((row) => {
+    const members = ((row.part_set_members ?? []) as {
+      position: number
+      parts: {
+        slug: string
+        folder_key: string
+        drawing_number: string | null
+        part_name: string | null
+        material: string | null
+      } | {
+        slug: string
+        folder_key: string
+        drawing_number: string | null
+        part_name: string | null
+        material: string | null
+      }[] | null
+    }[])
+      .map((member) => ({ position: member.position, part: oneRow(member.parts) }))
+      .filter((member): member is { position: number; part: NonNullable<typeof member.part> } => member.part != null)
+      .sort((a, b) => a.position - b.position)
+      .map((member) => partListItem(member.part))
+
+    return {
+      slug: row.slug as string,
+      name: row.name as string,
+      members,
+    }
+  }).filter((set) => set.members.length >= 2)
 }
 
 export async function loadPartBundle(orgSlug: string, slug: string): Promise<PartBundle | null> {
@@ -391,9 +461,20 @@ export async function loadPartBundle(orgSlug: string, slug: string): Promise<Par
         const inputs: Record<string, unknown> = {}
         const inputNotes: Record<string, string> = {}
         for (const measure of inputsBy.get(sub.id) ?? []) {
-          inputs[measure.measure_key] = measureValue(measure)
-          if (measure.value_num != null && measure.value_text && measure.value_text !== "true" && measure.value_text !== "false") {
-            inputNotes[measure.measure_key] = measure.value_text
+          const text = typeof measure.value_text === "string" ? measure.value_text : null
+          const hasNumber = measure.value_num != null
+          if (hasNumber) {
+            inputs[measure.measure_key] = measureValue(measure)
+            if (text && text !== "true" && text !== "false") inputNotes[measure.measure_key] = text
+          } else if (text === "true" || text === "false") {
+            inputs[measure.measure_key] = text === "true"
+          } else if (text && text.length > 40) {
+            // A filled input with no number keeps its explanation under the badge.
+            // Existing text-only values are short tokens (at most 23 characters).
+            inputs[measure.measure_key] = "not found"
+            inputNotes[measure.measure_key] = text
+          } else {
+            inputs[measure.measure_key] = measureValue(measure)
           }
         }
         if (!inputs.kind && sub.kind) inputs.kind = sub.kind

@@ -713,6 +713,16 @@ export interface PartListItem {
   material: string | null;
 }
 
+export interface PartSetListItem {
+  slug: string;
+  name: string;
+  members: PartListItem[];
+}
+
+export type CatalogEntry =
+  | { kind: "part"; part: PartListItem }
+  | { kind: "set"; set: PartSetListItem };
+
 // ============================================================
 // HELPER UTILITIES
 // ============================================================
@@ -751,7 +761,8 @@ export function formatCurrency(
 }
 
 /** Get the machine family display label */
-export function formatMachineFamily(family: string): string {
+export function formatMachineFamily(family: string | null | undefined): string {
+  if (!family) return "—";
   return family.replace(/_/g, " ").toUpperCase();
 }
 
